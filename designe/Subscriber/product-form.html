@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>صنف جديد · OpticFlow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/i18n.js"></script>
+</head>
+<body data-page="product-form" data-parent="inventory">
+<div class="shell"><aside id="rail"></aside><main class="work"><header id="topbar"></header>
+<div class="page">
+ <nav class="crumbs"><a href="inventory.html">الأصناف والأرصدة</a><span>/</span><span>صنف جديد</span></nav>
+ <div class="head"><div class="grow"><h1>صنف جديد</h1><p>الحقول تتغير حسب الفئة. هذا مثال لإطار.</p></div></div>
+
+ <form class="card" data-ok="حُفظ الصنف" action="#" data-dev="ProductForm">
+  <div class="cb">
+   <div class="form-section">
+    <div><h3>الفئة</h3><p>تحدد المواصفات المطلوبة وطريقة التعامل مع المخزون.</p></div>
+    <div class="seg" data-tabs="cat"><button type="button" class="on" data-tab="frame">إطار</button><button type="button" data-tab="lens">عدسة طبية</button><button type="button" data-tab="contact">عدسة لاصقة</button><button type="button" data-tab="frame">نظارة شمسية</button><button type="button" data-tab="acc">إكسسوار</button><button type="button" data-tab="acc">خدمة</button></div>
+   </div>
+
+   <div class="form-section">
+    <div><h3>التعريف</h3></div>
+    <div class="form-grid">
+     <div class="field"><label for="p-n">اسم الصنف <span class="req">*</span></label><input class="inp" id="p-n" required value="كلوب ماستر"><span class="help err" hidden>الاسم مطلوب</span></div>
+     <div class="field"><label for="p-b">الماركة <span class="req">*</span></label><select class="inp" id="p-b"><option>Ray-Ban</option><option>Oakley</option><option>Tom Ford</option><option>+ ماركة جديدة</option></select></div>
+     <div class="field"><label for="p-sku">SKU <span class="req">*</span></label><input class="inp num" id="p-sku" value="FR-RB5154" required><span class="help">يُولَّد تلقائيًا ويمكن تعديله</span></div>
+     <div class="field"><label for="p-bc">الباركود</label><input class="inp num" id="p-bc" value="8056597152468"></div>
+    </div>
+   </div>
+
+   <div class="form-section" data-dev="ProductImages">
+    <div><h3>الصور</h3><p>الصورة الأولى تظهر في نقطة البيع. صوّر الإطار من الأمام على خلفية بيضاء. حتى 6 صور.</p></div>
+    <div class="row" style="align-items:stretch">
+     <div class="pimg" style="width:180px;aspect-ratio:2/1.15;position:relative;border:2px solid var(--brand-fg)"><img src="assets/products/fr-browline.svg" alt="الصورة الرئيسية"><span class="pill brand" style="position:absolute;top:6px;inset-inline-start:6px">الرئيسية</span></div>
+     <div class="pimg" style="width:120px;aspect-ratio:2/1.15"><img src="assets/products/fr-browline.svg" alt="" style="transform:scaleX(.8) rotate(-8deg)"></div>
+     <label class="card" style="width:120px;border-style:dashed;display:grid;place-items:center;cursor:pointer;text-align:center;padding:8px"><span class="stack" style="gap:2px;align-items:center"><i data-i="upload"></i><span class="xs muted">رفع صورة</span></span><input type="file" accept="image/*" multiple hidden></label>
+    </div>
+   </div>
+
+   <div data-tabset="cat">
+    <div class="form-section" data-panel="frame">
+     <div><h3>مواصفات الإطار</h3><p>المقاس يُكتب كما على ذراع الإطار: العدسة □ الجسر − الذراع.</p></div>
+     <div class="form-grid g3">
+      <div class="field"><label for="f-a">عرض العدسة A (mm)</label><input class="inp num" id="f-a" value="51"></div>
+      <div class="field"><label for="f-dbl">الجسر DBL (mm)</label><input class="inp num" id="f-dbl" value="21"></div>
+      <div class="field"><label for="f-t">الذراع (mm)</label><input class="inp num" id="f-t" value="145"></div>
+      <div class="field"><label for="f-c">اللون</label><input class="inp" id="f-c" value="أسود / ذهبي"></div>
+      <div class="field"><label for="f-m">الخامة</label><select class="inp" id="f-m"><option>أسيتيت</option><option selected>أسيتيت ومعدن</option><option>تيتانيوم</option><option>TR90</option></select></div>
+      <div class="field"><label for="f-s">الشكل</label><select class="inp" id="f-s"><option>مستطيل</option><option selected>Browline</option><option>دائري</option><option>Aviator</option><option>Cat-eye</option></select></div>
+      <div class="field"><label>الفئة العمرية</label><div class="seg"><button type="button" class="on">رجالي</button><button type="button">نسائي</button><button type="button">للجنسين</button><button type="button">أطفال</button></div></div>
+     </div>
+    </div>
+    <div class="form-section" data-panel="lens" hidden>
+     <div><h3>مواصفات العدسة</h3><p>السعر للزوج. نطاق القوة يمنع بيع عدسة لا تناسب الوصفة.</p></div>
+     <div class="form-grid g3">
+      <div class="field"><label for="l-i">معامل الانكسار Index</label><select class="inp" id="l-i"><option>1.50</option><option>1.56</option><option>1.60</option><option selected>1.67</option><option>1.74</option></select></div>
+      <div class="field"><label for="l-t">النوع</label><select class="inp" id="l-t"><option>أحادية الرؤية</option><option>ثنائية البؤرة</option><option>متعددة البؤر</option><option>للمكتب</option></select></div>
+      <div class="field"><label for="l-c">الطبقات</label><input class="inp" id="l-c" value="مضادة للانعكاس، حماية الضوء الأزرق"></div>
+      <div class="field"><label for="l-s">نطاق SPH</label><input class="inp num" id="l-s" value="-8.00 / +6.00"></div>
+      <div class="field"><label for="l-cy">نطاق CYL حتى</label><input class="inp num" id="l-cy" value="-4.00"></div>
+      <label class="toggle"><input type="checkbox" checked><span class="sw"></span><span>تُطلب من المعمل (بدون رصيد)</span></label>
+     </div>
+    </div>
+    <div class="form-section" data-panel="contact" hidden>
+     <div><h3>مواصفات العدسة اللاصقة</h3></div>
+     <div class="form-grid g3"><div class="field"><label for="c-bc">BC</label><input class="inp num" id="c-bc" value="8.5"></div><div class="field"><label for="c-dia">DIA</label><input class="inp num" id="c-dia" value="14.1"></div><div class="field"><label for="c-w">مدة الاستخدام</label><select class="inp" id="c-w"><option>يومية</option><option>أسبوعين</option><option>شهرية</option></select></div></div>
+    </div>
+    <div class="form-section" data-panel="acc" hidden><div><h3>تفاصيل</h3></div><div class="field"><label for="a-d">الوصف</label><input class="inp" id="a-d"></div></div>
+   </div>
+
+   <div class="form-section">
+    <div><h3>التكلفة والسعر</h3><p>الأسعار بدون ضريبة. تكلفة الشراء لا تظهر للكاشير ولا على الفاتورة.</p></div>
+    <div class="form-grid g3">
+     <div class="field" data-dev="PurchaseCost"><label for="p-cost">تكلفة الشراء للوحدة</label><div class="inp-group"><input class="inp num" id="p-cost" value="380.00" inputmode="decimal"><span class="addon">ر.س</span></div><span class="help">متوسط مرجّح يتحدّث تلقائيًا مع كل فاتورة شراء. اتركه فارغًا إن لم تكن تعرفه</span></div>
+     <div class="field"><label for="p-price">سعر البيع <span class="req">*</span></label><div class="inp-group"><input class="inp num" id="p-price" value="690.00" required inputmode="decimal"><span class="addon">ر.س</span></div><span class="help" id="marginHint">هامش الربح 44.9% · ربح القطعة 310.00</span></div>
+     <div class="field"><label for="p-vat">فئة الضريبة</label><select class="inp" id="p-vat"><option>خاضع 15% (S)</option><option>صفري (Z)</option><option>معفى (E)</option></select></div>
+    </div>
+   </div>
+
+
+   <div class="form-section" data-dev="CostHistory">
+    <div><h3>سجل التكلفة</h3><p>كل تغيير على متوسط التكلفة ومصدره. أرباح الفواتير السابقة لا تتغير.</p></div>
+    <div class="stack">
+     <div class="tbl-wrap card"><table><thead><tr><th>التاريخ</th><th>المصدر</th><th class="end">الكمية</th><th class="end">تكلفة الوحدة</th><th class="end">المتوسط بعدها</th></tr></thead><tbody>
+      <tr><td class="small">2 نوفمبر 2026</td><td class="small"><a href="purchase-form.html" class="tag">PO-0118</a> · Luxottica</td><td class="end num">+6</td><td class="end tnum">372.00</td><td class="end tnum"><b>376.80</b></td></tr>
+      <tr><td class="small">14 سبتمبر 2026</td><td class="small">تحويل من فرع التحلية <span class="tag">TR-0031</span></td><td class="end num">+2</td><td class="end tnum">385.00</td><td class="end tnum">380.00</td></tr>
+      <tr><td class="small">3 أغسطس 2026</td><td class="small">تصحيح يدوي · منيرة: «تكلفة الشحن لم تُحتسب»</td><td class="end num">—</td><td class="end tnum">380.00</td><td class="end tnum">380.00</td></tr>
+     </tbody></table></div>
+     <button type="button" class="btn sm" style="align-self:flex-start" data-open="m-costfix"><i data-i="edit"></i> تصحيح التكلفة يدويًا</button>
+    </div>
+   </div>
+   <div class="form-section">
+    <div><h3>الرصيد الافتتاحي</h3><p>يُسجّل كحركة «رصيد افتتاحي». بعد الحفظ لا يُعدّل إلا بالاستلام أو الجرد.</p></div>
+    <div class="form-grid g3">
+     <div class="field"><label for="s1">فرع العليا</label><input class="inp num" id="s1" value="9"></div>
+     <div class="field"><label for="s2">فرع التحلية</label><input class="inp num" id="s2" value="5"></div>
+     <div class="field"><label for="s3">فرع الخبر</label><input class="inp num" id="s3" value="2"></div>
+     <div class="field"><label for="smin">حد إعادة الطلب لكل فرع</label><input class="inp num" id="smin" value="3"></div>
+    </div>
+   </div>
+  </div>
+  <div class="cf"><a class="btn" href="inventory.html">إلغاء</a><button class="btn pri" type="submit">حفظ الصنف</button></div>
+ </form>
+</div></main></div>
+
+<div class="ov" id="m-costfix" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="cf-t">
+ <div class="mh"><h2 id="cf-t">تصحيح التكلفة</h2><button class="btn ghost sm" data-close aria-label="إغلاق"><i data-i="x"></i></button></div>
+ <form class="mb" data-ok="حُفظت التكلفة الجديدة وأُعيد تقييم الرصيد الحالي" action="#">
+  <div class="sum"><span class="muted">المتوسط الحالي</span><b class="tnum">376.80 ر.س</b></div>
+  <div class="field"><label for="cf-v">التكلفة الصحيحة للوحدة <span class="req">*</span></label><div class="inp-group"><input class="inp num" id="cf-v" required inputmode="decimal" value="380.00"><span class="addon">ر.س</span></div><span class="help err" hidden>أدخل التكلفة</span></div>
+  <div class="field"><label for="cf-r">السبب <span class="req">*</span></label><select class="inp" id="cf-r" required><option value="">اختر</option><option>خطأ في إدخال فاتورة الشراء</option><option>تكلفة شحن أو جمارك لم تُحتسب</option><option>صنف قديم بدون تكلفة</option></select><span class="help err" hidden>اختر السبب</span></div>
+  <div class="note"><i data-i="info"></i><div>يعيد تقييم الرصيد الحالي (16 قطعة) ويؤثر على المبيعات القادمة فقط.</div></div>
+  <div class="mf" style="padding:0;border:0"><button type="button" class="btn" data-close>إلغاء</button><button class="btn pri" type="submit">حفظ</button></div>
+ </form></div></div>
+<aside class="devnotes" aria-label="ملاحظات المطوّر">
+ <h2><i data-i="code"></i> نموذج الصنف</h2>
+ <h3>المسار</h3><pre>GET /products/create | /products/{id}/edit   → Inertia: Products/Form
+POST /products · PUT /products/{id}</pre>
+ <h3>Validation</h3>
+ <pre>category    required|in:frame,lens,contact,sunglass,accessory,service
+name        required|max:150
+brand_id    required_unless:category,service|exists:brands,id
+sku         required|max:40|unique:products,sku,{id},id,tenant_id,{tenant}
+barcode     nullable|max:32|unique per tenant
+price       required|integer|min:0          (هللات)
+cost        nullable|integer|min:0
+vat_category in:S,Z,E
+attributes.size_a/bridge/temple  integer (frame)
+attributes.index  in:1.50,1.56,1.59,1.60,1.67,1.74 (lens)
+opening_stock.*   integer|min:0  (create only)</pre>
+ <h3>قواعد</h3><ul><li>الفئة تُقفل بعد أول حركة مخزون.</li><li>تغيير السعر لا يؤثر على الفواتير السابقة (السعر يُنسخ في invoice_lines).</li><li>الخدمات: <code>track_stock=false</code> دائمًا وبدون ماركة.</li><li>vat_category يُمرَّر لزاتكا كـ TaxCategory في كل بند.</li></ul>
+</aside>
+<script src="assets/app.js"></script>
+<script>(function(){const c=document.getElementById('p-cost'),p=document.getElementById('p-price'),h=document.getElementById('marginHint');
+function f(){const cv=c.value.trim(),pv=+p.value||0;if(cv===''){h.textContent='التكلفة غير مسجّلة: لن يُحسب ربح هذا الصنف';return}const k=+cv;if(!pv){h.textContent='';return}const pr=pv-k;h.textContent='هامش الربح '+(pr/pv*100).toFixed(1)+'% · ربح القطعة '+pr.toFixed(2);h.style.color=pr<0?'var(--danger)':''}
+c.addEventListener('input',f);p.addEventListener('input',f);f()})();</script>
+</body>
+</html>

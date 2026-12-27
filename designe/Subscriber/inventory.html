@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الأصناف والأرصدة · OpticFlow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/i18n.js"></script>
+</head>
+<body data-page="inventory">
+<div class="shell"><aside id="rail"></aside><main class="work"><header id="topbar"></header>
+<div class="page">
+ <div class="head"><div class="grow"><h1>الأصناف والأرصدة</h1><p>رصيد كل صنف في كل فرع. الحركة تُسجَّل تلقائيًا من البيع والمرتجع والتحويل والاستلام.</p></div>
+  <button class="btn" data-open="m-import"><i data-i="upload"></i> استيراد Excel</button>
+  <a class="btn" href="purchase-form.html"><i data-i="download"></i> فاتورة شراء</a>
+  <a class="btn pri" href="product-form.html"><i data-i="plus"></i> صنف جديد</a></div>
+
+ <div class="kpis">
+  <div class="kpi"><span class="muted small">قيمة المخزون بالتكلفة</span><span class="v">412,880</span><span class="d muted">ر.س · كل الفروع</span></div>
+  <div class="kpi"><span class="muted small">أصناف نشطة</span><span class="v">486</span></div>
+  <div class="kpi"><span class="muted small">تحت حد الطلب</span><span class="v down">9</span></div>
+  <div class="kpi"><span class="muted small">بدون حركة 90 يومًا</span><span class="v">31</span><span class="d muted">قيمتها 38,400 ر.س</span></div>
+ </div>
+
+ <div class="toolbar" data-dev="InventoryFilters">
+  <div class="search" style="max-width:300px"><input type="search" placeholder="الاسم أو الماركة أو SKU أو الباركود" aria-label="بحث الأصناف"><span><i data-i="search"></i></span></div>
+  <div class="chips"><button class="chip on">الكل</button><button class="chip">إطارات</button><button class="chip">عدسات طبية</button><button class="chip">عدسات لاصقة</button><button class="chip">نظارات شمسية</button><button class="chip">إكسسوارات</button></div>
+  <select class="inp" style="width:auto" aria-label="الماركة"><option>كل الماركات</option><option>Ray-Ban</option><option>Oakley</option><option>Tom Ford</option></select>
+  <div class="chips" data-multi><button class="chip">تحت حد الطلب</button></div>
+ </div>
+
+ <section class="card"><div class="tbl-wrap"><table>
+  <thead><tr><th>الصنف</th><th>المواصفات</th><th class="end">متوسط التكلفة</th><th class="end">سعر البيع</th><th class="end">العليا</th><th class="end">التحلية</th><th class="end">الخبر</th><th class="end">الإجمالي</th><th></th></tr></thead>
+  <tbody>
+   <tr><td><div class="row" style="flex-wrap:nowrap"><div class="pimg thumb"><img src="assets/products/fr-browline.svg" alt=""></div><div><b>كلوب ماستر</b><div class="small muted">Ray-Ban · <span class="tag">FR-RB5154</span></div></div></div></td><td class="small muted"><span class="num">51□21-145</span> · أسود/ذهبي · أسيتيت/معدن</td><td class="end"><button class="btn ghost sm tnum" data-cost="380.00" title="تعديل التكلفة">380.00</button></td><td class="end tnum">690.00</td><td class="end num">9</td><td class="end num">5</td><td class="end"><span class="pill warn">2</span></td><td class="end num"><b>16</b></td><td><a class="btn ghost sm" href="product-form.html" aria-label="تعديل"><i data-i="edit"></i></a></td></tr>
+   <tr><td><div class="row" style="flex-wrap:nowrap"><div class="pimg thumb"><img src="assets/products/fr-havana.svg" alt=""></div><div><b>أسيتيت هافانا</b><div class="small muted">Tom Ford · <span class="tag">FR-TF5591</span></div></div></div></td><td class="small muted"><span class="num">54□18-145</span> · هافانا</td><td class="end"><button class="btn ghost sm tnum" data-cost="720.00" title="تعديل التكلفة">720.00</button></td><td class="end tnum">1,250.00</td><td class="end"><span class="pill warn">3</span></td><td class="end"><span class="pill warn">2</span></td><td class="end"><span class="pill danger">0</span></td><td class="end num"><b>5</b></td><td><a class="btn ghost sm" href="product-form.html" aria-label="تعديل"><i data-i="edit"></i></a></td></tr>
+   <tr><td><div class="row" style="flex-wrap:nowrap"><div class="pimg thumb"><img src="assets/products/ln-167.svg" alt=""></div><div><b>أحادية 1.67 حماية الضوء الأزرق</b><div class="small muted">Zeiss · <span class="tag">LN-SV167</span></div></div></div></td><td class="small muted">زوج · Index 1.67 · BlueGuard · SPH −8 إلى +6</td><td class="end"><button class="btn ghost sm tnum" data-cost="260.00" title="تعديل التكلفة">260.00</button></td><td class="end tnum">520.00</td><td class="end num">22</td><td class="end num">14</td><td class="end num">9</td><td class="end num"><b>45</b></td><td><a class="btn ghost sm" href="product-form.html" aria-label="تعديل"><i data-i="edit"></i></a></td></tr>
+   <tr><td><div class="row" style="flex-wrap:nowrap"><div class="pimg thumb"><img src="assets/products/ln-prog.svg" alt=""></div><div><b>متعددة البؤر 1.60</b><div class="small muted">Varilux · <span class="tag">LN-PR160</span></div></div></div></td><td class="small muted">زوج · Progressive · تُطلب من المعمل</td><td class="end"><button class="btn ghost sm tnum" data-cost="760.00" title="تعديل التكلفة">760.00</button></td><td class="end tnum">1,450.00</td><td class="end muted" colspan="3" style="text-align:center">بالطلب (لا يُحتفظ بمخزون)</td><td class="end muted">—</td><td><a class="btn ghost sm" href="product-form.html" aria-label="تعديل"><i data-i="edit"></i></a></td></tr>
+   <tr><td><div class="row" style="flex-wrap:nowrap"><div class="pimg thumb"><img src="assets/products/cl-daily.svg" alt=""></div><div><b>ديليز توتال 1 يومية</b><div class="small muted">Alcon · <span class="tag">CL-DT1</span></div></div></div></td><td class="small muted">علبة 30 حبة · BC 8.5 · قوى متعددة</td><td class="end"><button class="btn ghost sm tnum" data-cost="128.00" title="تعديل التكلفة">128.00</button></td><td class="end tnum">210.00</td><td class="end num">26</td><td class="end num">15</td><td class="end"><span class="pill warn">2</span></td><td class="end num"><b>43</b></td><td><a class="btn ghost sm" href="product-form.html" aria-label="تعديل"><i data-i="edit"></i></a></td></tr>
+   <tr><td><div class="row" style="flex-wrap:nowrap"><div class="pimg thumb"><img src="assets/products/ac-spray.svg" alt=""></div><div><b>بخاخ تنظيف العدسات</b><div class="small muted">ماركة المحل · <span class="tag">AC-CLN</span></div></div></div></td><td class="small muted">60 مل</td><td class="end"><button class="btn ghost sm" data-cost="" title="تعديل التكلفة"><span class="pill warn plain">غير مسجّلة</span></button></td><td class="end tnum">25.00</td><td class="end num">60</td><td class="end num">45</td><td class="end num">30</td><td class="end num"><b>135</b></td><td><a class="btn ghost sm" href="product-form.html" aria-label="تعديل"><i data-i="edit"></i></a></td></tr>
+  </tbody></table></div>
+  <div class="cf pager"><span class="small muted">6 من 486 صنفًا</span><div class="seg"><button aria-label="السابق"><i data-i="prev"></i></button><button class="on">1</button><button>2</button><button aria-label="التالي"><i data-i="next"></i></button></div></div>
+ </section>
+</div></main></div>
+
+<div class="ov" id="m-receive" hidden><div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="rc-t">
+ <div class="mh"><h2 id="rc-t">استلام بضاعة من مورد</h2><button class="btn ghost sm" data-close aria-label="إغلاق"><i data-i="x"></i></button></div>
+ <form class="mb" data-ok="استُلمت البضاعة وأُضيفت للرصيد" action="#">
+  <div class="form-grid g3">
+   <div class="field"><label for="rc-s">المورد <span class="req">*</span></label><select class="inp" id="rc-s" required><option value="">اختر</option><option>الوكيل الحصري Luxottica</option><option>Zeiss Vision Care</option></select><span class="help err" hidden>اختر المورد</span></div>
+   <div class="field"><label for="rc-n">رقم فاتورة المورد</label><input class="inp num" id="rc-n"></div>
+   <div class="field"><label for="rc-b">الفرع المستلم</label><select class="inp" id="rc-b"><option>فرع العليا</option><option>فرع التحلية</option></select></div>
+  </div>
+  <div class="search" style="max-width:none"><input placeholder="امسح الباركود أو ابحث لإضافة صنف" aria-label="إضافة صنف"><span><i data-i="search"></i></span></div>
+  <div class="tbl-wrap"><table><thead><tr><th>الصنف</th><th class="end">الكمية</th><th class="end">تكلفة الوحدة</th><th class="end">الإجمالي</th></tr></thead><tbody>
+   <tr><td>Ray-Ban كلوب ماستر</td><td class="end"><input class="inp num" style="width:70px" value="6" aria-label="الكمية"></td><td class="end"><input class="inp num" style="width:100px" value="380" aria-label="التكلفة"></td><td class="end tnum">2,280.00</td></tr>
+   <tr><td>Tom Ford أسيتيت هافانا</td><td class="end"><input class="inp num" style="width:70px" value="4" aria-label="الكمية"></td><td class="end"><input class="inp num" style="width:100px" value="720" aria-label="التكلفة"></td><td class="end tnum">2,880.00</td></tr>
+  </tbody></table></div>
+  <div class="mf" style="padding:0;border:0"><button type="button" class="btn" data-close>إلغاء</button><button class="btn pri" type="submit">تأكيد الاستلام</button></div>
+ </form></div></div>
+
+<div class="ov" id="m-import" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="im-t">
+ <div class="mh"><h2 id="im-t">استيراد أصناف من Excel</h2><button class="btn ghost sm" data-close aria-label="إغلاق"><i data-i="x"></i></button></div>
+ <div class="mb">
+  <div class="stepper"><span class="now">1. رفع الملف</span><span>2. مراجعة</span><span>3. تأكيد</span></div>
+  <label class="card" style="border-style:dashed;padding:28px;text-align:center;cursor:pointer"><i data-i="upload"></i><div><b>اسحب الملف هنا أو اضغط للاختيار</b></div><div class="small muted">XLSX حتى 5 ميجا و2,000 صف</div><input type="file" accept=".xlsx" hidden></label>
+  <a class="small" href="#" data-toast="القالب يُنزّل من النظام الفعلي">تنزيل القالب (SKU، الاسم، الفئة، الماركة، المواصفات، التكلفة، السعر، الرصيد لكل فرع)</a>
+  <div class="note"><i data-i="info"></i><div>أي صف فيه خطأ يُعرض في المراجعة، ولا يُستورد شيء حتى تصلحه أو تستبعده.</div></div>
+ </div></div></div>
+
+<div class="ov" id="m-cost" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="ct-t">
+ <div class="mh"><h2 id="ct-t">تعديل تكلفة الصنف</h2><button class="btn ghost sm" data-close aria-label="إغلاق"><i data-i="x"></i></button></div>
+ <form class="mb" id="costForm" data-custom action="#">
+  <div class="sum"><b id="ctName"></b><span class="muted tnum" id="ctOld"></span></div>
+  <div class="field"><label for="ct-v">تكلفة الوحدة قبل الضريبة <span class="req">*</span></label><div class="inp-group"><input class="inp num" id="ct-v" inputmode="decimal"><span class="addon">ر.س</span></div><span class="help err" hidden>أدخل رقمًا صحيحًا (0 مسموح)</span></div>
+  <div class="field"><label for="ct-r">السبب</label><select class="inp" id="ct-r"><option>صنف قديم بدون تكلفة</option><option>خطأ في إدخال فاتورة الشراء</option><option>تكلفة شحن أو جمارك لم تُحتسب</option></select></div>
+  <div class="note"><i data-i="info"></i><div>يعيد تقييم الرصيد الحالي ويؤثر على المبيعات القادمة فقط. أرباح الفواتير السابقة لا تتغير.</div></div>
+  <div class="mf" style="padding:0;border:0"><button type="button" class="btn" data-close>إلغاء</button><button class="btn pri" type="submit">حفظ</button></div>
+ </form></div></div>
+<aside class="devnotes" aria-label="ملاحظات المطوّر">
+ <h2><i data-i="code"></i> الأصناف والأرصدة</h2>
+ <h3>المسار</h3>
+ <pre>GET  /inventory?q=&amp;category=&amp;brand=&amp;low=1   → Inertia: Inventory/Index
+POST /api/stock/receipts          (استلام من مورد)
+POST /api/products/import         → queued job, ثم /imports/{id} للمراجعة</pre>
+ <h3>الصلاحية</h3><p><code>inventory.view</code>. التكلفة تظهر فقط لمن لديه <code>inventory.view_cost</code>. الاستلام والاستيراد <code>inventory.manage</code>.</p>
+ <h3>الجداول</h3>
+ <pre>products: id, tenant_id, sku (unique per tenant), barcode, category,
+  brand_id, name, attributes JSON, cost, price, vat_category (S|Z|E),
+  track_stock bool, min_stock, is_active
+stock: branch_id, product_id, qty  (PK مركب، qty &gt;= 0 بـ CHECK)
+stock_movements: id, branch_id, product_id, qty (+/-), type
+  (sale|return|transfer_out|transfer_in|receipt|adjustment|count),
+  reference_type, reference_id, unit_cost, user_id, created_at</pre>
+ <h3>قواعد</h3>
+ <ul>
+  <li><b>لا يُعدّل <code>stock.qty</code> مباشرة أبدًا.</b> كل تغيير = صف في stock_movements + تحديث qty في نفس الـ transaction (Service: <code>StockService::move()</code>).</li>
+  <li><code>track_stock=false</code> (عدسات تُطلب من المعمل، والخدمات) لا تُفحص لها الكمية عند البيع.</li>
+  <li>تكلفة المخزون = متوسط مرجّح (Weighted Average) يُحدَّث عند كل استلام.</li>
+  <li>attributes حسب الفئة: إطار {size_a, bridge, temple, color, material, shape, gender}، عدسة {index, type, coating[], sph_range, cyl_range}، لاصقة {bc, dia, wear, pack}.</li>
+ </ul>
+</aside>
+<script src="assets/app.js"></script>
+<script>(function(){let cur=null;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cost]');if(!b)return;cur=b;const name=b.closest('tr').querySelector('b').textContent;
+ document.getElementById('ctName').textContent=name;document.getElementById('ctOld').textContent=b.dataset.cost?'الحالية '+b.dataset.cost+' ر.س':'غير مسجّلة';document.getElementById('ct-v').value=b.dataset.cost.replace(/,/g,'');document.getElementById('m-cost').hidden=false;document.getElementById('ct-v').focus()});
+document.getElementById('costForm').addEventListener('submit',()=>{const i=document.getElementById('ct-v'),v=i.value.trim(),bad=v===''||!/^\d+(\.\d{1,2})?$/.test(v);i.classList.toggle('is-invalid',bad);i.closest('.field').querySelector('.help.err').hidden=!bad;if(bad)return;
+ const t=(+v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});cur.dataset.cost=t;cur.innerHTML=t;cur.classList.add('tnum');document.getElementById('m-cost').hidden=true;toast('حُفظت التكلفة '+t+' ر.س وأُعيد تقييم الرصيد')})})();</script>
+</body>
+</html>

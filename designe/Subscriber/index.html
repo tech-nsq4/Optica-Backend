@@ -1,0 +1,46 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>OpticFlow</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/i18n.js"></script>
+<style>
+html,body{height:100%}
+.gate{min-height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:28px;
+  padding-block:40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.gate-brand{display:flex;align-items:center;gap:12px}
+.gate-brand .logo{width:46px;height:46px;font-size:1.1rem}
+.gate-brand b{font-family:var(--f-display);font-size:1.4rem;font-weight:600}
+.doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;width:min(820px,100%)}
+.door{position:relative;overflow:hidden;border-radius:16px;padding:28px 26px;min-height:250px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;color:#fff;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.door:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(10,30,40,.22);text-decoration:none}
+.door.shop{background:#0E5E6F}
+.door.admin{background:#2B3A55}
+.door h2{font-size:1.5rem;color:#fff}
+.door p{opacity:.85;max-width:30ch;margin-top:6px}
+.door .go{display:inline-flex;align-items:center;gap:8px;font-weight:600;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:8px 16px;align-self:flex-start}
+.door .ring{position:absolute;inset-inline-start:-90px;bottom:-110px;width:280px;height:280px;border-radius:50%;border:1px solid rgba(255,255,255,.16);pointer-events:none}
+.door .ring::after{content:"";position:absolute;inset:44px;border-radius:50%;border:1px solid rgba(255,255,255,.12)}
+.door .tag{color:rgba(255,255,255,.7)}
+.gate-foot{color:var(--muted);font-size:.8rem;text-align:center}
+@media (max-width:640px){.doors{grid-template-columns:minmax(0,1fr)}.door{min-height:200px}}
+@media (prefers-reduced-motion:reduce){.door{transition:none}.door:hover{transform:none}}
+</style>
+
+<main class="gate" dir="rtl" lang="ar">
+ <div class="gate-brand"><div class="logo">OF</div><b>OpticFlow</b></div>
+ <div class="doors">
+  <a class="door shop" href="login.html">
+   <div><div class="tag">alnukhba.opticflow.sa</div><h2>دخول المحل</h2><p>لصاحب المحل وموظفيه: البيع، والفحص، وطلبات النظارات، والمخزون، والفواتير.</p></div>
+   <span class="go">الدخول بالجوال وكلمة المرور ←</span><span class="ring"></span>
+  </a>
+  <a class="door admin" href="admin-login.html">
+   <div><div class="tag">admin.opticflow.sa</div><h2>دخول إدارة المنصة</h2><p>لفريق نسق فقط: المحلات المشتركة، والاشتراكات، والدعم، وإعدادات النظام.</p></div>
+   <span class="go">الدخول بالبريد والتحقق الثنائي ←</span><span class="ring"></span>
+  </a>
+ </div>
+ <p class="gate-foot">نموذج تجريبي ببيانات وهمية · نسق</p>
+</main>
+
+</body></html>

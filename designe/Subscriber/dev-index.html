@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>فهرس الشاشات للمطوّر · OpticFlow</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/i18n.js"></script>
+<style>
+.hub{margin-inline:auto;max-width:1100px}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:end}
+.flow{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.flow a{border:1px solid var(--line);background:var(--surface);border-radius:var(--r-sm);padding:8px 12px;color:var(--fg);font-weight:500;text-decoration:none}
+.flow a:hover{border-color:var(--brand-fg)}
+.flow .arr{color:var(--muted)}
+.screens{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.scr{border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:6px;color:var(--fg);text-decoration:none}
+.scr:hover{border-color:var(--brand-fg);text-decoration:none}
+.scr b{font-family:var(--f-display);font-weight:600}
+.scr .r{display:flex;justify-content:space-between;align-items:center;gap:8px}
+@media (max-width:980px){.hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+</head>
+<body>
+<div class="page hub">
+ <div class="hero">
+  <div class="stack"><div class="eyebrow">OpticFlow · ملف التسليم للمطوّرين · الإصدار 1.0</div>
+   <h1 style="font-size:1.9rem">واجهات نظام محلات النظارات</h1>
+   <p class="muted">37 صفحة HTML تفصيلية بالتصميم النهائي والبيانات الواقعية. كل صفحة تتحول إلى صفحة Inertia + React في Laravel. افتح أي شاشة ثم اضغط زر <b class="mono">ملاحظات المطوّر</b> أسفل الصفحة لترى الرابط والصلاحية وأسماء الحقول وقواعد التحقق والـ API.</p></div>
+  <div class="card cb stack small">
+   <div class="sum"><span class="muted">التقنية المستهدفة</span><b>Laravel 12 + Inertia + React</b></div>
+   <div class="sum"><span class="muted">الاتجاه واللغة</span><b>عربي RTL، أرقام لاتينية</b></div>
+   <div class="sum"><span class="muted">الوضع الداكن</span><b>مدعوم في كل الشاشات</b></div>
+   <div class="sum"><span class="muted">الهوية</span><b>لون وشعار لكل محل</b></div>
+   <div class="row"><a class="btn pri sm" href="tech.html"><i data-i="book"></i> المرجع التقني</a><a class="btn sm" href="styleguide.html">دليل المكوّنات</a></div>
+  </div>
+ </div>
+
+ <section class="stack">
+  <h2>رحلة العميل في المحل</h2>
+  <div class="flow"><a href="appointments.html">1. موعد الفحص</a><span class="arr">←</span><a href="exams.html">2. فحص النظر والوصفة</a><span class="arr">←</span><a href="ready.html">جاهز لاختيار النظارة</a><span class="arr">←</span><a href="pos.html">3. البيع والعربون</a><span class="arr">←</span><a href="orders.html">4. المعمل</a><span class="arr">←</span><a href="order-detail.html">5. الجاهزية والإشعار</a><span class="arr">←</span><a href="invoice-detail.html">6. التسليم والفاتورة</a><span class="arr">←</span><a href="zatca.html">7. التبليغ لزاتكا</a></div>
+ </section>
+
+ <section class="stack"><h2>الدخول والاشتراك</h2><div class="screens">
+  <a class="scr" href="login.html"><div class="r"><b>تسجيل الدخول</b><span class="tag">Auth/Login</span></div><span class="small muted">بالجوال ورمز تحقق، بدون كلمات مرور مشتركة.</span></a>
+  <a class="scr" href="signup.html"><div class="r"><b>تسجيل محل جديد</b><span class="tag">Auth/Signup</span></div><span class="small muted">معالج من 4 خطوات، وتجربة مجانية 14 يومًا.</span></a>
+ </div></section>
+
+ <section class="stack"><h2>التشغيل اليومي</h2><div class="screens">
+  <a class="scr" href="dashboard.html"><div class="r"><b>نظرة عامة</b><span class="tag">Dashboard/Index</span></div><span class="small muted">المؤشرات، والمبيعات، والجاهز للتسليم، والتنبيهات.</span></a>
+  <a class="scr" href="pos.html"><div class="r"><b>نقطة البيع</b><span class="tag">Pos/Index</span></div><span class="small muted">الوصفة تُربط تلقائيًا، وطلب المعمل، والتأمين، وتقسيم الدفع.</span></a>
+  <a class="scr" href="orders.html"><div class="r"><b>طلبات النظارات</b><span class="tag">Orders/Index</span></div><span class="small muted">لوحة مراحل التصنيع من الطلب حتى التسليم.</span></a>
+  <a class="scr" href="order-detail.html"><div class="r"><b>تفاصيل الطلب</b><span class="tag">Orders/Show</span></div><span class="small muted">الوصفة المعتمدة، والمواصفات، والسجل، والحساب.</span></a>
+  <a class="scr" href="appointments.html"><div class="r"><b>مواعيد الفحص</b><span class="tag">Appointments/Index</span></div><span class="small muted">جدول يومي لكل أخصائي، والحجز، والتذكير.</span></a>
+ </div></section>
+
+ <section class="stack"><h2>العيادة والعملاء</h2><div class="screens">
+  <a class="scr" href="customers.html"><div class="r"><b>العملاء</b><span class="tag">Customers/Index</span></div><span class="small muted">بحث، وفلاتر التأمين، والفحص السنوي المتأخر.</span></a>
+  <a class="scr" href="customer-detail.html"><div class="r"><b>ملف العميل</b><span class="tag">Customers/Show</span></div><span class="small muted">تاريخ الوصفات وتطور النظر، والطلبات، والفواتير، والتأمين.</span></a>
+  <a class="scr" href="customer-form.html"><div class="r"><b>نموذج العميل</b><span class="tag">Customers/Form</span></div><span class="small muted">مع حالات الخطأ، والتأمين، والمنشآت، والموافقات.</span></a>
+  <a class="scr" href="exams.html"><div class="r"><b>فحوصات النظر</b><span class="tag">Exams/Index</span></div><span class="small muted">القائمة بالفلاتر، وما تحوّل منها لطلب نظارة.</span></a>
+  <a class="scr" href="exam-detail.html"><div class="r"><b>تفاصيل الفحص</b><span class="tag">Exams/Show</span></div><span class="small muted">الوصفة كاملة، والمقارنة بالسابق، والطباعة والإرسال.</span></a>
+  <a class="scr" href="exam-form.html"><div class="r"><b>فحص جديد</b><span class="tag">Exams/Form</span></div><span class="small muted">جدول OD/OS الكامل، وPD، وفحوصات إضافية، والتحقق.</span></a>
+ </div></section>
+
+ <section class="stack"><h2>المخزون</h2><div class="screens">
+  <a class="scr" href="inventory.html"><div class="r"><b>الأصناف والأرصدة</b><span class="tag">Inventory/Index</span></div><span class="small muted">رصيد كل فرع، والاستلام من المورد، والاستيراد من Excel.</span></a>
+  <a class="scr" href="product-form.html"><div class="r"><b>نموذج الصنف</b><span class="tag">Products/Form</span></div><span class="small muted">حقول تتغير حسب الفئة: إطار، عدسة، لاصقة.</span></a>
+  <a class="scr" href="purchases.html"><div class="r"><b>المشتريات</b><span class="tag">Purchases/Index</span></div><span class="small muted">فواتير الموردين والموردون والمستحقات.</span></a>
+  <a class="scr" href="purchase-form.html"><div class="r"><b>فاتورة شراء</b><span class="tag">Purchases/Form</span></div><span class="small muted">الكميات وتكلفة الوحدة وأثرها على متوسط التكلفة.</span></a>
+  <a class="scr" href="transfers.html"><div class="r"><b>التحويلات</b><span class="tag">Transfers/Index</span></div><span class="small muted">إرسال واستلام بين الفروع، ومعالجة النقص.</span></a>
+ </div></section>
+
+ <section class="stack"><h2>المالية</h2><div class="screens">
+  <a class="scr" href="invoices.html"><div class="r"><b>الفواتير</b><span class="tag">Invoices/Index</span></div><span class="small muted">فلاتر حسب النوع وحالة زاتكا والفترة.</span></a>
+  <a class="scr" href="invoice-detail.html"><div class="r"><b>الفاتورة الضريبية</b><span class="tag">Invoices/Show</span></div><span class="small muted">تصميم الطباعة، وQR، وتوزيع الخصم، وبيانات زاتكا.</span></a>
+  <a class="scr" href="return.html"><div class="r"><b>الإرجاع</b><span class="tag">Returns/Create</span></div><span class="small muted">إشعار دائن بالتناسب، مع التأمين والعربون.</span></a>
+  <a class="scr" href="insurance.html"><div class="r"><b>التأمين</b><span class="tag">Insurance/Index</span></div><span class="small muted">المطالبات وحالاتها، والأهلية، والرفض.</span></a>
+  <a class="scr" href="zatca.html"><div class="r"><b>زاتكا</b><span class="tag">Zatca/Index</span></div><span class="small muted">ربط كل فرع بـ OTP، والطابور، والأخطاء.</span></a>
+  <a class="scr" href="reports.html"><div class="r"><b>التقارير</b><span class="tag">Reports/Index</span></div><span class="small muted">المبيعات، والإقرار الضريبي، والموظفون.</span></a>
+ </div></section>
+
+ <section class="stack"><h2>إدارة المحل</h2><div class="screens">
+  <a class="scr" href="cost-reports.html"><div class="r"><b>التكاليف والأرباح</b><span class="tag">Reports/Costs</span></div><span class="small muted">الربح الإجمالي حسب الفئة والصنف.</span></a>
+  <a class="scr" href="team.html"><div class="r"><b>الموظفون</b><span class="tag">Team/Index</span></div><span class="small muted">القائمة بالفلاتر حسب الفرع والدور والحالة.</span></a>
+  <a class="scr" href="team-member.html"><div class="r"><b>إضافة موظف</b><span class="tag">Team/Form</span></div><span class="small muted">جوال وكلمة مرور، والدور، وفروع محددة، واستثناءات.</span></a>
+  <a class="scr" href="roles.html"><div class="r"><b>الأدوار والصلاحيات</b><span class="tag">Roles/Index</span></div><span class="small muted">58 صلاحية في 13 وحدة، مع الحدود ونسخ الأدوار.</span></a>
+  <a class="scr" href="settings.html"><div class="r"><b>إعدادات المحل</b><span class="tag">Settings/Index</span></div><span class="small muted">المنشأة، والفروع، والهوية، والبيع، والرسائل، والاشتراك.</span></a>
+ </div></section>
+
+ <section class="stack"><h2>إدارة المنصة (Super Admin) · admin.opticflow.sa</h2><p class="small muted">منطقة منفصلة لفريق نسق، بقائمة ولون مختلفين، ولا يصل لها موظفو المحلات.</p><div class="screens">
+  <a class="scr" href="admin-login.html"><div class="r"><b>دخول فريق المنصة</b><span class="tag">Admin/Login</span></div><span class="small muted">بريد وكلمة مرور وتحقق ثنائي إلزامي.</span></a>
+  <a class="scr" href="admin.html"><div class="r"><b>لوحة المنصة</b><span class="tag">Admin/Dashboard</span></div><span class="small muted">الإيراد الشهري، وما يحتاج تدخلًا، وحالة الأنظمة.</span></a>
+  <a class="scr" href="admin-tenants.html"><div class="r"><b>المحلات المشتركة</b><span class="tag">Admin/Tenants</span></div><span class="small muted">كل المحلات وحالاتها وباقاتها.</span></a>
+  <a class="scr" href="admin-tenant.html"><div class="r"><b>إدارة محل</b><span class="tag">Admin/Tenants/Show</span></div><span class="small muted">الاستخدام، والاشتراك، والدخول للدعم، والإيقاف.</span></a>
+  <a class="scr" href="admin-tenant-new.html"><div class="r"><b>إضافة محل</b><span class="tag">Admin/Tenants/Create</span></div><span class="small muted">للعقود المباشرة مع فريق المبيعات.</span></a>
+  <a class="scr" href="admin-billing.html"><div class="r"><b>الاشتراكات والمدفوعات</b><span class="tag">Admin/Billing</span></div><span class="small muted">فواتير الاشتراك، والمدفوعات الفاشلة، والكوبونات.</span></a>
+  <a class="scr" href="admin-plans.html"><div class="r"><b>الباقات والأسعار</b><span class="tag">Admin/Plans</span></div><span class="small muted">الحدود والوحدات لكل باقة.</span></a>
+  <a class="scr" href="admin-support.html"><div class="r"><b>الدعم الفني</b><span class="tag">Admin/Support</span></div><span class="small muted">تذاكر المحلات والردود.</span></a>
+  <a class="scr" href="admin-health.html"><div class="r"><b>حالة الأنظمة</b><span class="tag">Admin/Health</span></div><span class="small muted">زاتكا، والطوابير، والرسائل، والنسخ الاحتياطي.</span></a>
+  <a class="scr" href="admin-settings.html"><div class="r"><b>إعدادات المنصة</b><span class="tag">Admin/Settings</span></div><span class="small muted">الضريبة، والمزوّدون، والقوائم، والإعلانات.</span></a>
+  <a class="scr" href="admin-team.html"><div class="r"><b>فريق المنصة</b><span class="tag">Admin/Team</span></div><span class="small muted">موظفو نسق وصلاحياتهم.</span></a>
+ </div></section>
+
+ <div class="note"><i data-i="info"></i><div>البيانات في كل الشاشات وهمية ومتسقة فيما بينها (نفس العملاء والأرقام)، لتسهيل تتبّع العملية من شاشة لأخرى. الأزرار تعرض ردًا شكليًا فقط ولا تحفظ شيئًا.</div></div>
+</div>
+<script src="assets/app.js"></script>
+
+</body>
+</html>

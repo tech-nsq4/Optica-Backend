@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>طلبات النظارات · OpticFlow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/i18n.js"></script>
+</head>
+<body data-page="orders">
+<div class="shell"><aside id="rail"></aside><main class="work"><header id="topbar"></header>
+<div class="page">
+ <div class="head"><div class="grow"><h1>طلبات النظارات</h1><p>كل نظارة طبية تمر بهذه المراحل حتى يستلمها العميل. الطلب يُنشأ تلقائيًا من نقطة البيع.</p></div>
+  <div class="seg"><button class="on">لوحة</button><button>جدول</button></div></div>
+
+ <div class="toolbar">
+  <div class="search" style="max-width:280px"><input type="search" placeholder="رقم الطلب أو اسم العميل" aria-label="بحث الطلبات"><span><i data-i="search"></i></span></div>
+  <select class="inp" style="width:auto" aria-label="المعمل"><option>كل المعامل</option><option>معمل إيسيلور</option><option>معمل زايس فيجن</option><option>المعمل الداخلي</option></select>
+  <div class="chips" data-multi><button class="chip on">المتأخرة فقط</button></div>
+  <span class="grow"></span><span class="pill danger">1 متأخر</span><span class="pill warn">2 موعدها اليوم</span>
+ </div>
+
+ <div class="board" data-dev="OrdersBoard">
+  <div class="col"><div class="col-h"><b>طلب جديد</b><span class="pill plain">2</span></div>
+   <a class="job" href="order-detail.html"><div class="pimg" style="aspect-ratio:3/1"><img src="assets/products/fr-silver.svg" alt="" style="width:60%"></div><div class="r"><span class="tag">J-1047</span><span class="small muted">بعد 3 أيام</span></div><b>لمى الحربي</b><div class="small muted">Calvin Klein معدني رفيع · أحادية 1.56</div><div class="r small"><span class="muted">المعمل الداخلي</span><span>متبقٍ 428.00</span></div></a>
+   <a class="job" href="order-detail.html"><div class="pimg" style="aspect-ratio:3/1"><img src="assets/products/fr-kids.svg" alt="" style="width:60%"></div><div class="r"><span class="tag">J-1048</span><span class="small muted">بعد 4 أيام</span></div><b>هند الغامدي</b><div class="small muted">Nano Vista أطفال · فوتوكروميك 1.56</div><div class="r small"><span class="muted">زايس فيجن</span><span>متبقٍ 573.00</span></div></a>
+  </div>
+  <div class="col"><div class="col-h"><b>في المعمل</b><span class="pill plain">2</span></div>
+   <a class="job late" href="order-detail.html"><div class="pimg" style="aspect-ratio:3/1"><img src="assets/products/fr-sport-black.svg" alt="" style="width:60%"></div><div class="r"><span class="tag">J-1044</span><span class="pill danger">متأخر يوم</span></div><b>فهد المطيري</b><div class="small muted">Oakley إيردروب · أحادية 1.74</div><div class="r small"><span class="muted">إيسيلور</span><span>متبقٍ 940.00</span></div></a>
+   <a class="job" href="order-detail.html"><div class="pimg" style="aspect-ratio:3/1"><img src="assets/products/fr-havana.svg" alt="" style="width:60%"></div><div class="r"><span class="tag">J-1043</span><span class="small muted">بعد يومين</span></div><b>عبدالله الدوسري</b><div class="small muted">Tom Ford هافانا · متعددة البؤر 1.60</div><div class="r small"><span class="muted">زايس فيجن</span><span>متبقٍ 1,605.00</span></div></a>
+  </div>
+  <div class="col"><div class="col-h"><b>الجودة والتركيب</b><span class="pill plain">1</span></div>
+   <a class="job" href="order-detail.html"><div class="pimg" style="aspect-ratio:3/1"><img src="assets/products/fr-titanium.svg" alt="" style="width:60%"></div><div class="r"><span class="tag">J-1045</span><span class="pill warn">اليوم</span></div><b>سارة العتيبي</b><div class="small muted">Lindberg تيتانيوم · 1.67 BlueGuard</div><div class="r small"><span class="muted">إيسيلور</span><span>متبقٍ 1,325.00</span></div></a>
+  </div>
+  <div class="col"><div class="col-h"><b>جاهزة للتسليم</b><span class="pill plain">2</span></div>
+   <a class="job" href="order-detail.html"><div class="pimg" style="aspect-ratio:3/1"><img src="assets/products/fr-clear.svg" alt="" style="width:60%"></div><div class="r"><span class="tag">J-1046</span><span class="small muted">منذ اليوم</span></div><b>محمد القحطاني</b><div class="small muted">ماركة المحل شفاف · 1.56</div><div class="r small"><span class="pill ok">أُشعر 10:42</span><span>متبقٍ 229.00</span></div></a>
+   <a class="job" href="order-detail.html"><div class="pimg" style="aspect-ratio:3/1"><img src="assets/products/fr-browline.svg" alt="" style="width:60%"></div><div class="r"><span class="tag">J-1049</span><span class="small muted">منذ أمس</span></div><b>نورة الشهري</b><div class="small muted">Ray-Ban كلوب ماستر · 1.67</div><div class="r small"><span class="pill warn">لم يُشعر</span><span>متبقٍ 691.00</span></div></a>
+  </div>
+  <div class="col"><div class="col-h"><b>سُلّمت</b><span class="pill plain">آخر 7 أيام: 14</span></div>
+   <a class="job" href="order-detail.html"><div class="pimg" style="aspect-ratio:3/1"><img src="assets/products/fr-silver.svg" alt="" style="width:60%"></div><div class="r"><span class="tag">J-1042</span><span class="small muted">31 أكتوبر</span></div><b>خالد الشمري</b><div class="small muted">Calvin Klein · أحادية 1.56</div><div class="r small"><span class="pill ok">مدفوعة</span><span class="muted">سلطان</span></div></a>
+  </div>
+ </div>
+ <p class="small muted">اسحب البطاقة لعمود آخر لتغيير المرحلة، أو افتحها لإجراءات أكثر. نقل الطلب إلى «سُلّمت» يتطلب تحصيل المتبقي.</p>
+</div></main></div>
+
+<aside class="devnotes" aria-label="ملاحظات المطوّر">
+ <h2><i data-i="code"></i> طلبات النظارات</h2>
+ <h3>المسار</h3>
+ <pre>GET   /orders?view=board&amp;lab=&amp;late=1   → Inertia: Orders/Index
+PATCH /api/orders/{id}/stage   { "stage": "lab" }
+POST  /api/orders/{id}/notify  (قالب order_ready)</pre>
+ <h3>الصلاحية</h3><p><code>orders.view</code> للعرض، <code>orders.update_stage</code> للنقل. التسليم (<code>delivered</code>) يحتاج <code>sales.create</code> لأنه يحصّل مبلغًا.</p>
+ <h3>المراحل (enum OrderStage)</h3>
+ <table><tbody><tr><td><code>new</code></td><td>طلب جديد</td></tr><tr><td><code>lab</code></td><td>في المعمل</td></tr><tr><td><code>qc</code></td><td>الجودة والتركيب</td></tr><tr><td><code>ready</code></td><td>جاهزة للتسليم</td></tr><tr><td><code>delivered</code></td><td>سُلّمت</td></tr><tr><td><code>cancelled</code></td><td>ملغي (لا يظهر في اللوحة)</td></tr></tbody></table>
+ <h3>قواعد الانتقال</h3>
+ <ul>
+  <li>لا يُسمح بالقفز للخلف إلا من <code>qc</code> إلى <code>lab</code> (إعادة للمعمل) مع سبب إلزامي.</li>
+  <li><code>ready</code> → يُرسل إشعار تلقائي إذا كان <code>tenant.auto_notify_ready=true</code>، ويُسجّل <code>notified_at</code>.</li>
+  <li><code>delivered</code> → فقط إذا <code>balance_due = 0</code>. يفتح نافذة التحصيل لو فيه متبقٍ.</li>
+  <li>كل نقل يسجّل صفًا في <code>order_events</code> (stage, user_id, note, created_at).</li>
+  <li>«متأخر»: <code>due_at &lt; today</code> والمرحلة قبل ready.</li>
+ </ul>
+ <h3>Drag &amp; Drop</h3><p>استخدم <code>@dnd-kit/core</code>. حدّث الواجهة فورًا (optimistic) وارجع للحالة السابقة عند رفض الخادم.</p>
+</aside>
+<script src="assets/app.js"></script>
+</body>
+</html>

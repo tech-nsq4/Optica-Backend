@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>فحوصات النظر · OpticFlow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/i18n.js"></script>
+</head>
+<body data-page="exams">
+<div class="shell"><aside id="rail"></aside><main class="work"><header id="topbar"></header>
+<div class="page">
+ <div class="head"><div class="grow"><h1>فحوصات النظر</h1><p>كل الفحوصات المسجلة. اضغط على أي فحص لعرض الوصفة كاملة.</p></div>
+  <a class="btn pri" href="exam-form.html"><i data-i="plus"></i> فحص جديد</a></div>
+
+ <div class="kpis"><div class="kpi"><span class="muted small">فحوصات اليوم</span><span class="v">4</span><span class="d muted">3 مكتملة · 1 مسودة</span></div><div class="kpi"><span class="muted small">هذا الشهر</span><span class="v">96</span></div><div class="kpi"><span class="muted small">تحولت لطلب نظارة</span><span class="v">71%</span><span class="d up">▲ 5% عن الشهر الماضي</span></div><div class="kpi"><span class="muted small">بانتظار الفحص الآن</span><span class="v">1</span><span class="d"><a href="appointments.html">فهد المطيري · وصل 16:00</a></span></div></div>
+
+ <div class="toolbar" data-dev="ExamFilters">
+  <div class="search" style="max-width:300px"><input type="search" id="xq" placeholder="اسم العميل أو الجوال" aria-label="بحث الفحوصات"><span><i data-i="search"></i></span></div>
+  <div class="seg" id="xperiod"><button class="on" data-p="all">الكل</button><button data-p="today">اليوم</button><button data-p="week">هذا الأسبوع</button></div>
+  <select class="inp" style="width:auto" id="xexaminer" aria-label="الأخصائي"><option value="">كل الأخصائيين</option><option>د. ليان المالكي</option><option>أ. ماجد الحارثي</option></select>
+  <select class="inp" style="width:auto" id="xtype" aria-label="نوع الوصفة"><option value="">كل الأنواع</option><option>بعيد</option><option>قراءة</option><option>متعدد البؤر</option><option>عدسات لاصقة</option></select>
+ </div>
+
+ <section class="card"><div class="tbl-wrap"><table>
+  <thead><tr><th>العميل</th><th>التاريخ</th><th>الأخصائي</th><th>النوع</th><th>OD</th><th>OS</th><th>PD</th><th>الحالة</th><th>بعد الفحص</th></tr></thead>
+  <tbody id="xrows">
+   <tr class="click" data-href="exam-detail.html" data-p="today week" data-x="د. ليان المالكي" data-t="بعيد"><td><b>فهد المطيري</b><div class="xs muted num">0558821407</div></td><td class="small">اليوم 16:20</td><td class="small">د. ليان المالكي</td><td><span class="pill plain">بعيد</span></td><td class="num small">−4.75 / −1.25 × 10</td><td class="num small">−5.00 / −1.00 × 175</td><td class="num small">64</td><td><span class="pill warn">مسودة</span></td><td><a class="btn sm" href="exam-form.html">إكمال</a></td></tr>
+   <tr class="click" data-href="exam-detail.html" data-p="today week" data-x="أ. ماجد الحارثي" data-t="بعيد"><td><b>لمى الحربي</b><div class="xs muted num">0534418826</div></td><td class="small">اليوم 11:05</td><td class="small">أ. ماجد الحارثي</td><td><span class="pill plain">بعيد</span></td><td class="num small">−0.75 / −0.50 × 135</td><td class="num small">−1.00</td><td class="num small">61</td><td><span class="pill ok">نهائية</span></td><td><a class="tag" href="order-detail.html">J-1047</a></td></tr>
+   <tr class="click" data-href="exam-detail.html" data-p="today week" data-x="د. ليان المالكي" data-t="بعيد"><td><b>محمد القحطاني</b><div class="xs muted num">0503318820</div></td><td class="small">اليوم 10:30</td><td class="small">د. ليان المالكي</td><td><span class="pill plain">بعيد</span></td><td class="num small">−1.25</td><td class="num small">−1.50 / −0.25 × 90</td><td class="num small">65</td><td><span class="pill ok">نهائية</span></td><td><a class="tag" href="order-detail.html">J-1046</a></td></tr>
+   <tr class="click" data-href="exam-detail.html" data-p="today week" data-x="د. ليان المالكي" data-t="بعيد"><td><b>سارة العتيبي</b><div class="xs muted num">0551234871</div></td><td class="small">اليوم 09:40</td><td class="small">د. ليان المالكي</td><td><span class="pill plain">بعيد</span></td><td class="num small">−2.25 / −0.75 × 180</td><td class="num small">−2.00 / −0.50 × 170</td><td class="num small">63</td><td><span class="pill ok">نهائية</span></td><td><a class="tag" href="order-detail.html">J-1045</a></td></tr>
+   <tr class="click" data-href="exam-detail.html" data-p="week" data-x="د. ليان المالكي" data-t="قراءة"><td><b>هند الغامدي</b><div class="xs muted num">0591143385</div></td><td class="small">31 أكتوبر</td><td class="small">د. ليان المالكي</td><td><span class="pill plain">قراءة</span></td><td class="num small">+0.75 ADD +1.50</td><td class="num small">+0.75 / −0.25 × 100</td><td class="num small">60</td><td><span class="pill ok">نهائية</span></td><td><a class="tag" href="order-detail.html">J-1048</a></td></tr>
+   <tr class="click" data-href="exam-detail.html" data-p="" data-x="د. ليان المالكي" data-t="متعدد البؤر"><td><b>عبدالله الدوسري</b><div class="xs muted num">0532209176</div></td><td class="small">25 أكتوبر</td><td class="small">د. ليان المالكي</td><td><span class="pill info plain">متعدد البؤر</span></td><td class="num small">+1.50 / −0.50 × 85 ADD +2.00</td><td class="num small">+1.75 / −0.75 × 95</td><td class="num small">66</td><td><span class="pill ok">نهائية</span></td><td><a class="tag" href="order-detail.html">J-1043</a></td></tr>
+   <tr class="click" data-href="exam-detail.html" data-p="" data-x="أ. ماجد الحارثي" data-t="عدسات لاصقة"><td><b>ريم الزهراني</b><div class="xs muted num">0549901233</div></td><td class="small">22 أكتوبر</td><td class="small">أ. ماجد الحارثي</td><td><span class="pill plain">عدسات لاصقة</span></td><td class="num small">−3.00 BC 8.6</td><td class="num small">−3.25 BC 8.6</td><td class="num small">—</td><td><span class="pill ok">نهائية</span></td><td><span class="small muted">لم تشترِ</span> <a class="btn ghost sm" href="pos.html">بيع</a></td></tr>
+  </tbody></table></div>
+  <div class="empty" id="xempty" hidden><i data-i="eye"></i><b>لا توجد فحوصات مطابقة</b><a class="btn sm" href="exam-form.html">فحص جديد</a></div>
+  <div class="cf pager"><span class="small muted" id="xcount">7 من 1,284 فحصًا</span><div class="seg"><button aria-label="السابق"><i data-i="prev"></i></button><button class="on">1</button><button>2</button><button aria-label="التالي"><i data-i="next"></i></button></div></div>
+ </section>
+</div></main></div>
+
+<aside class="devnotes" aria-label="ملاحظات المطوّر">
+ <h2><i data-i="code"></i> قائمة الفحوصات</h2>
+ <pre>GET /exams?q=&amp;period=today|week|month&amp;examiner=&amp;type=&amp;status=   → Inertia: Exams/Index
+    (paginate 25، الأحدث أولًا)</pre>
+ <h3>الصلاحية</h3><p><code>prescriptions.view</code>. الأخصائي يرى كل فحوصات فرعه، والكاشير يرى القائمة بدون قيم الوصفة إذا لم يُمنح الصلاحية.</p>
+ <h3>الأعمدة</h3><ul><li>OD/OS بصيغة مختصرة: <code>SPH / CYL × AXIS</code>، وتُحذف القيم الفارغة.</li><li>«بعد الفحص»: رقم طلب النظارة إن وُجد (<code>orders.prescription_id</code>)، وإلا زر بيع. هذا مؤشر التحويل (Conversion).</li><li>مسودة = <code>status=draft</code> (فحص لم يكتمل)، وزرها «إكمال».</li></ul>
+ <h3>المؤشرات</h3><p>«تحولت لطلب نظارة» = الفحوصات النهائية التي لها طلب خلال 30 يومًا ÷ كل الفحوصات النهائية.</p>
+</aside>
+<script src="assets/app.js"></script>
+<script>
+(function(){const rows=[...document.querySelectorAll('#xrows tr')];let per='all';
+function f(){const q=document.getElementById('xq').value.trim(),ex=document.getElementById('xexaminer').value,ty=document.getElementById('xtype').value;let n=0;
+ rows.forEach(r=>{const ok=(!q||r.textContent.includes(q))&&(per==='all'||r.dataset.p.split(' ').includes(per))&&(!ex||r.dataset.x===ex)&&(!ty||r.dataset.t===ty);r.hidden=!ok;if(ok)n++});
+ document.getElementById('xempty').hidden=n>0;document.getElementById('xcount').textContent=n+' من 1,284 فحصًا'}
+document.getElementById('xq').addEventListener('input',f);document.getElementById('xexaminer').addEventListener('change',f);document.getElementById('xtype').addEventListener('change',f);
+document.getElementById('xperiod').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){per=b.dataset.p;f()}});})();
+</script>
+</body>
+</html>

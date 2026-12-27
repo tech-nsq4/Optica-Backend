@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>فحص النظر · OpticFlow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/i18n.js"></script>
+</head>
+<body data-page="exam-form" data-parent="exams">
+<div class="shell"><aside id="rail"></aside><main class="work"><header id="topbar"></header>
+<div class="page">
+ <nav class="crumbs"><a href="exams.html">فحوصات النظر</a><span>/</span><span>فحص جديد</span></nav>
+ <div class="head"><div class="grow"><h1>فحص جديد</h1><p>من موعد فهد المطيري 16:00 · د. ليان المالكي · غرفة الفحص 1</p></div></div>
+
+ <div class="grid g-side">
+  <form class="card" data-ok="حُفظت الوصفة في ملف العميل" action="#" data-dev="ExamForm">
+   <div class="cb stack-lg">
+    <div class="form-grid g3">
+     <div class="field"><label for="e-c">العميل <span class="req">*</span></label><select class="inp" id="e-c" required><option>فهد المطيري · 0558821407</option></select></div>
+     <div class="field"><label for="e-x">الأخصائي</label><select class="inp" id="e-x"><option>د. ليان المالكي</option><option>أ. ماجد الحارثي</option></select></div>
+     <div class="field"><label for="e-d">تاريخ الفحص</label><input class="inp" id="e-d" type="date" value="2026-11-03"></div>
+    </div>
+
+    <div class="field"><label>نوع الوصفة</label><div class="seg"><button type="button" class="on">بعيد</button><button type="button">قراءة</button><button type="button">متعدد البؤر</button><button type="button">عدسات لاصقة</button></div></div>
+
+    <div>
+     <div class="row" style="justify-content:space-between;margin-bottom:8px"><h3>القياسات</h3><button class="btn ghost sm" type="button" data-toast="نُسخت قيم الوصفة السابقة (20 أكتوبر)"><i data-i="copy"></i> نسخ الوصفة السابقة</button></div>
+     <div class="rx rx-in" data-dev="RxInputGrid"><div class="tbl-wrap"><table>
+      <thead><tr><th></th><th>SPH</th><th>CYL</th><th>AXIS</th><th>ADD</th><th>PRISM</th><th>BASE</th><th>VA</th></tr></thead>
+      <tbody>
+       <tr><td>OD</td><td><input value="-4.75" step="0.25" type="number" aria-label="OD SPH"></td><td><input value="-1.25" step="0.25" type="number" aria-label="OD CYL"></td><td><input value="10" type="number" aria-label="OD AXIS"></td><td><input placeholder="—" aria-label="OD ADD"></td><td><input placeholder="—" aria-label="OD PRISM"></td><td><input placeholder="—" aria-label="OD BASE"></td><td><input value="6/7.5" aria-label="OD VA"></td></tr>
+       <tr><td>OS</td><td><input value="-5.00" step="0.25" type="number" aria-label="OS SPH"></td><td><input value="-1.00" step="0.25" type="number" aria-label="OS CYL"></td><td><input value="195" type="number" aria-label="OS AXIS" style="border-color:var(--danger)"></td><td><input placeholder="—" aria-label="OS ADD"></td><td><input placeholder="—" aria-label="OS PRISM"></td><td><input placeholder="—" aria-label="OS BASE"></td><td><input value="6/7.5" aria-label="OS VA"></td></tr>
+      </tbody></table></div>
+      <div class="meta"><span style="color:var(--danger)">OS AXIS يجب أن يكون بين 0 و180</span><span>SPH وCYL بخطوات 0.25</span></div></div>
+    </div>
+
+    <div class="form-grid g3">
+     <div class="field"><label for="e-pd">PD بعيد (mm) <span class="req">*</span></label><input class="inp num" id="e-pd" value="64" required></div>
+     <div class="field"><label for="e-pdn">PD قريب (mm)</label><input class="inp num" id="e-pdn"></div>
+     <div class="field"><label for="e-mono">PD أحادي OD / OS</label><input class="inp num" id="e-mono" placeholder="32 / 32"></div>
+    </div>
+
+    <details class="card" style="padding:12px 14px"><summary style="cursor:pointer;font-weight:600">فحوصات إضافية (اختيارية)</summary>
+     <div class="form-grid" style="margin-top:12px">
+      <div class="field"><label for="e-iop">ضغط العين IOP (mmHg) OD / OS</label><input class="inp num" id="e-iop" placeholder="15 / 16"></div>
+      <div class="field"><label for="e-k">قياس القرنية K-readings</label><input class="inp num" id="e-k" placeholder="للعدسات اللاصقة"></div>
+      <div class="field full"><label for="e-cl">العدسات اللاصقة: BC / DIA / الماركة</label><input class="inp" id="e-cl" placeholder="8.6 / 14.2 / Acuvue Oasys"></div>
+     </div></details>
+
+    <div class="field"><label for="e-n">ملاحظات وتوصيات الأخصائي</label><textarea class="inp" id="e-n" rows="3">زيادة في قصر النظر 0.25 في العين اليمنى. يُنصح بعدسات 1.67 لتقليل السماكة.</textarea></div>
+    <div class="note warn"><i data-i="alert"></i><div>النظام <b>لا يشخّص</b> ولا يقترح قيمًا. القيم يدخلها الأخصائي المرخّص ويتحمل مسؤوليتها.</div></div>
+   </div>
+   <div class="cf"><button class="btn" type="button" data-toast="حُفظت كمسودة">حفظ كمسودة</button><div class="row"><button class="btn" type="submit">حفظ الوصفة</button><button class="btn" type="button" data-toast="حُفظت الوصفة وأُرسلت للطابعة"><i data-i="print"></i> حفظ وطباعة الوصفة</button><a class="btn pri" href="pos.html?exam=EX-2291" data-dev="SaveAndStartSale"><i data-i="pos"></i> حفظ وبدء البيع</a></div></div>
+  </form>
+
+  <aside class="stack-lg">
+   <section class="card"><div class="ch"><h2>الوصفة السابقة</h2><span class="small muted">20 أكتوبر 2026</span></div><div class="cb">
+    <div class="rx"><div class="tbl-wrap"><table><thead><tr><th></th><th>SPH</th><th>CYL</th><th>AXIS</th></tr></thead><tbody>
+     <tr><td>OD</td><td class="num">−4.50</td><td class="num">−1.25</td><td class="num">10°</td></tr><tr><td>OS</td><td class="num">−5.00</td><td class="num">−1.00</td><td class="num">175°</td></tr></tbody></table></div>
+     <div class="meta"><span>PD 64</span><span>د. ليان المالكي</span></div></div>
+   </div></section>
+   <section class="card"><div class="ch"><h2>العميل</h2></div><div class="cb"><dl class="dl"><dt>العمر</dt><dd>34 سنة</dd><dt>التأمين</dt><dd><span class="pill ok">بوبا · A</span></dd><dt>آخر نظارة</dt><dd>J-1044 (في المعمل)</dd></dl></div></section>
+  </aside>
+ </div>
+</div></main></div>
+
+<aside class="devnotes" aria-label="ملاحظات المطوّر">
+ <h2><i data-i="code"></i> فحص النظر</h2>
+ <h3>المسار</h3>
+ <pre>GET  /exams/create?customer=&amp;appointment=   → Inertia: Exams/Form
+POST /prescriptions                         → StorePrescriptionRequest
+     ?then=pos  ⇒ redirect /pos?customer=ID&amp;rx=ID</pre>
+ <h3>الصلاحية</h3><p><code>prescriptions.create</code> (أخصائي فقط). التعديل بعد 24 ساعة ممنوع، ويُنشأ فحص جديد بدلًا منه.</p>
+ <h3>الجدول: prescriptions</h3>
+ <pre>id, tenant_id, branch_id, customer_id, examiner_id, appointment_id,
+type (distance|reading|progressive|contact),
+od_sph, od_cyl, od_axis, od_add, od_prism, od_base, od_va,
+os_sph, os_cyl, os_axis, os_add, os_prism, os_base, os_va,
+pd_far, pd_near, pd_od, pd_os,
+iop_od, iop_os, cl_bc, cl_dia, cl_brand,
+notes, status (draft|final), examined_at</pre>
+ <h3>Validation</h3>
+ <pre>*_sph   nullable|numeric|between:-30,30|multiple_of:0.25
+*_cyl   nullable|numeric|between:-10,10|multiple_of:0.25
+*_axis  required_with:*_cyl|integer|between:0,180
+*_add   nullable|numeric|between:0.5,4|multiple_of:0.25
+pd_far  required|numeric|between:40,80
+at least one of od_sph / os_sph is required</pre>
+ <h3>واجهة الإدخال</h3>
+ <ul>
+  <li>التنقل بين الخانات بـ <kbd>Tab</kbd> بالترتيب: OD من اليسار لليمين ثم OS. الأرقام تُعرض LTR دائمًا.</li>
+  <li>تُعرض القيم بإشارة صريحة (+1.50، −2.25) ومنزلتين عشريتين.</li>
+  <li>نوع «متعدد البؤر» يجعل ADD مطلوبًا. نوع «عدسات لاصقة» يُظهر BC وDIA.</li>
+  <li>القيم تُخزن decimal(5,2)، وليس float.</li>
+ </ul>
+</aside>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>التحويلات · OpticFlow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/i18n.js"></script>
+</head>
+<body data-page="transfers">
+<div class="shell"><aside id="rail"></aside><main class="work"><header id="topbar"></header>
+<div class="page">
+ <div class="head"><div class="grow"><h1>التحويلات بين الفروع</h1><p>الفرع المرسل يُخرج البضاعة، والفرع المستلم يؤكد الوصول. الرصيد بينهما «في الطريق».</p></div>
+  <button class="btn pri" data-open="m-tr"><i data-i="plus"></i> تحويل جديد</button></div>
+ <div class="seg"><button class="on">الكل</button><button>بانتظار استلامي <span class="pill plain">1</span></button><button>أرسلتها</button></div>
+ <section class="card" data-dev="TransfersTable"><div class="tbl-wrap"><table>
+  <thead><tr><th>الرقم</th><th>من</th><th>إلى</th><th>الأصناف</th><th>أنشأه</th><th>التاريخ</th><th>الحالة</th><th></th></tr></thead>
+  <tbody>
+   <tr><td class="tag">TR-0042</td><td>التحلية</td><td>العليا</td><td>3 أصناف · 7 قطع</td><td>جود الفيفي</td><td>اليوم 10:10</td><td data-st><span class="pill warn">في الطريق</span></td><td class="end"><button class="btn sm pri" data-done="أُضيف للرصيد" data-status="مستلم|ok" data-toast="أُكّد الاستلام: 7 قطع أُضيفت لرصيد العليا">تأكيد الاستلام</button></td></tr>
+   <tr><td class="tag">TR-0041</td><td>العليا</td><td>الخبر</td><td>Tom Ford هافانا × 2</td><td>منيرة القحطاني</td><td>1 نوفمبر</td><td><span class="pill ok">مستلم</span></td><td></td></tr>
+   <tr><td class="tag">TR-0040</td><td>العليا</td><td>التحلية</td><td>2 صنف · 10 قطع</td><td>منيرة القحطاني</td><td>28 أكتوبر</td><td><span class="pill danger">نقص قطعة</span><div class="xs muted">استُلم 9 من 10</div></td><td></td></tr>
+  </tbody></table></div></section>
+</div></main></div>
+
+<div class="ov" id="m-tr" hidden><div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="tr-t">
+ <div class="mh"><h2 id="tr-t">تحويل جديد</h2><button class="btn ghost sm" data-close aria-label="إغلاق"><i data-i="x"></i></button></div>
+ <form class="mb" data-ok="أُنشئ التحويل TR-0043 وخُصم من رصيد المرسل" action="#">
+  <div class="form-grid"><div class="field"><label for="t-f">من</label><select class="inp" id="t-f"><option>فرع العليا</option></select></div><div class="field"><label for="t-t">إلى <span class="req">*</span></label><select class="inp" id="t-t" required><option value="">اختر</option><option>فرع التحلية</option><option>فرع الخبر</option></select><span class="help err" hidden>اختر الفرع المستلم</span></div></div>
+  <div class="search" style="max-width:none"><input placeholder="ابحث أو امسح الباركود" aria-label="إضافة صنف للتحويل"><span><i data-i="search"></i></span></div>
+  <div class="tbl-wrap"><table><thead><tr><th>الصنف</th><th class="end">المتاح عندك</th><th class="end">الكمية</th></tr></thead><tbody>
+   <tr><td>Ray-Ban كلوب ماستر</td><td class="end num">9</td><td class="end"><input class="inp num" style="width:70px" value="3" aria-label="الكمية"></td></tr>
+   <tr><td>Alcon ديليز توتال 1</td><td class="end num">26</td><td class="end"><input class="inp num" style="width:70px" value="10" aria-label="الكمية"></td></tr>
+  </tbody></table></div>
+  <div class="field"><label for="t-n">ملاحظة</label><input class="inp" id="t-n" placeholder="مثال: لطلب عميل في الخبر"></div>
+  <div class="mf" style="padding:0;border:0"><button type="button" class="btn" data-close>إلغاء</button><button class="btn pri" type="submit">إرسال التحويل</button></div>
+ </form></div></div>
+
+<aside class="devnotes" aria-label="ملاحظات المطوّر">
+ <h2><i data-i="code"></i> التحويلات</h2>
+ <pre>GET  /transfers?box=incoming|outgoing      → Inertia: Transfers/Index
+POST /api/transfers                       { to_branch_id, items[], note }
+POST /api/transfers/{id}/receive          { items: [{product_id, received_qty}] }</pre>
+ <h3>الجداول</h3><pre>transfers: id, tenant_id, number, from_branch_id, to_branch_id,
+  status (in_transit|received|discrepancy|cancelled),
+  created_by, received_by, sent_at, received_at, note
+transfer_items: transfer_id, product_id, qty, received_qty</pre>
+ <h3>قواعد</h3><ul><li>الإرسال: حركة <code>transfer_out</code> فورًا من المرسل.</li><li>الاستلام: حركة <code>transfer_in</code> بالكمية المستلمة فعلًا. أي فرق ⇒ حالة discrepancy وتنبيه لمدير الفرع المرسل.</li><li>الإلغاء مسموح فقط قبل الاستلام ويعيد الرصيد.</li><li>المستخدم لا يستلم إلا لفرع مسموح له.</li></ul>
+</aside>
+<script src="assets/app.js"></script>
+</body>
+</html>

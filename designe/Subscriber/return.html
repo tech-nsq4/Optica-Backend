@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>إرجاع · OpticFlow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/i18n.js"></script>
+</head>
+<body data-page="return" data-parent="invoices">
+<div class="shell"><aside id="rail"></aside><main class="work"><header id="topbar"></header>
+<div class="page">
+ <nav class="crumbs"><a href="invoices.html">الفواتير</a><span>/</span><a href="invoice-detail.html">INV-B1-000232</a><span>/</span><span>إرجاع</span></nav>
+ <div class="head"><div class="grow"><h1>إرجاع من الفاتورة <span class="num">INV-B1-000232</span></h1><p>يصدر <b>إشعار دائن</b> مرتبط بالفاتورة الأصلية ويُبلَّغ لزاتكا. الخصم الأصلي يُوزَّع بالتناسب، والمخزون يعود للفرع.</p></div></div>
+
+ <form class="grid g-side" data-ok="صدر الإشعار الدائن CN-B1-000007" action="#">
+  <section class="card" data-dev="ReturnLines"><div class="ch"><h2>الأصناف المرتجعة</h2></div><div class="tbl-wrap"><table>
+   <thead><tr><th class="sel"></th><th>الصنف</th><th class="end">المباع</th><th class="end">أُرجع سابقًا</th><th class="end">يُرجع الآن</th><th class="end">قيمة الإرجاع</th><th>حالة القطعة</th></tr></thead>
+   <tbody>
+    <tr><td class="sel"><input type="checkbox" checked aria-label="إرجاع الإطار"></td><td><div class="row" style="flex-wrap:nowrap"><div class="pimg thumb"><img src="assets/products/fr-titanium.svg" alt=""></div><div><b>Lindberg إير تيتانيوم</b><div class="xs muted">بعد خصم 142.90</div></div></div></td><td class="end num">1</td><td class="end num">0</td><td class="end"><div class="qty"><button type="button">+</button><span>1</span><button type="button">−</button></div></td><td class="end tnum">1,963.17</td><td><select class="inp" aria-label="حالة القطعة"><option>سليمة · تعود للمخزون</option><option>تالفة · لا تعود</option></select></td></tr>
+    <tr><td class="sel"><input type="checkbox" disabled aria-label="العدسات"></td><td><div class="row" style="flex-wrap:nowrap"><div class="pimg thumb"><img src="assets/products/ln-167.svg" alt=""></div><div><b>Zeiss 1.67 BlueGuard</b><div class="xs" style="color:var(--warn)">مصنّعة حسب الوصفة: تُرجع لعيب مصنعي فقط</div></div></div></td><td class="end num">1</td><td class="end num">0</td><td class="end"><div class="qty"><button type="button" disabled>+</button><span>0</span><button type="button" disabled>−</button></div></td><td class="end tnum muted">0.00</td><td></td></tr>
+    <tr><td class="sel"><input type="checkbox" aria-label="البخاخ"></td><td><div class="row" style="flex-wrap:nowrap"><div class="pimg thumb"><img src="assets/products/ac-spray.svg" alt=""></div><div><b>بخاخ تنظيف العدسات</b></div></div></td><td class="end num">1</td><td class="end num">0</td><td class="end"><div class="qty"><button type="button">+</button><span>0</span><button type="button">−</button></div></td><td class="end tnum muted">0.00</td><td></td></tr>
+   </tbody></table></div>
+   <div class="cb form-grid">
+    <div class="field"><label for="r-reason">سبب الإرجاع <span class="req">*</span></label><select class="inp" id="r-reason" required><option value="">اختر السبب</option><option>عيب مصنعي</option><option>الإطار لا يناسب العميل</option><option>خطأ في الطلب</option><option>العميل غيّر رأيه خلال فترة الاسترجاع</option></select><span class="help err" hidden>السبب إلزامي في الإشعار الدائن (زاتكا)</span></div>
+    <div class="field"><label for="r-note">ملاحظة</label><input class="inp" id="r-note"></div>
+   </div>
+  </section>
+
+  <aside class="stack-lg">
+   <section class="card" data-dev="RefundSummary"><div class="ch"><h2>ملخص الإشعار الدائن</h2></div><div class="cb stack">
+    <div class="sum"><span class="muted">الخاضع للضريبة</span><span class="tnum">1,707.10</span></div>
+    <div class="sum"><span class="muted">الضريبة 15%</span><span class="tnum">256.07</span></div>
+    <div class="sum total"><span>قيمة الإشعار</span><span class="tnum">1,963.17</span></div>
+    <div class="note warn"><i data-i="alert"></i><div>الفاتورة عليها حصة تأمين 800 ر.س. يُخصم نصيب التأمين من المسترد للعميل، وتُعدَّل المطالبة CLM-2216.</div></div>
+    <div class="sum small"><span class="muted">نصيب التأمين من المرتجع (بالتناسب)</span><span class="tnum">− 617.96</span></div>
+    <div class="sum small"><span class="muted">نصيب العميل من المرتجع</span><span class="tnum">1,345.21</span></div>
+    <div class="sum small"><span class="muted">يُلغى من المتبقي عليه (لم يدفعه بعد)</span><span class="tnum">− 474.21</span></div>
+    <div class="sum"><b>يُسترد للعميل نقدًا</b><b class="tnum">871.00</b></div>
+    <div class="field"><label for="r-m">طريقة الاسترداد</label><select class="inp" id="r-m"><option>نفس طريقة الدفع (مدى 500 ثم نقدي 371)</option><option>نقدي</option><option>رصيد للعميل</option></select></div>
+    <div class="note"><i data-i="info"></i><div>المسترد لا يتجاوز ما دفعه العميل فعلًا (871.00). الفرق يُخصم من المتبقي على طلبه.</div></div>
+    <button class="btn pri block" type="submit">إصدار الإشعار الدائن</button>
+    <p class="xs muted">يحتاج موافقة المدير إذا تجاوز 1,000 ر.س.</p>
+   </div></section>
+  </aside>
+ </form>
+</div></main></div>
+
+<aside class="devnotes" aria-label="ملاحظات المطوّر">
+ <h2><i data-i="code"></i> الإرجاع (إشعار دائن)</h2>
+ <pre>GET  /invoices/{invoice}/return       → Inertia: Returns/Create
+POST /api/invoices/{invoice}/credit-notes
+{ "lines": [{ "invoice_line_id": 1, "qty": 1, "restock": true }],
+  "reason": "frame_not_suitable", "note": "", "refund_method": "original",
+  "approval_pin": "****"  // إذا تجاوز الحد }</pre>
+ <h3>الحساب (لكل بند)</h3>
+ <pre>unit_net  = (line.taxable / line.qty)       // بعد الخصم الموزّع
+refund_net = unit_net × qty
+refund_vat = round(refund_net × vat_rate)
+insurance_part = round(refund_total × invoice.insurance_share / invoice.total)
+customer_refund = min(refund_total − insurance_part, invoice.paid − already_refunded)</pre>
+ <h3>قواعد</h3>
+ <ul>
+  <li>الإشعار الدائن = <code>invoices</code> بنوع <code>credit</code>، و<code>original_invoice_id</code>، و<code>return_reason</code> (إلزامي في XML: InstructionNote)، وBillingReference.</li>
+  <li>الكمية المرتجعة ≤ المباع − المرتجع سابقًا (قفل على صفوف invoice_lines).</li>
+  <li>عدسات <code>made_to_order=true</code> تُرجع فقط بسبب «عيب مصنعي».</li>
+  <li><code>restock=true</code> ⇒ حركة مخزون <code>return</code>. التالف لا يعود للمخزون ويُسجَّل كـ write-off.</li>
+  <li>لو الفاتورة الأصلية ضريبية B2B يمر الإشعار بـ clearance قبل إعطائه للعميل.</li>
+  <li>إشعار مدين (<code>debit</code>) بنفس الشاشة لزيادة مبلغ فاتورة (نادر)، بصلاحية <code>invoices.debit_note</code>.</li>
+ </ul>
+</aside>
+<script src="assets/app.js"></script>
+</body>
+</html>

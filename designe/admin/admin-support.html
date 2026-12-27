@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الدعم الفني · OpticFlow Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<style>.msg{border-radius:var(--r-sm);padding:10px 12px;max-width:85%}.msg.them{background:var(--surface-2)}.msg.us{background:color-mix(in srgb,var(--brand) 10%,var(--surface));margin-inline-start:auto}</style>
+</head>
+<body data-page="admin-support" data-area="admin">
+<div class="shell"><aside id="rail"></aside><main class="work"><header id="topbar"></header>
+<div class="page">
+ <div class="head"><div class="grow"><h1>الدعم الفني</h1><p>التذاكر التي يرسلها المحلات من داخل النظام (زر «مساعدة»). متوسط أول رد: 18 دقيقة.</p></div></div>
+ <div class="seg"><button class="on">المفتوحة <small>4</small></button><button>بانتظار المحل</button><button>المغلقة</button></div>
+ <div class="grid g-side">
+  <section class="card"><div class="tbl-wrap"><table>
+   <thead><tr><th>التذكرة</th><th>المحل</th><th>الأولوية</th><th>المسؤول</th><th>منذ</th><th>الحالة</th></tr></thead><tbody>
+    <tr><td><b class="small">فواتير فرع جدة مرفوضة من زاتكا</b><div class="tag">#2231</div></td><td>عيون الخليج</td><td><span class="pill danger">عاجلة</span></td><td class="small">حازم</td><td class="small">40 د</td><td data-st><span class="pill warn">مفتوحة</span></td></tr>
+    <tr><td><b class="small">كيف أضيف فرعًا جديدًا؟</b><div class="tag">#2230</div></td><td>نظارات رؤية</td><td><span class="pill">عادية</span></td><td class="small muted">—</td><td class="small">2 س</td><td><span class="pill warn">مفتوحة</span></td></tr>
+    <tr><td><b class="small">طلب ربط مع دفترة</b><div class="tag">#2228</div></td><td>بصريات الأفق</td><td><span class="pill info">ميزة</span></td><td class="small">سارة</td><td class="small">أمس</td><td><span class="pill warn">مفتوحة</span></td></tr>
+    <tr><td><b class="small">الطابعة لا تطبع الإيصال</b><div class="tag">#2227</div></td><td>نظارات الصفوة</td><td><span class="pill">عادية</span></td><td class="small">سارة</td><td class="small">أمس</td><td><span class="pill warn">مفتوحة</span></td></tr>
+   </tbody></table></div></section>
+  <section class="card" data-dev="TicketThread"><div class="ch"><div class="grow"><h2>#2231 · فواتير فرع جدة مرفوضة</h2><div class="xs muted">عيون الخليج · ماجد الزهراني</div></div><span class="pill danger">عاجلة</span></div>
+   <div class="cb stack" id="thread">
+    <div class="msg them small">3 فواتير من فرع جدة ظهرت «مرفوضة» من الصبح. العميل ينتظر فاتورته.<div class="xs muted" style="margin-top:4px">ماجد · 10:05</div></div>
+    <div class="msg us small">نراجعها الآن. الخطأ BR-KSA-37: رقم المبنى في عنوان الفرع 3 أرقام بدل 4.<div class="xs muted" style="margin-top:4px">حازم · 10:21</div></div>
+   </div>
+   <form class="cb stack" id="reply" data-custom action="#" style="border-top:1px solid var(--line)">
+    <textarea class="inp" id="replyText" rows="3" aria-label="الرد">صحّحنا رقم المبنى إلى 2241 من جهتكم بعد موافقتك، وأُعيد إرسال الفواتير الثلاث وقبلتها زاتكا.</textarea>
+    <div class="row" style="justify-content:space-between"><a class="btn ghost sm" href="admin-tenant.html"><i data-i="store"></i> فتح المحل</a><div class="row"><button type="button" class="btn sm" data-done="أُغلقت" data-done-class="ok" data-toast="أُغلقت التذكرة وأُرسل استبيان رضا">إغلاق التذكرة</button><button class="btn pri sm" type="submit">إرسال الرد</button></div></div>
+   </form></section>
+ </div>
+</div></main></div>
+<aside class="devnotes" aria-label="ملاحظات المطوّر"><h2><i data-i="code"></i> الدعم الفني</h2><pre>support_tickets: id, tenant_id, user_id, subject, priority, status, assignee_id
+support_messages: ticket_id, author_type (tenant_user|platform_user), body, attachments
+POST /admin/support/{ticket}/reply · /close · /assign</pre><ul><li>المحل يفتح التذكرة من زر «مساعدة» داخل النظام، ويُرفق تلقائيًا: الصفحة، والفرع، وآخر خطأ.</li><li>إشعار للمحل برسالة وداخل النظام عند الرد.</li><li>يمكن لاحقًا استبدالها بـ Freshdesk أو Zendesk عبر Webhook.</li></ul></aside>
+<script src="assets/app.js"></script>
+<script>document.getElementById('reply').addEventListener('submit',()=>{const t=document.getElementById('replyText');if(!t.value.trim())return;document.getElementById('thread').insertAdjacentHTML('beforeend',`<div class="msg us small">${t.value.replace(/</g,'&lt;')}<div class="xs muted" style="margin-top:4px">حازم · الآن</div></div>`);t.value='';toast('أُرسل الرد وأُشعر المحل')});</script>
+</body>
+</html>

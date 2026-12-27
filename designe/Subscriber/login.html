@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>تسجيل الدخول · OpticFlow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/i18n.js"></script>
+</head>
+<body data-page="login">
+<div class="auth">
+ <section class="art"><div class="lens"></div>
+  <div class="row"><div class="logo" style="background:rgba(255,255,255,.16)">ن</div><div><b style="font-family:var(--f-display);font-size:1.1rem">نظارات النخبة</b><div style="opacity:.75;font-size:.8rem">مدعوم من OpticFlow</div></div></div>
+  <div class="stack" style="position:relative"><h1>من الفحص إلى استلام النظارة، في نظام واحد.</h1><p>الوصفة تنتقل للكاشير، والطلب يذهب للمعمل، والعميل يصله إشعار عندما تجهز نظارته، والفاتورة تُبلَّغ لزاتكا تلقائيًا.</p></div>
+  <div style="opacity:.7;font-size:.78rem;position:relative">© 2026 OpticFlow · من نسق</div>
+ </section>
+
+ <section class="panel">
+  <div class="tabs" data-tabs="login" hidden><button class="on" data-tab="pw">دخول</button><button data-tab="forgot">نسيت</button><button data-tab="code">رمز</button><button data-tab="newpw">جديدة</button></div>
+  <div data-tabset="login">
+   <form class="stack" data-panel="pw" id="loginForm" data-custom action="#" data-dev="LoginForm">
+    <div><h2 style="font-size:1.4rem">تسجيل الدخول</h2><p class="muted" style="margin-top:4px">بجوالك وكلمة المرور التي أعطاك إياها مدير المحل.</p></div>
+    <div class="field"><label for="l-p">رقم الجوال</label><input class="inp num" id="l-p" required pattern="05[0-9]{8}" placeholder="05xxxxxxxx" inputmode="tel" autocomplete="username" style="font-size:1.05rem;padding:11px" value="0533310987"><span class="help err" hidden>أدخل رقم جوال يبدأ بـ 05 ويتكون من 10 أرقام</span></div>
+    <div class="field"><div class="row" style="justify-content:space-between"><label for="l-pw">كلمة المرور</label><a href="#" class="small" data-tab="forgot">نسيت كلمة المرور؟</a></div>
+     <div class="inp-group"><input class="inp" id="l-pw" type="password" required autocomplete="current-password" style="font-size:1.05rem;padding:11px"><button type="button" class="addon" id="pwEye" style="cursor:pointer;border-radius:var(--r-sm) 0 0 var(--r-sm)" aria-label="إظهار كلمة المرور"><i data-i="eye"></i></button></div>
+     <span class="help err" hidden>اكتب كلمة المرور</span></div>
+    <label class="check small"><input type="checkbox" checked> تذكّرني على هذا الجهاز</label>
+    <div class="note danger" id="loginErr" hidden><i data-i="alert"></i><div>الجوال أو كلمة المرور غير صحيحة. بقيت <b>3</b> محاولات قبل إيقاف الدخول 15 دقيقة.</div></div>
+    <button class="btn pri lg block" type="submit">دخول</button>
+    <p class="small muted">للتجربة: أي كلمة مرور من 6 أحرف فأكثر. مالك محل جديد؟ <a href="signup.html">ابدأ تجربة مجانية</a></p>
+   </form>
+
+   <form class="stack" data-panel="forgot" hidden data-ok="أُرسل رمز التحقق" data-next="code" action="#">
+    <div><h2 style="font-size:1.4rem">استعادة كلمة المرور</h2><p class="muted" style="margin-top:4px">سنرسل رمز تحقق إلى جوالك المسجّل.</p></div>
+    <div class="field"><label for="f-p">رقم الجوال</label><input class="inp num" id="f-p" required pattern="05[0-9]{8}" placeholder="05xxxxxxxx" inputmode="tel"><span class="help err" hidden>رقم جوال غير صحيح</span></div>
+    <button class="btn pri lg block" type="submit">إرسال الرمز</button>
+    <a href="#" class="small" data-tab="pw">رجوع لتسجيل الدخول</a>
+   </form>
+
+   <form class="stack" data-panel="code" hidden data-ok="تم التحقق" data-next="newpw" action="#">
+    <div><h2 style="font-size:1.4rem">أدخل رمز التحقق</h2><p class="muted" style="margin-top:4px">أُرسل إلى <span class="num">0533••••87</span></p></div>
+    <div class="otp"><input maxlength="1" inputmode="numeric" aria-label="رقم 1" autocomplete="one-time-code"><input maxlength="1" inputmode="numeric" aria-label="رقم 2"><input maxlength="1" inputmode="numeric" aria-label="رقم 3"><input maxlength="1" inputmode="numeric" aria-label="رقم 4"><input maxlength="1" inputmode="numeric" aria-label="رقم 5"><input maxlength="1" inputmode="numeric" aria-label="رقم 6"></div>
+    <button class="btn pri lg block" type="submit">تحقق</button>
+    <p class="small muted">إعادة الإرسال بعد <span class="num">0:42</span></p>
+   </form>
+
+   <form class="stack" data-panel="newpw" hidden data-ok="تم تغيير كلمة المرور. سجّل الدخول الآن" data-next="pw" action="#">
+    <div><h2 style="font-size:1.4rem">كلمة مرور جديدة</h2></div>
+    <div class="field"><label for="n-1">كلمة المرور الجديدة</label><input class="inp" id="n-1" type="password" required minlength="8" autocomplete="new-password"><span class="help">8 أحرف على الأقل، وتحتوي رقمًا</span></div>
+    <div class="field"><label for="n-2">تأكيد كلمة المرور</label><input class="inp" id="n-2" type="password" required autocomplete="new-password"></div>
+    <button class="btn pri lg block" type="submit">حفظ</button>
+   </form>
+  </div>
+ </section>
+</div>
+
+<aside class="devnotes" aria-label="ملاحظات المطوّر">
+ <h2><i data-i="code"></i> تسجيل الدخول</h2>
+ <pre>GET  /login                        → Inertia: Auth/Login
+POST /login              { phone, password, remember }
+POST /password/otp       { phone }        ⇒ SMS OTP
+POST /password/verify    { phone, code }  ⇒ reset token (10 min)
+POST /password/reset     { token, password, password_confirmation }</pre>
+ <h3>قواعد الأمان</h3>
+ <ul>
+  <li>كلمة المرور bcrypt/argon2. الحد الأدنى 8 أحرف ورقم واحد (المدير يمكنه فرض أقوى من إعدادات المحل).</li>
+  <li>5 محاولات خاطئة لنفس الجوال ⇒ قفل 15 دقيقة (<code>RateLimiter</code>)، وتنبيه للمالك عند تكرارها.</li>
+  <li>رسالة الخطأ واحدة دائمًا «الجوال أو كلمة المرور غير صحيحة»، فلا يُعرف إن كان الرقم مسجلًا.</li>
+  <li><code>must_change_password=true</code> (من المدير عند الإنشاء أو إعادة التعيين) ⇒ يُطلب التغيير بعد الدخول مباشرة.</li>
+  <li>الموظف الموقوف أو خارج نطاق فروعه النشطة لا يدخل: «حسابك موقوف، راجع مدير المحل».</li>
+  <li>اختياري للمالك والمحاسب: تحقق ثنائي (رمز SMS أو تطبيق مصادقة) من إعدادات المحل.</li>
+  <li>المحل يُحدَّد من الدومين الفرعي، فالجوال نفسه يمكن أن يكون موظفًا في محلين مختلفين.</li>
+ </ul>
+</aside>
+<script src="assets/app.js"></script>
+<script>
+(function(){const pw=document.getElementById('l-pw');document.getElementById('pwEye').addEventListener('click',()=>{pw.type=pw.type==='password'?'text':'password'});
+document.getElementById('loginForm').addEventListener('submit',e=>{const p=document.getElementById('l-p');const okP=/^05\d{8}$/.test(p.value);p.classList.toggle('is-invalid',!okP);p.closest('.field').querySelector('.help.err').hidden=okP;
+ if(!pw.value){pw.classList.add('is-invalid');pw.closest('.field').querySelector('.help.err').hidden=false;return}
+ if(!okP)return;if(pw.value.length<6){document.getElementById('loginErr').hidden=false;return}location.href='dashboard.html'});})();
+</script>
+</body>
+</html>

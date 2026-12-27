@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مواعيد الفحص · OpticFlow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/i18n.js"></script>
+</head>
+<body data-page="appointments">
+<div class="shell"><aside id="rail"></aside><main class="work"><header id="topbar"></header>
+<div class="page">
+ <div class="head"><div class="grow"><h1>مواعيد الفحص</h1><p>فرع العليا · الثلاثاء 3 نوفمبر · 10 مواعيد</p></div>
+  <div class="seg"><button aria-label="اليوم السابق"><i data-i="prev"></i></button><button class="on">اليوم</button><button aria-label="اليوم التالي"><i data-i="next"></i></button></div>
+  <div class="seg"><button class="on">يوم</button><button>أسبوع</button></div>
+  <button class="btn pri" data-open="m-book"><i data-i="plus"></i> حجز موعد</button></div>
+
+ <div class="tbl-wrap" data-dev="DayCalendar">
+  <div class="cal" style="grid-template-columns:64px repeat(2,minmax(240px,1fr))">
+   <div class="hh"></div><div class="hh"><span class="avatar">ل</span>د. ليان المالكي <span class="small muted">· 9:00 – 21:00</span></div><div class="hh"><span class="avatar">م</span>أ. ماجد الحارثي <span class="small muted">· 16:00 – 22:00</span></div>
+
+   <div class="t">09:30</div><div class="slot"><a class="appt done" href="customer-detail.html"><b>سارة العتيبي</b><span class="small">فحص شامل · مكتمل</span></a></div><div class="slot off"></div>
+   <div class="t">10:00</div><div class="slot free" data-open="m-book"></div><div class="slot off"></div>
+   <div class="t">10:30</div><div class="slot"><a class="appt done" href="customer-detail.html"><b>محمد القحطاني</b><span class="small">متابعة · مكتمل</span></a></div><div class="slot off"></div>
+   <div class="t">11:00</div><div class="slot"><a class="appt noshow" href="customer-detail.html"><b>يوسف العنزي</b><span class="small">فحص شامل · لم يحضر</span></a></div><div class="slot off"></div>
+   <div class="t">11:30</div><div class="slot free" data-open="m-book"></div><div class="slot off"></div>
+   <div class="t">12:00</div><div class="slot off"></div><div class="slot off"></div>
+   <div class="t">16:00</div><div class="slot"><a class="appt arrived tall" href="exam-form.html"><b>فهد المطيري</b><span class="small">فحص شامل 60 د · وصل ← ابدأ الفحص</span></a></div><div class="slot free" data-open="m-book"></div>
+   <div class="t">16:30</div><div class="slot"></div><div class="slot"><a class="appt booked" href="customer-detail.html"><b>ريم الزهراني</b><span class="small">تجربة عدسات لاصقة</span></a></div>
+   <div class="t">17:00</div><div class="slot free" data-open="m-book"></div><div class="slot free" data-open="m-book"></div>
+   <div class="t">17:30</div><div class="slot"><a class="appt booked" href="customer-detail.html"><b>هند الغامدي</b><span class="small">متابعة · تذكير أُرسل</span></a></div><div class="slot free" data-open="m-book"></div>
+   <div class="t">18:00</div><div class="slot free" data-open="m-book"></div><div class="slot"><a class="appt booked" href="order-detail.html"><b>خالد الشمري</b><span class="small">استلام نظارة J-1042</span></a></div>
+   <div class="t">18:30</div><div class="slot free" data-open="m-book"></div><div class="slot free" data-open="m-book"></div>
+  </div>
+ </div>
+ <div class="row small"><span class="pill info">محجوز</span><span class="pill warn">وصل</span><span class="pill ok">مكتمل</span><span class="pill">لم يحضر</span><span class="muted">· الخانات المخططة خارج دوام الأخصائي</span></div>
+</div></main></div>
+
+<div class="ov" id="m-book" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="bk-t">
+ <div class="mh"><h2 id="bk-t">حجز موعد</h2><button class="btn ghost sm" data-close aria-label="إغلاق"><i data-i="x"></i></button></div>
+ <form class="mb" data-ok="حُجز الموعد وأُرسل تأكيد للعميل" action="#">
+  <div class="field"><label for="bk-c">العميل <span class="req">*</span></label><select class="inp" id="bk-c" required><option value="">ابحث واختر</option><option>أمل السبيعي · 0569930027</option><option>تركي البقمي · 0551129087</option></select><span class="help err" hidden>اختر العميل أو أضف عميلًا جديدًا</span></div>
+  <div class="form-grid">
+   <div class="field"><label for="bk-t2">نوع الموعد</label><select class="inp" id="bk-t2"><option>فحص نظر شامل · 30 د</option><option>تجربة عدسات لاصقة · 30 د</option><option>متابعة · 15 د</option><option>استلام نظارة · 15 د</option></select></div>
+   <div class="field"><label for="bk-e">الأخصائي</label><select class="inp" id="bk-e"><option>د. ليان المالكي</option><option>أ. ماجد الحارثي</option></select></div>
+   <div class="field"><label for="bk-d">التاريخ</label><input class="inp" type="date" id="bk-d" value="2026-11-03"></div>
+   <div class="field"><label for="bk-h">الوقت</label><select class="inp" id="bk-h"><option>17:00</option><option>18:30</option><option>19:00</option></select><span class="help">الأوقات المتاحة فقط</span></div>
+  </div>
+  <label class="check"><input type="checkbox" checked> تأكيد واتساب الآن وتذكير قبل الموعد بـ 3 ساعات</label>
+  <div class="mf" style="padding:0;border:0"><button type="button" class="btn" data-close>إلغاء</button><button class="btn pri" type="submit">حجز</button></div>
+ </form></div></div>
+
+<aside class="devnotes" aria-label="ملاحظات المطوّر">
+ <h2><i data-i="code"></i> مواعيد الفحص</h2>
+ <h3>المسار</h3>
+ <pre>GET   /appointments?date=2026-11-03&amp;view=day   → Inertia: Appointments/Index
+GET   /api/appointments/slots?examiner=&amp;date=&amp;type=
+POST  /api/appointments
+PATCH /api/appointments/{id}  { status | starts_at }</pre>
+ <h3>الصلاحية</h3><p><code>appointments.view</code>، <code>appointments.manage</code>. الأخصائي يرى جدوله وجدول زملائه في نفس الفرع.</p>
+ <h3>الجدول: appointments</h3>
+ <pre>id, tenant_id, branch_id, customer_id, examiner_id (users),
+type (exam|contact_trial|follow_up|pickup),
+starts_at (datetime), duration_min, status
+(booked|arrived|done|noshow|cancelled),
+order_id (nullable, للاستلام), reminder_sent_at, notes</pre>
+ <h3>قواعد</h3>
+ <ul>
+  <li>دوام الأخصائي من <code>staff_schedules</code> (day_of_week, from, to). الخانات خارجه غير قابلة للحجز.</li>
+  <li>منع التداخل على مستوى قاعدة البيانات: فحص (examiner_id, starts_at) في Transaction.</li>
+  <li>التذكير: Scheduler كل 15 دقيقة يرسل لمواعيد بعد 3 ساعات لم يُرسل لها.</li>
+  <li>«وصل» على موعد فحص ⇒ زر «ابدأ الفحص» يفتح <code>/exams/create?appointment=ID</code>.</li>
+  <li>«لم يحضر» تُحسب تلقائيًا بعد 30 دقيقة من الموعد إن بقي booked (اختياري في الإعدادات).</li>
+ </ul>
+</aside>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>حالة الأنظمة · OpticFlow Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="admin-health" data-area="admin">
+<div class="shell"><aside id="rail"></aside><main class="work"><header id="topbar"></header>
+<div class="page">
+ <div class="head"><div class="grow"><h1>حالة الأنظمة</h1><p>آخر فحص قبل 30 ثانية · السيرفر: UpCloud فرانكفورت</p></div><button class="btn" data-toast="أُعيد الفحص: كل الخدمات تعمل"><i data-i="refresh"></i> فحص الآن</button></div>
+ <section class="card" data-dev="ServiceStatus"><div class="tbl-wrap"><table>
+  <thead><tr><th>الخدمة</th><th>الحالة</th><th>المؤشر</th><th>التفاصيل</th><th></th></tr></thead><tbody>
+   <tr><td><b>التطبيق</b></td><td><span class="pill ok">يعمل</span></td><td class="num small">p95 180ms</td><td class="small muted">99.98% خلال 30 يومًا</td><td></td></tr>
+   <tr><td><b>قاعدة البيانات MySQL</b></td><td><span class="pill ok">يعمل</span></td><td class="num small">2.1 GB</td><td class="small muted">مساحة القرص المتبقية 61%</td><td></td></tr>
+   <tr><td><b>طابور المهام (Horizon)</b></td><td><span class="pill ok">يعمل</span></td><td class="num small">12 منتظرة</td><td class="small muted">طابور zatca: 3 · فشل اليوم: 1</td><td class="end"><button class="btn ghost sm" data-done="أُعيدت" data-toast="أُعيدت المهمة الفاشلة للطابور">إعادة الفاشلة</button></td></tr>
+   <tr><td><b>بوابة زاتكا · الإنتاج</b></td><td><span class="pill ok">يعمل</span></td><td class="num small">420ms</td><td class="small muted">قبول 99.6% اليوم · 1 رفض بسبب بيانات المحل</td><td></td></tr>
+   <tr><td><b>بوابة زاتكا · المحاكاة</b></td><td><span class="pill ok">يعمل</span></td><td class="num small">610ms</td><td class="small muted">—</td><td></td></tr>
+   <tr><td><b>الرسائل النصية (Unifonic)</b></td><td data-st><span class="pill warn">رصيد منخفض</span></td><td class="num small">1,840</td><td class="small muted">يكفي نحو 6 أيام</td><td class="end"><button class="btn sm" data-done="طُلب الشحن" data-status="يعمل|ok" data-toast="أُرسل طلب شحن 20,000 رسالة">شحن الرصيد</button></td></tr>
+   <tr><td><b>واتساب للأعمال</b></td><td><span class="pill ok">يعمل</span></td><td class="num small">98.7%</td><td class="small muted">نسبة التسليم اليوم</td><td></td></tr>
+   <tr><td><b>بوابة الدفع (Moyasar)</b></td><td><span class="pill ok">يعمل</span></td><td class="num small">—</td><td class="small muted">آخر عملية قبل ساعة</td><td></td></tr>
+   <tr><td><b>النسخ الاحتياطي</b></td><td><span class="pill ok">ناجح</span></td><td class="num small">03:00</td><td class="small muted">خارج السيرفر · محفوظ 30 يومًا · آخر اختبار استرجاع 1 نوفمبر</td><td class="end"><button class="btn ghost sm" data-toast="بدأ نسخ احتياطي يدوي">نسخ الآن</button></td></tr>
+  </tbody></table></div></section>
+ <section class="card"><div class="ch"><h2>سجل الأعطال</h2></div><div class="list">
+  <div class="li"><span class="pill danger plain">20 أكتوبر</span><div class="grow"><b class="small">بطء في بوابة زاتكا 35 دقيقة (من جهة الهيئة)</b><div class="xs muted">لم تُفقد فواتير: الطابور أعاد الإرسال تلقائيًا · أُضيف رصيد تعويض لمحلين</div></div></div>
+  <div class="li"><span class="pill warn plain">12 أكتوبر</span><div class="grow"><b class="small">توقف السيرفر 2 ساعة بسبب نفاد رصيد UpCloud</b><div class="xs muted">الإجراء: تفعيل الشحن التلقائي، وتنبيه عند رصيد أقل من شهر</div></div></div>
+ </div></section>
+</div></main></div>
+<aside class="devnotes" aria-label="ملاحظات المطوّر"><h2><i data-i="code"></i> حالة الأنظمة</h2><ul><li>Endpoint <code>/admin/health</code> يجمع فحوصات <code>spatie/laravel-health</code> (DB، Redis، Queue، Disk، Backups) مع فحوصات مخصصة للمزوّدين.</li><li>تنبيهات خارجية عبر Slack أو بريد عند فشل أي فحص، ومراقبة uptime خارجية (UptimeRobot أو Better Stack).</li></ul></aside>
+<script src="assets/app.js"></script>
+</body>
+</html>

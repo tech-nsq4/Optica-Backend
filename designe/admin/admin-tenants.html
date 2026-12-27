@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>المحلات المشتركة · OpticFlow Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="admin-tenants" data-area="admin">
+<div class="shell"><aside id="rail"></aside><main class="work"><header id="topbar"></header>
+<div class="page">
+ <div class="head"><div class="grow"><h1>المحلات المشتركة</h1><p>كل محل له بياناته المعزولة. اضغط على أي محل لإدارته.</p></div>
+  <button class="btn" data-toast="جارٍ تجهيز ملف Excel"><i data-i="download"></i> تصدير</button><a class="btn pri" href="admin-tenant-new.html"><i data-i="plus"></i> إضافة محل</a></div>
+ <div class="toolbar">
+  <div class="search" style="max-width:280px"><input type="search" id="aq" placeholder="اسم المحل أو المالك أو الجوال" aria-label="بحث المحلات"><span><i data-i="search"></i></span></div>
+  <div class="seg" id="ast"><button class="on" data-v="">الكل <small>8</small></button><button data-v="active">نشط</button><button data-v="trial">تجربة</button><button data-v="overdue">متأخر</button><button data-v="suspended">موقوف</button></div>
+  <select class="inp" style="width:auto" id="apl" aria-label="الباقة"><option value="">كل الباقات</option><option>أساسية</option><option>احترافية</option><option>مؤسسات</option></select>
+ </div>
+ <section class="card" data-dev="TenantsTable"><div class="tbl-wrap"><table>
+  <thead><tr><th>المحل</th><th>المالك</th><th>الباقة</th><th class="end">الفروع</th><th class="end">المستخدمون</th><th class="end">فواتير/شهر</th><th class="end">شهريًا</th><th>زاتكا</th><th>الحالة</th></tr></thead><tbody id="arows">
+   <tr class="click" data-href="admin-tenant.html" data-s="active" data-p="مؤسسات"><td><b>عيون الخليج</b><div class="tag">uyoon · جدة</div></td><td class="small">ماجد الزهراني<div class="num xs muted">0555100200</div></td><td>مؤسسات</td><td class="end num">9</td><td class="end num">31</td><td class="end num">6,410</td><td class="end tnum">2,790</td><td><span class="pill warn">8/9</span></td><td><span class="pill ok">نشط</span></td></tr>
+   <tr class="click" data-href="admin-tenant.html" data-s="active" data-p="احترافية"><td><b>بصريات الأفق</b><div class="tag">alofuq · الرياض</div></td><td class="small">نايف الحربي<div class="num xs muted">0504411773</div></td><td>احترافية</td><td class="end num">4</td><td class="end num">11</td><td class="end num">2,118</td><td class="end tnum">1,196</td><td><span class="pill ok">4/4</span></td><td><span class="pill ok">نشط</span></td></tr>
+   <tr class="click" data-href="admin-tenant.html" data-s="active" data-p="احترافية"><td><b>نظارات النخبة</b><div class="tag">alnukhba · الرياض</div></td><td class="small">عبدالرحمن السالم<div class="num xs muted">0505551212</div></td><td>احترافية</td><td class="end num">3</td><td class="end num">8</td><td class="end num">1,412</td><td class="end tnum">897</td><td><span class="pill warn">2/3</span></td><td><span class="pill ok">نشط</span></td></tr>
+   <tr class="click" data-href="admin-tenant.html" data-s="active" data-p="احترافية"><td><b>نظارات رؤية</b><div class="tag">roya · المدينة</div></td><td class="small">سلمان العوفي<div class="num xs muted">0563300114</div></td><td>احترافية</td><td class="end num">2</td><td class="end num">5</td><td class="end num">640</td><td class="end tnum">598</td><td><span class="pill ok">2/2</span></td><td><span class="pill ok">نشط</span></td></tr>
+   <tr class="click" data-href="admin-tenant.html" data-s="overdue" data-p="أساسية"><td><b>لمسة نظر</b><div class="tag">lamsa · تبوك</div></td><td class="small">عبير البلوي<div class="num xs muted">0598840021</div></td><td>أساسية</td><td class="end num">1</td><td class="end num">2</td><td class="end num">210</td><td class="end tnum">249</td><td><span class="pill ok">1/1</span></td><td><span class="pill danger">متأخر 9 أيام</span></td></tr>
+   <tr class="click" data-href="admin-tenant.html" data-s="trial" data-p="أساسية"><td><b>مركز صفاء البصري</b><div class="tag">safa · أبها</div></td><td class="small">د. مها عسيري<div class="num xs muted">0577201145</div></td><td>أساسية</td><td class="end num">1</td><td class="end num">2</td><td class="end num">38</td><td class="end tnum muted">تجربة</td><td><span class="pill">0/1</span></td><td><span class="pill info">تجربة · 5 أيام</span></td></tr>
+   <tr class="click" data-href="admin-tenant.html" data-s="trial" data-p="أساسية"><td><b>نظارات الصفوة</b><div class="tag">alsafwa · الطائف</div></td><td class="small">تركي الثبيتي<div class="num xs muted">0541199002</div></td><td>أساسية</td><td class="end num">1</td><td class="end num">3</td><td class="end num">12</td><td class="end tnum muted">تجربة</td><td><span class="pill">0/1</span></td><td><span class="pill info">تجربة · 10 أيام</span></td></tr>
+   <tr class="click" data-href="admin-tenant.html" data-s="suspended" data-p="أساسية"><td><b>بصريات الواحة</b><div class="tag">alwaha · الدمام</div></td><td class="small">حمد الدوسري<div class="num xs muted">0533004411</div></td><td>أساسية</td><td class="end num">1</td><td class="end num">3</td><td class="end num">0</td><td class="end tnum muted">0</td><td><span class="pill">—</span></td><td><span class="pill">موقوف · للقراءة</span></td></tr>
+  </tbody></table></div><div class="empty" id="aempty" hidden><i data-i="store"></i><b>لا توجد محلات مطابقة</b></div></section>
+</div></main></div>
+<aside class="devnotes" aria-label="ملاحظات المطوّر">
+ <h2><i data-i="code"></i> المحلات المشتركة</h2>
+ <pre>GET /admin/tenants?q=&amp;status=&amp;plan=   → Inertia: Admin/Tenants/Index</pre>
+ <ul><li>الحالات: <code>trial · active · past_due · suspended (read-only) · cancelled</code>.</li><li>«زاتكا 2/3» = فروع مربوطة بالإنتاج ÷ كل الفروع.</li><li>فواتير/شهر من جدول ملخصات يومي، وليس عدًّا مباشرًا في كل طلب.</li></ul>
+</aside>
+<script src="assets/app.js"></script>
+<script>(function(){const rows=[...document.querySelectorAll('#arows tr')];let st='';
+function f(){const q=document.getElementById('aq').value.trim(),p=document.getElementById('apl').value;let n=0;rows.forEach(r=>{const ok=(!q||r.textContent.includes(q))&&(!st||r.dataset.s===st)&&(!p||r.dataset.p===p);r.hidden=!ok;if(ok)n++});document.getElementById('aempty').hidden=n>0}
+document.getElementById('aq').addEventListener('input',f);document.getElementById('apl').addEventListener('change',f);document.getElementById('ast').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){st=b.dataset.v;f()}});})();</script>
+</body>
+</html>

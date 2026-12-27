@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>العملاء · OpticFlow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/i18n.js"></script>
+</head>
+<body data-page="customers">
+<div class="shell"><aside id="rail"></aside><main class="work"><header id="topbar"></header>
+<div class="page">
+ <div class="head"><div class="grow"><h1>العملاء</h1><p>1,284 عميلًا. ملف العميل ووصفاته مشتركة بين كل الفروع.</p></div>
+  <button class="btn" data-toast="جارٍ تجهيز الملف..."><i data-i="download"></i> تصدير</button>
+  <button class="btn" data-open="m-quick"><i data-i="plus"></i> إضافة سريعة</button>
+  <a class="btn pri" href="customer-form.html"><i data-i="plus"></i> عميل جديد</a></div>
+
+ <div class="toolbar" data-dev="CustomerFilters">
+  <div class="search" style="max-width:320px"><input type="search" placeholder="الاسم أو الجوال أو رقم الهوية" aria-label="بحث العملاء"><span><i data-i="search"></i></span></div>
+  <select class="inp" style="width:auto" aria-label="التأمين"><option>كل العملاء</option><option>لديه تأمين ساري</option><option>تأمين منتهٍ</option><option>بدون تأمين</option></select>
+  <div class="chips" data-multi><button class="chip">موعد الفحص السنوي متأخر</button><button class="chip">منشآت (B2B)</button></div>
+ </div>
+
+ <section class="card">
+  <div class="tbl-wrap"><table>
+   <thead><tr><th class="sel"><input type="checkbox" aria-label="تحديد الكل"></th><th>العميل</th><th>الجوال</th><th>التأمين</th><th>آخر فحص</th><th>الفحص القادم</th><th>الفرع الأخير</th><th class="end">إجمالي المشتريات</th></tr></thead>
+   <tbody>
+    <tr class="click" data-href="customer-detail.html"><td class="sel"><input type="checkbox" aria-label="تحديد"></td><td><b>سارة العتيبي</b></td><td class="num">0551234871</td><td><span class="pill ok">بوبا العربية</span></td><td>1 نوفمبر 2026</td><td class="small">1 نوفمبر 2027</td><td>العليا</td><td class="end tnum">6,214.50</td></tr>
+    <tr class="click" data-href="customer-detail.html"><td class="sel"><input type="checkbox" aria-label="تحديد"></td><td><b>محمد القحطاني</b></td><td class="num">0503318820</td><td><span class="pill ok">التعاونية</span></td><td>29 أكتوبر 2026</td><td class="small">29 أكتوبر 2027</td><td>العليا</td><td class="end tnum">1,845.00</td></tr>
+    <tr class="click" data-href="customer-detail.html"><td class="sel"><input type="checkbox" aria-label="تحديد"></td><td><b>نورة الشهري</b></td><td class="num">0567720114</td><td class="muted">—</td><td>19 أكتوبر 2025</td><td><span class="pill warn">متأخر 15 يومًا</span></td><td>العليا</td><td class="end tnum">2,980.00</td></tr>
+    <tr class="click" data-href="customer-detail.html"><td class="sel"><input type="checkbox" aria-label="تحديد"></td><td><b>عبدالله الدوسري</b></td><td class="num">0532209176</td><td><span class="pill danger">ميدغلف · منتهية</span></td><td>25 أكتوبر 2026</td><td class="small">25 أكتوبر 2027</td><td>التحلية</td><td class="end tnum">3,105.00</td></tr>
+    <tr class="click" data-href="customer-detail.html"><td class="sel"><input type="checkbox" aria-label="تحديد"></td><td><b>فهد المطيري</b></td><td class="num">0558821407</td><td><span class="pill ok">بوبا العربية</span></td><td>20 أكتوبر 2026</td><td class="small">20 أكتوبر 2027</td><td>العليا</td><td class="end tnum">1,840.00</td></tr>
+    <tr class="click" data-href="customer-detail.html"><td class="sel"><input type="checkbox" aria-label="تحديد"></td><td><b>خالد الشمري</b></td><td class="num">0506672910</td><td class="muted">—</td><td>18 سبتمبر 2025</td><td><span class="pill warn">متأخر 46 يومًا</span></td><td>الخبر</td><td class="end tnum">828.00</td></tr>
+    <tr class="click" data-href="customer-detail.html"><td class="sel"><input type="checkbox" aria-label="تحديد"></td><td><b>شركة الرواد للمقاولات</b> <span class="pill info">منشأة</span></td><td class="num">0114492200</td><td class="muted">—</td><td class="muted">—</td><td class="muted">—</td><td>العليا</td><td class="end tnum">14,950.00</td></tr>
+   </tbody></table></div>
+  <div class="cf pager"><span class="small muted">عرض 1–7 من 1,284</span><div class="seg"><button aria-label="السابق"><i data-i="prev"></i></button><button class="on">1</button><button>2</button><button>3</button><button aria-label="التالي"><i data-i="next"></i></button></div></div>
+ </section>
+
+ <div class="note" data-dev="BulkActions"><i data-i="info"></i><div>عند تحديد عملاء يظهر شريط إجراءات: <b>إرسال تذكير الفحص السنوي</b>، أو <b>تصدير</b>، أو <b>دمج ملفين مكررين</b>.</div></div>
+</div></main></div>
+
+<div class="ov" id="m-quick" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="qk-t">
+ <div class="mh"><h2 id="qk-t">عميل جديد سريع</h2><button class="btn ghost sm" data-close aria-label="إغلاق"><i data-i="x"></i></button></div>
+ <form class="mb" id="quickForm" data-custom action="#" data-dev="QuickCustomer">
+  <p class="small muted">الاسم والجوال فقط. أكمل الهوية والتأمين لاحقًا من ملفه.</p>
+  <div class="field"><label for="q-name">اسم العميل <span class="req">*</span></label><input class="inp" id="q-name" autocomplete="off"><span class="help err" hidden>اكتب الاسم</span></div>
+  <div class="field"><label for="q-phone">رقم الجوال <span class="req">*</span></label><input class="inp num" id="q-phone" inputmode="tel" placeholder="05xxxxxxxx"><span class="help err" hidden>رقم جوال سعودي: 05 ثم 8 أرقام</span></div>
+  <div id="qCand" class="stack" hidden></div>
+  <div class="mf" style="padding:0;border:0"><a class="btn ghost" href="customer-form.html">النموذج الكامل</a><button class="btn pri" type="submit">حفظ</button></div>
+ </form></div></div>
+<aside class="devnotes" aria-label="ملاحظات المطوّر">
+ <h2><i data-i="code"></i> قائمة العملاء</h2>
+ <h3>المسار</h3>
+ <pre>GET /customers?q=&amp;insurance=valid|expired|none&amp;recall_due=1&amp;b2b=1&amp;page=1
+    → Inertia: Customers/Index  (paginate 25)
+GET /customers/export?...      (Excel, queued إذا &gt; 5000 صف)</pre>
+ <h3>الصلاحية</h3><p><code>customers.view</code>. العملاء مشتركون بين الفروع (على مستوى tenant)، لكن «إجمالي المشتريات» يُحسب على الفروع المسموحة للمستخدم فقط.</p>
+ <h3>البحث</h3><ul><li>الجوال: يُطبّع إلى 05xxxxxxxx (يقبل 9665… و+966…).</li><li>الاسم: بحث جزئي مع تطبيع الهمزات والتاء المربوطة (أ/إ/آ ← ا، ة ← ه).</li><li>فهرس على <code>(tenant_id, phone)</code> فريد.</li></ul>
+ <h3>الأعمدة المحسوبة</h3><ul><li>آخر فحص = <code>max(prescriptions.examined_at)</code>.</li><li>الفحص القادم = آخر فحص + <code>tenant.recall_interval_days</code> (افتراضي 365).</li><li>المشتريات = مجموع sales − credits (مع cache يتحدث عند كل فاتورة).</li></ul>
+</aside>
+<script src="assets/app.js"></script>
+<script>(function(){const KNOWN={'0551234871':'سارة العتيبي','0503318820':'محمد القحطاني','0567720114':'نورة الشهري','0506672910':'خالد الشمري'};
+const norm=v=>{let x=String(v).replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[\s()+-]/g,'');if(x.startsWith('00966'))x=x.slice(2);if(x.startsWith('966'))x='0'+x.slice(3);return x};
+const n=document.getElementById('q-name'),p=document.getElementById('q-phone'),c=document.getElementById('qCand');
+const err=(el,b)=>{el.classList.toggle('is-invalid',b);el.closest('.field').querySelector('.help.err').hidden=!b;return b};
+document.getElementById('quickForm').addEventListener('submit',()=>{const name=n.value.trim(),ph=norm(p.value);if(err(n,name.length<2)|err(p,!/^05\d{8}$/.test(ph)))return;
+ if(KNOWN[ph]){if(KNOWN[ph]===name){location.href='customer-detail.html';return}c.hidden=false;c.innerHTML=`<div class="note warn"><div>الرقم مسجّل باسم <b>${KNOWN[ph]}</b>.</div></div><div class="row"><a class="btn sm pri" href="customer-detail.html">فتح ملف ${KNOWN[ph]}</a><a class="btn sm" href="customer-form.html">شخص آخر: النموذج الكامل</a></div>`;return}
+ document.getElementById('m-quick').hidden=true;toast('أُضيف العميل '+name);n.value='';p.value='';c.hidden=true})})();</script>
+</body>
+</html>

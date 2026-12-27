@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>لوحة المنصة · OpticFlow Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="admin" data-area="admin">
+<div class="shell"><aside id="rail"></aside><main class="work"><header id="topbar"></header>
+<div class="page">
+ <div class="head"><div class="grow"><div class="eyebrow">الثلاثاء 3 نوفمبر 2026</div><h1>لوحة المنصة</h1><p>8 محلات · 22 فرعًا · 67 مستخدمًا</p></div>
+  <a class="btn" href="admin-tenants.html"><i data-i="store"></i> المحلات</a><a class="btn pri" href="admin-tenant-new.html"><i data-i="plus"></i> إضافة محل</a></div>
+
+ <div class="kpis" data-dev="PlatformKpis">
+  <div class="kpi"><span class="muted small">الإيراد الشهري المتكرر MRR</span><span class="v">5,730</span><span class="d up">▲ 18% عن أكتوبر</span></div>
+  <div class="kpi"><span class="muted small">محلات مدفوعة</span><span class="v">5</span><span class="d muted">+ 2 في التجربة</span></div>
+  <div class="kpi"><span class="muted small">فواتير المحلات هذا الشهر</span><span class="v">10,828</span><span class="d muted">99.6% قبلتها زاتكا</span></div>
+  <div class="kpi"><span class="muted small">مستحقات متأخرة</span><span class="v down">249</span><span class="d down">محل واحد · 9 أيام</span></div>
+ </div>
+
+ <div class="grid g-main">
+  <section class="card" data-dev="MrrChart"><div class="ch"><h2>نمو الإيراد الشهري</h2><span class="small muted">آخر 6 أشهر · ر.س</span></div><div class="cb">
+   <svg viewBox="0 0 640 220" style="width:100%;height:auto" role="img" aria-label="الإيراد الشهري من يونيو إلى نوفمبر">
+    <g stroke="var(--line)" stroke-dasharray="3 4"><line x1="8" x2="590" y1="20" y2="20"/><line x1="8" x2="590" y1="100" y2="100"/><line x1="8" x2="590" y1="180" y2="180"/></g>
+    <g fill="var(--muted)" font-size="11" font-family="IBM Plex Mono, monospace"><text x="598" y="24">6k</text><text x="598" y="104">3k</text><text x="598" y="184">0</text></g>
+    <g fill="var(--brand)"><rect x="40" y="128" width="56" height="52" rx="4"/><rect x="134" y="112" width="56" height="68" rx="4"/><rect x="228" y="96" width="56" height="84" rx="4"/><rect x="322" y="70" width="56" height="110" rx="4"/><rect x="416" y="51" width="56" height="129" rx="4"/><rect x="510" y="27" width="56" height="153" rx="4" opacity="1"/></g>
+    <g fill="var(--fg)" font-size="11" font-family="IBM Plex Mono, monospace" text-anchor="middle"><text x="68" y="122">1,950</text><text x="162" y="106">2,550</text><text x="256" y="90">3,150</text><text x="350" y="64">4,120</text><text x="444" y="45">4,850</text><text x="538" y="21">5,730</text></g>
+    <g fill="var(--muted)" font-size="11" text-anchor="middle"><text x="68" y="204">يونيو</text><text x="162" y="204">يوليو</text><text x="256" y="204">أغسطس</text><text x="350" y="204">سبتمبر</text><text x="444" y="204">أكتوبر</text><text x="538" y="204">نوفمبر</text></g>
+   </svg></div></section>
+
+  <section class="card" data-dev="AttentionList"><div class="ch"><h2>يحتاج تدخلك</h2><span class="pill warn">5</span></div><div class="list">
+   <a class="li" href="admin-billing.html" style="color:inherit;text-decoration:none"><span class="pill danger plain">سداد</span><div class="grow"><b class="small">لمسة نظر: متأخر 9 أيام</b><div class="xs muted">فشل خصم البطاقة مرتين · 249 ر.س</div></div><i data-i="next"></i></a>
+   <a class="li" href="admin-tenant.html" style="color:inherit;text-decoration:none"><span class="pill warn plain">تجربة</span><div class="grow"><b class="small">مركز صفاء البصري: التجربة تنتهي بعد 5 أيام</b><div class="xs muted">لم يربط زاتكا · 38 فاتورة فقط</div></div><i data-i="next"></i></a>
+   <a class="li" href="admin-support.html" style="color:inherit;text-decoration:none"><span class="pill danger plain">دعم</span><div class="grow"><b class="small">تذكرة عاجلة: عيون الخليج</b><div class="xs muted">«فواتير فرع جدة 3 مرفوضة من زاتكا» · منذ 40 دقيقة</div></div><i data-i="next"></i></a>
+   <a class="li" href="admin-health.html" style="color:inherit;text-decoration:none"><span class="pill warn plain">رسائل</span><div class="grow"><b class="small">رصيد الرسائل النصية 1,840</b><div class="xs muted">يكفي نحو 6 أيام بالمعدل الحالي</div></div><i data-i="next"></i></a>
+   <a class="li" href="admin-tenant.html" style="color:inherit;text-decoration:none"><span class="pill info plain">ترقية</span><div class="grow"><b class="small">بصريات الأفق: 4 من 5 فروع</b><div class="xs muted">فرصة ترقية لباقة المؤسسات</div></div><i data-i="next"></i></a>
+  </div></section>
+ </div>
+
+ <div class="grid g2">
+  <section class="card"><div class="ch"><h2>آخر التسجيلات</h2><a class="btn ghost sm" href="admin-tenants.html">الكل</a></div><div class="tbl-wrap"><table><tbody>
+   <tr class="click" data-href="admin-tenant.html"><td><b>نظارات الصفوة</b><div class="xs muted">الطائف · 1 فرع</div></td><td class="small">29 أكتوبر</td><td><span class="pill info">تجربة · 10 أيام</span></td></tr>
+   <tr class="click" data-href="admin-tenant.html"><td><b>مركز صفاء البصري</b><div class="xs muted">أبها · 1 فرع</div></td><td class="small">24 أكتوبر</td><td><span class="pill info">تجربة · 5 أيام</span></td></tr>
+   <tr class="click" data-href="admin-tenant.html"><td><b>نظارات رؤية</b><div class="xs muted">المدينة · 2 فرع</div></td><td class="small">يوليو</td><td><span class="pill ok">احترافية</span></td></tr>
+  </tbody></table></div></section>
+  <section class="card"><div class="ch"><h2>حالة الأنظمة</h2><a class="btn ghost sm" href="admin-health.html">التفاصيل</a></div><div class="list">
+   <div class="li"><span class="pill ok plain">●</span><span class="grow small">التطبيق وقاعدة البيانات</span><span class="xs muted">99.98% · 30 يومًا</span></div>
+   <div class="li"><span class="pill ok plain">●</span><span class="grow small">بوابة زاتكا (Core)</span><span class="xs muted">زمن الرد 420ms</span></div>
+   <div class="li"><span class="pill ok plain">●</span><span class="grow small">طابور المهام</span><span class="xs muted">12 مهمة منتظرة</span></div>
+   <div class="li"><span class="pill warn plain">●</span><span class="grow small">الرسائل النصية</span><span class="xs muted">الرصيد منخفض</span></div>
+   <div class="li"><span class="pill ok plain">●</span><span class="grow small">النسخ الاحتياطي</span><span class="xs muted">آخر نسخة 03:00 اليوم</span></div>
+  </div></section>
+ </div>
+</div></main></div>
+<aside class="devnotes" aria-label="ملاحظات المطوّر">
+ <h2><i data-i="code"></i> لوحة المنصة (Super Admin)</h2>
+ <pre>GET /admin   → Inertia: Admin/Dashboard   (guard: platform)</pre>
+ <ul><li>MRR = مجموع <code>subscriptions.monthly_amount</code> للحالات active وpast_due.</li><li>«يحتاج تدخلك»: past_due، وتجارب تنتهي خلال 7 أيام، وتذاكر urgent، وأرصدة مزوّدين منخفضة، ومحلات قريبة من حدود باقتها.</li><li>الأرقام عبر كل المحلات: استعلامات بدون Tenant Scope (<code>withoutGlobalScope</code>) ومسموحة فقط في هذا الـ guard.</li></ul>
+</aside>
+<script src="assets/app.js"></script>
+</body>
+</html>

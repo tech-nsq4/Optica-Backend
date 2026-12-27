@@ -1,0 +1,24 @@
+<?php
+
+namespace App\Http\Requests\Api\V1\Admin\Team;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+class UpdateTeamMemberPasswordRequest extends FormRequest
+{
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    /**
+     * @return array<string, array<int, mixed>>
+     */
+    public function rules(): array
+    {
+        return [
+            'password' => ['required', 'string', 'min:8', 'regex:/\d/', 'confirmed'],
+            'logout_all' => ['sometimes', 'boolean'],
+        ];
+    }
+}

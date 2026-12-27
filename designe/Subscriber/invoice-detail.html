@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>فاتورة INV-B1-000232 · OpticFlow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/i18n.js"></script>
+</head>
+<body data-page="invoice" data-parent="invoices">
+<div class="shell"><aside id="rail"></aside><main class="work"><header id="topbar"></header>
+<div class="page">
+ <nav class="crumbs no-print"><a href="invoices.html">الفواتير</a><span>/</span><span>INV-B1-000232</span></nav>
+ <div class="head no-print"><div class="grow"><h1>فاتورة ضريبية مبسطة</h1><p><span class="tag">INV-B1-000232</span> · <span class="pill ok">مُبلّغة لزاتكا 12:41:08</span> · <span class="pill warn">مدفوعة جزئيًا</span></p></div>
+  <button class="btn" data-toast="أُرسلت الفاتورة للعميل عبر واتساب"><i data-i="msg"></i> إرسال للعميل</button>
+  <button class="btn" data-toast="جارٍ تجهيز PDF A4"><i data-i="print"></i> طباعة A4</button>
+  <button class="btn" data-toast="يُرسل لطابعة الإيصالات 80mm"><i data-i="receipt"></i> إيصال 80mm</button>
+  <a class="btn danger" href="return.html"><i data-i="ret"></i> إرجاع</a></div>
+
+ <div class="grid g-side">
+  <div class="stack" style="min-width:0">
+  <div class="row no-print" data-dev="InvoiceLayoutSwitch"><span class="small muted">شكل الفاتورة:</span><div class="seg" id="layoutSeg"><button class="on" data-layout="plain">فاتورة عادية</button><button data-layout="rx">فاتورة مع فحص النظر</button></div><span class="xs muted">الوصفة تُطبع فقط إذا طلبها العميل</span></div>
+  <article class="inv" data-dev="InvoiceDocument">
+   <div class="inv-top">
+    <div class="stack" style="gap:4px"><div class="row"><div class="logo">ن</div><div><div style="font-family:var(--f-display);font-weight:700;font-size:1.2rem">نظارات النخبة</div><div class="small muted">Al-Nukhba Optics</div></div></div>
+     <div class="small">فرع العليا · 7421 طريق العليا العام، حي العليا، الرياض 12241</div>
+     <div class="small">الرقم الضريبي <span class="num">310123456700003</span> · السجل التجاري <span class="num">1010789456</span></div></div>
+    <div class="qr" data-qr="AQ1OAJ0p5W1hdC1hbG51a2hiYQIPMzEwMTIzNDU2NzAwMDAz"></div>
+   </div>
+   <div class="grid g3" style="gap:10px;border-block:1px solid var(--line);padding-block:10px">
+    <div><div class="xs muted">رقم الفاتورة</div><b class="num">INV-B1-000232</b></div>
+    <div><div class="xs muted">تاريخ ووقت الإصدار</div><b class="num">2026-11-03 12:41</b></div>
+    <div><div class="xs muted">العميل</div><b>سارة العتيبي</b> <span class="num small">0551234871</span></div>
+   </div>
+   <div class="tbl-wrap"><table>
+    <thead><tr><th>#</th><th>الصنف</th><th class="end">الكمية</th><th class="end">سعر الوحدة</th><th class="end">الخصم</th><th class="end">الخاضع للضريبة</th><th class="end">الضريبة 15%</th><th class="end">الإجمالي</th></tr></thead>
+    <tbody>
+     <tr><td class="num">1</td><td>إطار Lindberg إير تيتانيوم<div class="xs muted tag">FR-LB9612</div></td><td class="end num">1</td><td class="end tnum">1,850.00</td><td class="end tnum">142.90</td><td class="end tnum">1,707.10</td><td class="end tnum">256.07</td><td class="end tnum">1,963.17</td></tr>
+     <tr><td class="num">2</td><td>عدسات Zeiss 1.67 BlueGuard (زوج)<div class="xs muted tag">LN-SV167</div></td><td class="end num">1</td><td class="end tnum">520.00</td><td class="end tnum">40.17</td><td class="end tnum">479.83</td><td class="end tnum">71.97</td><td class="end tnum">551.80</td></tr>
+     <tr><td class="num">3</td><td>بخاخ تنظيف العدسات<div class="xs muted tag">AC-CLN</div></td><td class="end num">1</td><td class="end tnum">25.00</td><td class="end tnum">1.93</td><td class="end tnum">23.07</td><td class="end tnum">3.46</td><td class="end tnum">26.53</td></tr>
+    </tbody></table></div>
+   <section id="rxBlock" hidden data-dev="InvoiceRxSnapshot" style="border:1px solid var(--line);border-radius:var(--r-sm);overflow:hidden">
+    <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 12px;background:var(--surface-2)"><b>وصفة النظر</b><span class="small muted">د. ليان المالكي · فحص 1 نوفمبر 2026 · فرع العليا</span></div>
+    <div class="tbl-wrap"><table style="text-align:center"><thead><tr><th style="text-align:start">العين</th><th style="text-align:center">SPH</th><th style="text-align:center">CYL</th><th style="text-align:center">AXIS</th><th style="text-align:center">ADD</th><th style="text-align:center">VA</th></tr></thead><tbody>
+     <tr><td style="text-align:start"><b class="num">OD</b> <span class="xs muted">اليمنى</span></td><td class="num">−2.25</td><td class="num">−0.75</td><td class="num">180°</td><td class="num">—</td><td class="num">6/6</td></tr>
+     <tr><td style="text-align:start"><b class="num">OS</b> <span class="xs muted">اليسرى</span></td><td class="num">−2.00</td><td class="num">−0.50</td><td class="num">170°</td><td class="num">—</td><td class="num">6/6</td></tr>
+    </tbody></table></div>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;padding:8px 12px;font-size:.82rem"><span>PD <b class="num">63 mm</b></span><span>نوع الوصفة: بعيد</span><span>العدسات: Zeiss 1.67 BlueGuard</span></div>
+   </section>
+   <div class="grid g2">
+    <div class="stack small" style="gap:4px"><b>طلب نظارة <span class="tag">J-1058</span></b><span class="muted">التسليم المتوقع 6 نوفمبر · معمل إيسيلور</span><span class="muted">حصة التأمين تُطالب بها بوبا العربية (مطالبة CLM-2216)</span></div>
+    <div class="stack" style="gap:4px">
+     <div class="sum"><span class="muted">الإجمالي قبل الخصم</span><span class="tnum">2,395.00</span></div>
+     <div class="sum"><span class="muted">الخصم</span><span class="tnum">− 185.00</span></div>
+     <div class="sum"><span class="muted">الإجمالي الخاضع للضريبة</span><span class="tnum">2,210.00</span></div>
+     <div class="sum"><span class="muted">ضريبة القيمة المضافة 15%</span><span class="tnum">331.50</span></div>
+     <div class="sum total"><span>الإجمالي شامل الضريبة</span><span class="tnum">2,541.50</span></div>
+     <div class="sum small"><span class="muted">حصة التأمين</span><span class="tnum">800.00</span></div>
+     <div class="sum small"><span class="muted">مدفوع (مدى 500 + نقدي 371)</span><span class="tnum">871.00</span></div>
+     <div class="sum"><b>المتبقي على العميل</b><b class="tnum">870.50</b></div>
+    </div>
+   </div>
+   <p class="xs muted">سياسة الاسترجاع: الإطارات خلال 7 أيام بحالتها الأصلية. العدسات الطبية المصنّعة حسب الوصفة لا تُسترجع إلا لعيب مصنعي.</p>
+  </article>
+  </div>
+
+  <aside class="stack-lg no-print">
+   <section class="card" data-dev="ZatcaPanel"><div class="ch"><h2>زاتكا</h2><span class="pill ok">مُبلّغ</span></div><div class="cb"><dl class="dl small">
+    <dt>البيئة</dt><dd>الإنتاج</dd><dt>جهاز الفوترة</dt><dd class="tag">1-OpticFlow|2-2.0|3-B1</dd><dt>ICV</dt><dd class="num">1842</dd><dt>UUID</dt><dd class="tag" style="word-break:break-all">3f6c2a1e-9b0d-4c5e-8a77-2d1f0e9c4b6a</dd><dt>Hash</dt><dd class="tag" style="word-break:break-all">kq7V…X2Q=</dd><dt>وقت التبليغ</dt><dd class="num">12:41:08</dd><dt>تحذيرات</dt><dd>لا يوجد</dd></dl>
+    <div class="row" style="margin-top:12px"><button class="btn sm" data-toast="نزل ملف XML الموقّع"><i data-i="download"></i> XML الموقّع</button></div></div></section>
+   <section class="card"><div class="ch"><h2>المدفوعات</h2></div><div class="list">
+    <div class="li"><div class="grow"><b class="small">مدى</b><div class="xs muted">مرجع 418273 · سلطان · 12:41</div></div><span class="tnum">500.00</span></div>
+    <div class="li"><div class="grow"><b class="small">نقدي</b><div class="xs muted">سلطان · 12:41</div></div><span class="tnum">371.00</span></div>
+   </div></section>
+   <section class="card"><div class="ch"><h2>مستندات مرتبطة</h2></div><div class="list">
+    <a class="li" href="order-detail.html" style="color:inherit;text-decoration:none"><span class="tag">J-1058</span><span class="grow small">طلب النظارة</span><span class="pill info">جديد</span></a>
+    <a class="li" href="insurance.html" style="color:inherit;text-decoration:none"><span class="tag">CLM-2216</span><span class="grow small">مطالبة بوبا</span><span class="pill">مسودة</span></a>
+   </div></section>
+  </aside>
+ </div>
+</div></main></div>
+
+<aside class="devnotes" aria-label="ملاحظات المطوّر">
+ <h2><i data-i="code"></i> تفاصيل الفاتورة</h2>
+ <pre>GET  /invoices/{invoice}             → Inertia: Invoices/Show
+GET  /invoices/{invoice}/pdf?size=a4|80mm   (DomPDF/Browsershot, RTL)
+GET  /invoices/{invoice}/xml          (signed XML من التخزين الخاص)
+POST /api/invoices/{invoice}/send     (واتساب: رابط PDF موقّع صالح 7 أيام)</pre>
+ <h3>المحتوى الإلزامي للفاتورة المبسطة (زاتكا)</h3>
+ <ul><li>اسم البائع ورقمه الضريبي وعنوانه.</li><li>تاريخ ووقت الإصدار، والرقم التسلسلي.</li><li>البنود والكميات والأسعار، والضريبة لكل بند أو إجمالًا.</li><li>رمز QR (TLV) بتسعة حقول في المرحلة الثانية، ويُولّد من الخادم بعد التوقيع.</li></ul>
+ <h3>توزيع الخصم</h3>
+ <p>الخصم على الفاتورة يُوزَّع على البنود بنسبة قيمة كل بند (<code>line.discount = round(discount × line.gross / gross_total)</code>)، وآخر بند يأخذ الفرق حتى يتطابق المجموع. هذا ضروري للمرتجع الجزئي ولـ XML زاتكا.</p>
+ <p>مثال: الخصم 185 على 2,395: الإطار 142.90، والعدسات 40.17، والبخاخ 1.93 = 185.00 ✓</p>
+ <h3>قواعد</h3><ul><li>الفاتورة immutable بعد الإصدار. لا يوجد زر تعديل.</li><li>زر «إرجاع» يظهر إذا بقيت كميات غير مرتجعة ولديك <code>returns.create</code>.</li><li>الطباعة: CSS <code>@media print</code> جاهز في app.css.</li></ul>
+</aside>
+<script src="assets/app.js"></script>
+<script>(function(){const seg=document.getElementById('layoutSeg'),blk=document.getElementById('rxBlock');
+function set(l){blk.hidden=l!=='rx';seg.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.layout===l))}
+seg.addEventListener('click',e=>{const b=e.target.closest('[data-layout]');if(b)set(b.dataset.layout)});
+if(location.hash==='#rx')set('rx')})();</script>
+</body>
+</html>

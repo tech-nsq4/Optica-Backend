@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>طلب J-1045 · OpticFlow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/i18n.js"></script>
+</head>
+<body data-page="order" data-parent="orders">
+<div class="shell"><aside id="rail"></aside><main class="work"><header id="topbar"></header>
+<div class="page">
+ <nav class="crumbs"><a href="orders.html">طلبات النظارات</a><span>/</span><span>J-1045</span></nav>
+ <div class="head"><div class="grow"><h1>طلب <span class="num">J-1045</span> · سارة العتيبي</h1><p>أُنشئ 1 نوفمبر 2026 من فاتورة <a href="invoice-detail.html" class="tag">INV-B1-000226</a> · فرع العليا</p></div>
+  <button class="btn" data-open="m-back"><i data-i="ret"></i> إعادة للمعمل</button>
+  <button class="btn pri" id="advance">نقل إلى: جاهزة للتسليم</button></div>
+
+ <div class="stepper" data-dev="OrderStepper"><span class="done">طلب جديد</span><span class="done">في المعمل</span><span class="now">الجودة والتركيب</span><span>جاهزة للتسليم</span><span>سُلّمت</span></div>
+
+ <div class="grid g-side">
+  <div class="stack-lg">
+   <section class="card"><div class="ch"><h2>الوصفة المعتمدة للطلب</h2><a class="btn ghost sm" href="customer-detail.html">ملف العميل</a></div><div class="cb">
+    <div class="rx"><div class="tbl-wrap"><table><thead><tr><th></th><th>SPH</th><th>CYL</th><th>AXIS</th><th>ADD</th><th>VA</th></tr></thead><tbody>
+     <tr><td>OD</td><td class="num">−2.25</td><td class="num">−0.75</td><td class="num">180°</td><td class="num">—</td><td class="num">6/6</td></tr>
+     <tr><td>OS</td><td class="num">−2.00</td><td class="num">−0.50</td><td class="num">170°</td><td class="num">—</td><td class="num">6/6</td></tr></tbody></table></div>
+     <div class="meta"><span>PD <b class="num">63 mm</b> (31.5 / 31.5)</span><span>بعيد</span><span>د. ليان المالكي · 1 نوفمبر 2026</span></div></div>
+   </div></section>
+
+   <section class="card"><div class="ch"><h2>مواصفات التصنيع</h2></div><div class="tbl-wrap"><table><tbody>
+    <tr><td class="muted" style="width:160px">الإطار</td><td><div class="row" style="flex-wrap:nowrap"><div class="pimg thumb"><img src="assets/products/fr-titanium.svg" alt=""></div><div><b>Lindberg إير تيتانيوم</b><div class="small muted"><span class="num">50□19-140</span> · تيتانيوم · <span class="tag">FR-LB9612</span> · إطار المحل</div></div></div></td></tr>
+    <tr><td class="muted">العدسات</td><td><div class="row" style="flex-wrap:nowrap"><div class="pimg thumb"><img src="assets/products/ln-167.svg" alt=""></div><div><b>Zeiss أحادية 1.67 BlueGuard</b><div class="small muted">زوج · مضادة للانعكاس · <span class="tag">LN-SV167</span></div></div></div></td></tr>
+    <tr><td class="muted">المعمل</td><td>معمل إيسيلور · الرياض <span class="small muted">· رقم طلب المعمل <span class="num">ESL-88412</span></span></td></tr>
+    <tr><td class="muted">ملاحظة للمعمل</td><td>بدون تلوين. حواف مصقولة.</td></tr>
+    <tr><td class="muted">موعد التسليم</td><td>3 نوفمبر 2026 <span class="pill warn">اليوم</span></td></tr>
+   </tbody></table></div></section>
+
+   <section class="card"><div class="ch"><h2>سجل الطلب</h2></div><div class="cb timeline" data-dev="OrderEvents">
+    <div class="tl now"><span class="dot"></span><div><b>الجودة والتركيب</b><div class="small muted">اليوم 09:15 · منيرة القحطاني · «وصلت العدسات، جاري التركيب»</div></div></div>
+    <div class="tl done"><span class="dot">✓</span><div><b>في المعمل</b><div class="small muted">1 نوفمبر 19:02 · سلطان العمري · أُرسل لإيسيلور</div></div></div>
+    <div class="tl done"><span class="dot">✓</span><div><b>طلب جديد · عربون 1,400.00 ر.س</b><div class="small muted">1 نوفمبر 18:40 · سلطان العمري · مدى</div></div></div>
+   </div></section>
+  </div>
+
+  <aside class="stack-lg">
+   <section class="card"><div class="ch"><h2>العميل</h2></div><div class="cb stack">
+    <div class="row"><div class="avatar">س</div><div class="grow"><b>سارة العتيبي</b><div class="num small muted">0551234871</div></div></div>
+    <span class="pill ok">بوبا العربية · VIP</span>
+    <button class="btn block" data-open="m-msg"><i data-i="msg"></i> مراسلة العميل</button>
+   </div></section>
+   <section class="card" data-dev="OrderBalance"><div class="ch"><h2>الحساب</h2></div><div class="cb stack">
+    <div class="sum"><span class="muted">إجمالي الطلب</span><span class="tnum">2,725.00</span></div>
+    <div class="sum"><span class="muted">على التأمين</span><span class="tnum">0.00</span></div>
+    <div class="sum"><span class="muted">العربون المدفوع</span><span class="tnum">1,400.00</span></div>
+    <div class="sum total"><span>المتبقي عند الاستلام</span><span class="tnum">1,325.00</span></div>
+    <button class="btn block" id="deliverBtn" disabled title="يُتاح عند جاهزية الطلب">تسليم وتحصيل المتبقي</button>
+    <p class="small muted" id="deliverHint">يُتاح التسليم بعد نقل الطلب إلى «جاهزة للتسليم».</p>
+   </div></section>
+  </aside>
+ </div>
+</div></main></div>
+
+<div class="ov" id="m-back" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="b-t">
+ <div class="mh"><h2 id="b-t">إعادة الطلب للمعمل</h2><button class="btn ghost sm" data-close aria-label="إغلاق"><i data-i="x"></i></button></div>
+ <form class="mb" data-ok="أُعيد الطلب للمعمل وسُجّل السبب" action="#">
+  <div class="field"><label for="br">السبب <span class="req">*</span></label><select class="inp" id="br" required><option value="">اختر</option><option>القياس لا يطابق الوصفة</option><option>خدش في العدسة</option><option>مقاس الإطار غير مناسب</option><option>أخرى</option></select><span class="help err" hidden>السبب مطلوب</span></div>
+  <div class="field"><label for="bn">ملاحظات</label><textarea class="inp" id="bn" rows="3"></textarea></div>
+  <div class="field"><label for="bd">موعد التسليم الجديد</label><input class="inp" type="date" id="bd" value="2026-11-05"></div>
+  <label class="check"><input type="checkbox" checked> إبلاغ العميل بالموعد الجديد</label>
+  <div class="mf" style="padding:0;border:0"><button type="button" class="btn" data-close>إلغاء</button><button class="btn pri" type="submit">إعادة للمعمل</button></div>
+ </form></div></div>
+
+<div class="ov" id="m-msg" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="m-msg-t"><div class="mh"><h2 id="m-msg-t">مراسلة العميل</h2><button class="btn ghost sm" data-close aria-label="إغلاق"><i data-i="x"></i></button></div><form class="mb" data-ok="أُرسلت الرسالة عبر واتساب إلى 0551234871" action="#"><div class="field"><label for="mg-t">القالب</label><select class="inp" id="mg-t"><option>تأخير في التسليم</option><option>طلب معلومة</option><option>رسالة حرة</option></select></div><textarea class="inp" rows="4" aria-label="نص الرسالة">مرحبًا سارة، طلبك J-1045 في مرحلة الجودة والتركيب وسيكون جاهزًا اليوم مساءً. نظارات النخبة – فرع العليا.</textarea><div class="mf" style="padding:0;border:0"><button type="button" class="btn" data-close>إلغاء</button><button class="btn pri" type="submit">إرسال</button></div></form></div></div>
+<div class="ov" id="m-deliver" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="m-deliver-t"><div class="mh"><h2 id="m-deliver-t">تسليم وتحصيل المتبقي</h2><button class="btn ghost sm" data-close aria-label="إغلاق"><i data-i="x"></i></button></div><form class="mb" id="deliverForm" data-custom action="#"><div class="sum total" style="border:0;padding:0"><span>المتبقي</span><span class="tnum">1,325.00 <span class="cur">ر.س</span></span></div><div class="field"><label for="dl-m">طريقة الدفع</label><select class="inp" id="dl-m"><option>مدى</option><option>نقدي</option><option>تحويل</option></select></div><div class="field"><label for="dl-r">رقم العملية</label><input class="inp num" id="dl-r" placeholder="من إيصال الجهاز"></div><label class="check"><input type="checkbox" checked> العميلة جرّبت النظارة وتأكدت من الرؤية والمقاس</label><div class="mf" style="padding:0;border:0"><button type="button" class="btn" data-close>إلغاء</button><button class="btn pri" type="submit">تأكيد التسليم</button></div></form></div></div>
+<aside class="devnotes" aria-label="ملاحظات المطوّر">
+ <h2><i data-i="code"></i> تفاصيل الطلب</h2>
+ <h3>المسار</h3>
+ <pre>GET  /orders/{order}              → Inertia: Orders/Show
+PATCH /api/orders/{order}/stage   { stage, note?, due_at? }
+POST /api/orders/{order}/deliver  { payments: [...] }</pre>
+ <h3>Props</h3>
+ <pre>order: { id, number, stage, due_at, lab: {id,name}, lab_ref,
+         lab_note, seg_height, total, deposit, insurance_share,
+         balance_due, notified_at, delivered_at,
+         prescription: Prescription, items: OrderItem[],
+         customer: {id,name,phone,insurance},
+         invoice: {id, number}, events: OrderEvent[] }</pre>
+ <h3>قواعد</h3>
+ <ul>
+  <li>الوصفة المرتبطة بالطلب <b>تُنسخ</b> (snapshot) في الطلب، فتعديل ملف العميل لاحقًا لا يغيّر طلبًا قيد التصنيع.</li>
+  <li>«إعادة للمعمل»: من qc إلى lab فقط، السبب إلزامي، ويمكن تغيير <code>due_at</code>.</li>
+  <li>التسليم: يُنشئ دفعة على نفس الفاتورة الأصلية (<code>payments</code>) ولا يُنشئ فاتورة جديدة. يضبط <code>delivered_at</code>.</li>
+  <li>أي تعديل على المبلغ بعد إصدار الفاتورة يتم بإشعار دائن أو مدين، وليس بتعديل الطلب.</li>
+ </ul>
+</aside>
+<script src="assets/app.js"></script>
+<script>
+/* stage advance demo: qc -> ready (notify) -> delivered (collect balance) */
+(function(){const b=document.getElementById('advance'),steps=[...document.querySelectorAll('.stepper span')],tl=document.querySelector('.timeline');let stage=2;
+b.addEventListener('click',()=>{
+ if(stage===2){stage=3;steps[2].className='done';steps[3].className='now';b.textContent='تسليم وتحصيل المتبقي 1,325.00';
+  tl.querySelector('.tl.now')?.classList.replace('now','done');
+  tl.insertAdjacentHTML('afterbegin','<div class="tl now"><span class="dot"></span><div><b>جاهزة للتسليم · أُرسل إشعار واتساب</b><div class="small muted">الآن · عبدالرحمن السالم</div></div></div>');
+  const d=document.getElementById('deliverBtn');d.disabled=false;d.classList.add('pri');d.removeAttribute('title');document.getElementById('deliverHint').hidden=true;
+  toast('نُقل الطلب إلى «جاهزة للتسليم» وأُرسل إشعار للعميلة');return}
+ document.getElementById('m-deliver').hidden=false});
+document.getElementById('deliverBtn').addEventListener('click',()=>{if(stage===3)document.getElementById('m-deliver').hidden=false});
+document.getElementById('deliverForm').addEventListener('submit',()=>{stage=4;steps[3].className='done';steps[4].className='now';b.remove();document.getElementById('m-deliver').hidden=true;
+ tl.querySelector('.tl.now')?.classList.replace('now','done');
+ tl.insertAdjacentHTML('afterbegin','<div class="tl done"><span class="dot">✓</span><div><b>سُلّمت · حُصّل 1,325.00</b><div class="small muted">الآن</div></div></div>');
+ document.querySelector('[data-dev="OrderBalance"] .cb').innerHTML='<div class="sum total"><span>مدفوع بالكامل</span><span class="tnum">2,725.00</span></div><span class="pill ok">سُلّمت للعميلة</span>';
+ toast('سُلّمت النظارة وحُصّل المتبقي')});
+})();
+</script>
+</body>
+</html>

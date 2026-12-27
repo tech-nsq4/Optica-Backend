@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>فاتورة شراء · OpticFlow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/i18n.js"></script>
+<style>
+.pl td{vertical-align:top}
+.pl .inp{padding:6px 8px}
+.pl .q{width:72px}.pl .c{width:104px}
+.avg{font-size:.76rem;line-height:1.4}
+.avg b{font-family:var(--f-mono)}
+.avg .up{color:var(--warn)}.avg .dn{color:var(--ok)}
+</style>
+</head>
+<body data-page="purchase-form" data-parent="purchases">
+<div class="shell"><aside id="rail"></aside><main class="work"><header id="topbar"></header>
+<div class="page">
+ <nav class="crumbs"><a href="purchases.html">المشتريات</a><span>/</span><span>فاتورة شراء جديدة</span></nav>
+ <div class="head"><div class="grow"><h1>فاتورة شراء جديدة</h1><p>سجّل فاتورة المورد كما هي. عند الترحيل تُضاف الكميات للمخزون ويتحدّث متوسط تكلفة كل صنف.</p></div></div>
+
+ <form class="grid g-side" id="poForm" data-custom action="#">
+  <div class="stack-lg" style="min-width:0">
+   <section class="card" data-dev="PurchaseHeader"><div class="cb form-grid g3">
+    <div class="field"><label for="po-s">المورد <span class="req">*</span></label><select class="inp" id="po-s" required><option value="">اختر المورد</option><option selected>Luxottica السعودية</option><option>Zeiss Vision Care</option><option>Essilor الشرق الأوسط</option><option>Alcon للعدسات اللاصقة</option></select><span class="help err" hidden>اختر المورد</span></div>
+    <div class="field"><label for="po-n">رقم فاتورة المورد <span class="req">*</span></label><input class="inp num" id="po-n" required placeholder="كما في فاتورته"><span class="help err" hidden>رقم فاتورة المورد مطلوب</span></div>
+    <div class="field"><label for="po-d">تاريخ الفاتورة</label><input class="inp" type="date" id="po-d" value="2026-11-08"></div>
+    <div class="field"><label for="po-b">الفرع المستلم</label><select class="inp" id="po-b"><option>فرع العليا</option><option>فرع التحلية</option><option>فرع الخبر</option></select></div>
+    <div class="field"><label for="po-due">تاريخ الاستحقاق</label><input class="inp" type="date" id="po-due" value="2026-12-08"><span class="help">حسب شروط المورد: 30 يومًا</span></div>
+    <div class="field"><label>صورة فاتورة المورد</label><label class="btn" style="justify-content:flex-start"><i data-i="upload"></i> إرفاق صورة أو PDF<input type="file" accept="image/*,application/pdf" hidden></label></div>
+   </div></section>
+
+   <section class="card" data-dev="PurchaseLines">
+    <div class="ch"><h2>الأصناف</h2><select class="inp" id="addSel" style="width:auto;min-width:240px" aria-label="إضافة صنف"><option value="">+ أضف صنفًا أو امسح الباركود</option></select></div>
+    <div class="tbl-wrap"><table class="pl">
+     <thead><tr><th>الصنف</th><th class="end">الكمية</th><th class="end">تكلفة الوحدة<br><span class="xs muted">قبل الضريبة</span></th><th class="end">الإجمالي</th><th>أثرها على متوسط التكلفة</th><th></th></tr></thead>
+     <tbody id="lines"></tbody></table></div>
+    <div class="empty" id="noLines" hidden><i data-i="box"></i><b>أضف أصناف الفاتورة</b></div>
+   </section>
+  </div>
+
+  <aside class="stack-lg">
+   <section class="card" data-dev="PurchaseTotals"><div class="ch"><h2>الإجمالي</h2></div><div class="cb stack">
+    <div class="sum"><span class="muted">قبل الخصم</span><span class="tnum" id="tGross">0.00</span></div>
+    <div class="field"><label for="po-disc">خصم المورد على الفاتورة</label><div class="inp-group"><input class="inp num" id="po-disc" value="0" inputmode="decimal"><span class="addon">ر.س</span></div><span class="help">يُوزَّع على تكلفة الأصناف بالتناسب</span></div>
+    <div class="sum"><span class="muted">الصافي قبل الضريبة</span><span class="tnum" id="tNet">0.00</span></div>
+    <div class="sum"><span class="muted">ضريبة المدخلات 15%</span><span class="tnum" id="tVat">0.00</span></div>
+    <div class="sum total"><span>الإجمالي</span><span class="tnum" id="tTotal">0.00</span></div>
+    <div class="field"><label for="po-paid">المدفوع الآن</label><div class="inp-group"><input class="inp num" id="po-paid" value="0" inputmode="decimal"><span class="addon">ر.س</span></div></div>
+    <div class="field"><label for="po-pm">طريقة الدفع</label><select class="inp" id="po-pm"><option>تحويل بنكي</option><option>نقدي</option><option>شيك</option></select></div>
+    <div class="sum"><b>المتبقي للمورد</b><b class="tnum" id="tLeft">0.00</b></div>
+    <div class="note warn" id="dupNote" hidden><i data-i="alert"></i><div>رقم الفاتورة هذا مسجّل من قبل لنفس المورد (PO-0118).</div></div>
+    <button class="btn pri lg block" type="submit"><i data-i="check"></i> ترحيل وإضافة للمخزون</button>
+    <button class="btn block" type="button" id="saveDraft">حفظ كمسودة</button>
+   </div></section>
+  </aside>
+ </form>
+</div></main></div>
+
+<aside class="devnotes" aria-label="ملاحظات المطوّر">
+ <h2><i data-i="code"></i> فاتورة شراء</h2>
+ <pre>POST /api/purchases            { status: draft|posted, supplier_id, supplier_invoice_no,
+                                 invoice_date, due_date, branch_id, discount,
+                                 lines: [{product_id, qty, unit_cost}], payment?: {amount, method} }
+POST /api/purchases/{id}/post  (ترحيل مسودة)</pre>
+ <h3>متوسط التكلفة المرجّح (لكل صنف في الفرع)</h3>
+ <pre>new_avg = round( (stock × avg_cost + qty × unit_cost_after_discount) / (stock + qty) )
+// stock = 0  ⇒ new_avg = unit_cost
+// avg_cost مجهول (null) ورصيد موجب ⇒ يبقى مجهولًا حتى تصحيح التكلفة يدويًا</pre>
+ <ul><li>خصم المورد يُوزَّع على البنود بنسبة قيمتها قبل حساب المتوسط، فالتكلفة المسجّلة صافية.</li><li>المبالغ بالهللات، والتقريب لكل بند.</li><li>ضريبة المدخلات ليست جزءًا من التكلفة (لأنها تُسترد في الإقرار).</li><li>الترحيل داخل Transaction واحدة: إنشاء الفاتورة، والحركات، وتحديث <code>stock.qty</code> و<code>stock.avg_cost</code>.</li></ul>
+</aside>
+<script src="assets/app.js"></script>
+<script>
+(function(){
+/* catalogue for the selected branch: current stock and current average cost (SAR, before VAT) */
+const P={'FR-RB5154':{n:'Ray-Ban كلوب ماستر',img:'fr-browline',stock:9,avg:380},'FR-TF5591':{n:'Tom Ford أسيتيت هافانا',img:'fr-havana',stock:3,avg:720},'FR-OK8046':{n:'Oakley إيردروب',img:'fr-sport-black',stock:6,avg:330},'SG-RB3025':{n:'Ray-Ban أفييتر',img:'sg-aviator',stock:8,avg:410},'SG-PR17WS':{n:'Prada سيمبول',img:'sg-black',stock:0,avg:820},'LN-SV167':{n:'Zeiss 1.67 BlueGuard (زوج)',img:'ln-167',stock:22,avg:260},'CL-DT1':{n:'Alcon ديليز توتال 1',img:'cl-daily',stock:26,avg:128}};
+let L=[{id:'FR-RB5154',q:6,c:372},{id:'FR-TF5591',q:4,c:735},{id:'SG-PR17WS',q:3,c:810}];
+const $=s=>document.querySelector(s),m=n=>(Math.round(n*100)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const sel=$('#addSel');Object.entries(P).forEach(([k,p])=>sel.insertAdjacentHTML('beforeend',`<option value="${k}">${p.n} · ${k}</option>`));
+function calc(){const gross=L.reduce((s,l)=>s+l.q*l.c,0),disc=Math.min(+$('#po-disc').value||0,gross),net=gross-disc,vat=Math.round(net*15)/100,total=net+vat;return{gross,disc,net,vat,total,ratio:gross?disc/gross:0}}
+function render(){const t=calc();
+ $('#lines').innerHTML=L.map((l,i)=>{const p=P[l.id],unit=l.c*(1-t.ratio),na=p.stock+l.q?(p.stock*p.avg+l.q*unit)/(p.stock+l.q):unit,d=na-p.avg;
+  return `<tr><td><div class="row" style="flex-wrap:nowrap"><div class="pimg thumb"><img src="assets/products/${p.img}.svg" alt=""></div><div><b>${p.n}</b><div class="tag">${l.id}</div><div class="xs muted">الرصيد الحالي ${p.stock}</div></div></div></td>
+  <td class="end"><input class="inp num q" type="number" min="1" value="${l.q}" data-i="${i}" data-k="q" aria-label="الكمية"></td>
+  <td class="end"><input class="inp num c" type="number" min="0" step="0.01" value="${l.c}" data-i="${i}" data-k="c" aria-label="تكلفة الوحدة"></td>
+  <td class="end tnum">${m(l.q*l.c)}</td>
+  <td class="avg">${p.stock?`<div>الحالي <b>${m(p.avg)}</b></div><div>الجديد <b>${m(na)}</b> <span class="${d>0?'up':'dn'}">${d>0?'▲':d<0?'▼':''}${d?m(Math.abs(d)):'بدون تغيير'}</span></div>`:`<div>الرصيد صفر</div><div>المتوسط الجديد <b>${m(unit)}</b></div>`}${t.ratio?`<div class="muted">بعد خصم المورد: ${m(unit)}</div>`:''}</td>
+  <td><button type="button" class="btn ghost sm" data-del="${i}" aria-label="حذف">✕</button></td></tr>`}).join('');
+ $('#noLines').hidden=L.length>0;
+ $('#tGross').textContent=m(t.gross);$('#tNet').textContent=m(t.net);$('#tVat').textContent=m(t.vat);$('#tTotal').innerHTML=`${m(t.total)} <span class="cur">ر.س</span>`;
+ $('#tLeft').textContent=m(Math.max(0,t.total-(+$('#po-paid').value||0)))}
+$('#lines').addEventListener('change',e=>{const x=e.target;if(x.dataset.k){L[+x.dataset.i][x.dataset.k]=Math.max(x.dataset.k==='q'?1:0,+x.value||0);render()}});
+$('#lines').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b){L.splice(+b.dataset.del,1);render()}});
+sel.addEventListener('change',()=>{const k=sel.value;if(!k)return;const ex=L.find(l=>l.id===k);ex?ex.q++:L.push({id:k,q:1,c:P[k].avg});sel.value='';render();toast('أُضيف: '+P[k].n)});
+['po-disc','po-paid'].forEach(id=>$('#'+id).addEventListener('input',render));
+$('#po-n').addEventListener('input',e=>{$('#dupNote').hidden=e.target.value.trim().toUpperCase()!=='LX-55120'});
+function check(){let ok=true;['po-s','po-n'].forEach(id=>{const i=$('#'+id),bad=!i.value.trim();i.classList.toggle('is-invalid',bad);i.closest('.field').querySelector('.help.err').hidden=!bad;if(bad)ok=false});if(!L.length){toast('أضف صنفًا واحدًا على الأقل');ok=false}if(!$('#dupNote').hidden){toast('رقم الفاتورة مكرر لنفس المورد');ok=false}return ok}
+$('#poForm').addEventListener('submit',()=>{if(!check())return;const q=L.reduce((s,l)=>s+l.q,0);toast(`رُحّلت PO-0120: أُضيفت ${q} قطعة لمخزون ${$('#po-b').value} وتحدّث متوسط التكلفة`);setTimeout(()=>location.href='purchases.html',1100)});
+$('#saveDraft').addEventListener('click',()=>{if(!$('#po-s').value){toast('اختر المورد');return}toast('حُفظت كمسودة. لا تؤثر على المخزون حتى الترحيل');setTimeout(()=>location.href='purchases.html',900)});
+render();
+})();
+</script>
+</body>
+</html>

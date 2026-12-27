@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الأدوار والصلاحيات · OpticFlow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/i18n.js"></script>
+<style>
+.roles-layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:16px;align-items:start}
+.role-list{display:flex;flex-direction:column;gap:6px;position:sticky;top:76px}
+.role-item{border:1px solid var(--line);background:var(--surface);border-radius:var(--r-sm);padding:10px 12px;text-align:start;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.role-item:hover{border-color:var(--brand-fg)}
+.role-item.on{border-color:var(--brand-fg);background:color-mix(in srgb,var(--brand) 8%,var(--surface));box-shadow:0 0 0 1px var(--brand-fg) inset}
+.role-item b{font-family:var(--f-display);font-weight:600}
+.pgroup{border:1px solid var(--line);border-radius:var(--r-sm);overflow:hidden}
+.pgroup-h{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--surface-2)}
+.pgroup-h b{flex:1}
+.pgroup-b{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.perm{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-top:1px solid var(--line);cursor:pointer}
+.perm:nth-child(odd){border-inline-end:1px solid var(--line)}
+.perm input{accent-color:var(--brand);margin-top:3px;width:16px;height:16px;flex:none}
+.perm .t{display:flex;flex-direction:column;gap:1px;min-width:0}
+.perm .t small{color:var(--muted);font-size:.74rem}
+.perm .risk{font-size:.68rem;color:var(--warn);font-weight:600}
+.perm.locked{opacity:.6;cursor:not-allowed}
+@media (max-width:980px){.roles-layout{grid-template-columns:minmax(0,1fr)}.role-list{position:static;flex-direction:row;overflow-x:auto}.role-item{min-width:170px}.pgroup-b{grid-template-columns:minmax(0,1fr)}.perm:nth-child(odd){border-inline-end:0}}
+</style>
+</head>
+<body data-page="roles">
+<div class="shell"><aside id="rail"></aside><main class="work"><header id="topbar"></header>
+<div class="page">
+ <div class="head"><div class="grow"><h1>الأدوار والصلاحيات</h1><p>الدور مجموعة صلاحيات تُعطى للموظف. تعديل الدور يسري فورًا على كل موظفيه.</p></div>
+  <button class="btn pri" data-open="m-new"><i data-i="plus"></i> دور جديد</button></div>
+
+ <div class="roles-layout">
+  <nav class="role-list" id="roleList" aria-label="الأدوار"></nav>
+
+  <form class="card" id="roleForm" data-custom action="#" data-dev="RoleEditor">
+   <div class="ch"><div class="grow"><h2 id="rTitle"></h2><div class="small muted" id="rSub"></div></div><span class="pill brand plain" id="rCount"></span></div>
+   <div class="cb stack-lg">
+    <div class="form-grid">
+     <div class="field"><label for="rName">اسم الدور</label><input class="inp" id="rName"></div>
+     <div class="field"><label for="rDesc">الوصف</label><input class="inp" id="rDesc"></div>
+    </div>
+    <div class="note" id="rLockNote" hidden><i data-i="info"></i><div>دور المالك ثابت ويملك كل الصلاحيات. لا يمكن تعديله.</div></div>
+
+    <div class="stack" id="groups"></div>
+
+    <div class="pgroup" data-dev="RoleLimits"><div class="pgroup-h"><b>الحدود</b><span class="small muted">تنطبق على من يملك الصلاحية</span></div>
+     <div class="cb form-grid g3">
+      <div class="field"><label for="lDisc">أقصى خصم بدون موافقة</label><div class="inp-group"><input class="inp num" id="lDisc"><span class="addon">%</span></div></div>
+      <div class="field"><label for="lRet">أقصى مرتجع بدون موافقة</label><div class="inp-group"><input class="inp num" id="lRet"><span class="addon">ر.س</span></div></div>
+      <div class="field"><label for="lDays">رؤية الفواتير لآخر</label><div class="inp-group"><input class="inp num" id="lDays"><span class="addon">يوم</span></div><span class="help">0 = كل الفواتير</span></div>
+     </div></div>
+   </div>
+   <div class="cf"><span class="small muted" id="rUsers"></span><div class="row"><button type="button" class="btn ghost danger" id="rDelete">حذف الدور</button><button type="button" class="btn" id="rDup"><i data-i="copy"></i> نسخ</button><button class="btn pri" type="submit">حفظ التغييرات</button></div></div>
+  </form>
+ </div>
+</div></main></div>
+
+<div class="ov" id="m-new" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="nw-t">
+ <div class="mh"><h2 id="nw-t">دور جديد</h2><button class="btn ghost sm" data-close aria-label="إغلاق"><i data-i="x"></i></button></div>
+ <form class="mb" id="newForm" data-custom action="#">
+  <div class="field"><label for="nwName">اسم الدور <span class="req">*</span></label><input class="inp" id="nwName" placeholder="مثال: كاشير أول"><span class="help err" hidden>الاسم مطلوب</span></div>
+  <div class="field"><label for="nwFrom">ابدأ بصلاحيات</label><select class="inp" id="nwFrom"><option value="cashier">كاشير</option><option value="manager">مدير فرع</option><option value="optometrist">أخصائي بصريات</option><option value="">بدون صلاحيات</option></select></div>
+  <div class="mf" style="padding:0;border:0"><button type="button" class="btn" data-close>إلغاء</button><button class="btn pri" type="submit">إنشاء</button></div>
+ </form></div></div>
+
+<aside class="devnotes" aria-label="ملاحظات المطوّر">
+ <h2><i data-i="code"></i> الأدوار والصلاحيات</h2>
+ <pre>GET    /roles                    → Inertia: Roles/Index
+POST   /roles                    { name, description, copy_from? }
+PUT    /roles/{role}             { name, description, permissions[], limits{} }
+DELETE /roles/{role}             (ممنوع إذا عليه موظفون)</pre>
+ <h3>التنفيذ</h3>
+ <ul>
+  <li><code>spatie/laravel-permission</code> بوضع teams = tenant_id. مفاتيح الصلاحيات ثابتة في <code>config/permissions.php</code> (المصدر الوحيد)، والقائمة في هذه الصفحة تُبنى منها.</li>
+  <li>الحدود في <code>role_limits</code> (role_id, max_discount_pct, max_return_amount, invoice_days).</li>
+  <li>الصلاحيات «الحساسة» (أيقونة التحذير) تُسجَّل كل مرة تُستخدم في <code>audit_logs</code>.</li>
+  <li>بعض الصلاحيات تعتمد على أخرى: تفعيل «تعديل» يفعّل «عرض» تلقائيًا (dependencies في config).</li>
+  <li>دور المالك (<code>owner</code>) نظامي: كل الصلاحيات ولا يُعدّل ولا يُحذف.</li>
+ </ul>
+ <h3>قائمة المفاتيح</h3><pre id="keysDump"></pre>
+</aside>
+<script src="assets/app.js"></script>
+<script>
+(function(){
+/* Permission catalogue — mirrors config/permissions.php */
+const G=[
+ ['dash','لوحة التحكم',[['dashboard.view','عرض لوحة التحكم','المؤشرات والتنبيهات لفروعه'],['dashboard.all_branches','مقارنة كل الفروع','يرى أرقام الفروع الأخرى']]],
+ ['pos','نقطة البيع',[['sales.create','البيع وإصدار الفواتير',''],['sales.hold','تعليق الفواتير واستكمالها',''],['sales.discount','منح خصم','ضمن الحد المحدد أدناه'],['sales.discount_override','خصم فوق الحد','بدون موافقة المدير',1],['sales.price_edit','تعديل سعر الصنف عند البيع','',1],['sales.credit','البيع الآجل للمنشآت','',1],['cash.drawer','فتح وإغلاق الدرج','تقفيل اليومية']]],
+ ['ret','المرتجعات',[['returns.create','إنشاء مرتجع (إشعار دائن)','ضمن الحد أدناه'],['returns.approve','اعتماد المرتجعات فوق الحد','',1],['returns.cash_refund','الاسترداد النقدي','',1]]],
+ ['orders','طلبات النظارات',[['orders.view','عرض الطلبات',''],['orders.update_stage','نقل المراحل',''],['orders.send_back','إعادة للمعمل',''],['orders.deliver','التسليم وتحصيل المتبقي',''],['orders.cancel','إلغاء طلب','',1]]],
+ ['appts','مواعيد الفحص',[['appointments.view','عرض الجدول',''],['appointments.manage','الحجز والتعديل والإلغاء',''],['appointments.all_staff','جدول كل الأخصائيين','وليس جدوله فقط']]],
+ ['cust','العملاء',[['customers.view','عرض العملاء',''],['customers.manage','الإضافة والتعديل',''],['customers.view_pii','رؤية الهوية كاملة','بيانات شخصية حساسة',1],['customers.merge','دمج الملفات المكررة',''],['customers.export','تصدير قائمة العملاء','',1]]],
+ ['rx','الفحص والوصفات',[['prescriptions.view','عرض الوصفات','بيانات صحية'],['prescriptions.create','تسجيل الفحص',''],['prescriptions.amend','تصحيح وصفة نهائية','',1],['prescriptions.send','طباعة وإرسال الوصفة','']]],
+ ['inv','المخزون',[['inventory.view','عرض الأصناف والأرصدة',''],['inventory.view_cost','رؤية التكلفة والهامش','',1],['inventory.manage','إضافة وتعديل الأصناف',''],['inventory.price','تعديل أسعار البيع','',1],['inventory.receive','الاستلام من الموردين',''],['inventory.count','الجرد والتسوية','',1],['inventory.import','الاستيراد من Excel',''],['transfers.create','إنشاء تحويل',''],['transfers.receive','استلام تحويل','']]],
+ ['fin','الفواتير',[['invoices.view','عرض فواتير فروعه',''],['invoices.reprint','إعادة الطباعة والإرسال',''],['invoices.debit_note','إشعار مدين','',1],['invoices.export','التصدير','']]],
+ ['ins','التأمين',[['insurance.view','عرض المطالبات',''],['insurance.submit','إرسال المطالبات',''],['insurance.payment','تسجيل سداد الشركات',''],['insurance.eligibility','التحقق من الأهلية','']]],
+ ['zatca','زاتكا',[['zatca.view','عرض حالة الإرسال',''],['zatca.retry','إعادة الإرسال',''],['zatca.manage','ربط الفروع وتجديد الشهادات','',1]]],
+ ['rep','التقارير',[['reports.sales','تقارير المبيعات',''],['reports.profit','الأرباح والتكلفة','',1],['reports.vat','الإقرار الضريبي',''],['reports.staff','أداء الموظفين','']]],
+ ['adm','الإدارة',[['team.manage','إدارة الموظفين','',1],['roles.manage','إدارة الأدوار','',1],['branches.manage','إدارة الفروع','',1],['settings.manage','إعدادات المحل','',1],['billing.manage','الاشتراك والدفع','',1]]]];
+const ALL=G.flatMap(g=>g[2].map(p=>p[0]));
+const pick=(...pre)=>ALL.filter(k=>pre.some(p=>k===p||k.startsWith(p+'*')));
+const R={
+ owner:{name:'مالك المحل',desc:'كل الصلاحيات',users:1,lock:true,perms:ALL,lim:[100,0,0]},
+ manager:{name:'مدير فرع',desc:'يدير فرعه بالكامل',users:1,perms:ALL.filter(k=>!['dashboard.all_branches','sales.price_edit','customers.export','prescriptions.create','prescriptions.amend','inventory.view_cost','inventory.price','zatca.manage','reports.profit','reports.vat','roles.manage','branches.manage','settings.manage','billing.manage'].includes(k)),lim:[25,3000,0]},
+ optometrist:{name:'أخصائي بصريات',desc:'الفحص والوصفات ومواعيد الفحص',users:2,perms:['dashboard.view','orders.view','orders.update_stage','orders.send_back','appointments.view','appointments.manage','appointments.all_staff','customers.view','customers.manage','prescriptions.view','prescriptions.create','prescriptions.amend','prescriptions.send'],lim:[0,0,7]},
+ cashier:{name:'كاشير',desc:'البيع والتسليم والحجز',users:3,perms:['sales.create','sales.hold','sales.discount','cash.drawer','orders.view','orders.update_stage','orders.deliver','appointments.view','appointments.manage','customers.view','customers.manage','prescriptions.view','prescriptions.send','inventory.view','transfers.receive','invoices.view','invoices.reprint','insurance.eligibility'],lim:[10,0,7]},
+ inventory:{name:'مسؤول مخزون',desc:'الأصناف والاستلام والجرد',users:1,perms:['inventory.view','inventory.view_cost','inventory.manage','inventory.receive','inventory.count','inventory.import','transfers.create','transfers.receive'],lim:[0,0,7]},
+ accountant:{name:'محاسب',desc:'الفواتير والضريبة والتقارير',users:1,perms:['dashboard.view','dashboard.all_branches','invoices.view','invoices.reprint','invoices.debit_note','invoices.export','insurance.view','insurance.submit','insurance.payment','zatca.view','zatca.retry','zatca.manage','reports.sales','reports.profit','reports.vat','reports.staff','inventory.view','inventory.view_cost','returns.approve'],lim:[0,0,0]}};
+let cur='cashier';const $=s=>document.querySelector(s);
+document.getElementById('keysDump').textContent=G.map(g=>g[2].map(p=>p[0]).join('\n')).join('\n');
+
+function list(){$('#roleList').innerHTML=Object.entries(R).map(([k,r])=>`<button type="button" class="role-item ${k===cur?'on':''}" data-role="${k}"><b>${r.name}${r.lock?' <span class="pill plain">نظامي</span>':''}</b><span class="xs muted">${r.users} موظف · ${r.perms.length} صلاحية</span></button>`).join('')}
+function count(){const n=document.querySelectorAll('#groups input[data-k]:checked').length;$('#rCount').textContent=`${n} من ${ALL.length} صلاحية`}
+function load(){const r=R[cur];list();$('#rTitle').textContent=r.name;$('#rSub').textContent=r.desc;$('#rName').value=r.name;$('#rDesc').value=r.desc;$('#rName').disabled=$('#rDesc').disabled=!!r.lock;$('#rLockNote').hidden=!r.lock;
+ $('#rUsers').textContent=`${r.users} موظف على هذا الدور`;$('#rDelete').hidden=!!r.lock;
+ $('#groups').innerHTML=G.map(([id,title,ps])=>{const on=ps.filter(p=>r.perms.includes(p[0])).length;return `<div class="pgroup"><div class="pgroup-h"><b>${title}</b><span class="xs muted" data-gc="${id}">${on}/${ps.length}</span><label class="check small"><input type="checkbox" data-all="${id}" ${on===ps.length?'checked':''} ${r.lock?'disabled':''}> الكل</label></div>
+  <div class="pgroup-b">${ps.map(([k,l,h,risk])=>`<label class="perm ${r.lock?'locked':''}"><input type="checkbox" data-k="${k}" data-g="${id}" ${r.perms.includes(k)?'checked':''} ${r.lock?'disabled':''}><span class="t"><span>${l}${risk?' <span class="risk">⚠ حساسة</span>':''}</span>${h?`<small>${h}</small>`:''}<small class="tag" style="font-size:.66rem">${k}</small></span></label>`).join('')}</div></div>`}).join('');
+ ['lDisc','lRet','lDays'].forEach((id,i)=>{$('#'+id).value=r.lim[i];$('#'+id).disabled=!!r.lock});count()}
+function syncGroup(g){const boxes=[...document.querySelectorAll(`#groups input[data-g="${g}"]`)],n=boxes.filter(b=>b.checked).length;document.querySelector(`[data-gc="${g}"]`).textContent=`${n}/${boxes.length}`;document.querySelector(`[data-all="${g}"]`).checked=n===boxes.length}
+$('#roleList').addEventListener('click',e=>{const b=e.target.closest('[data-role]');if(b){cur=b.dataset.role;load()}});
+$('#groups').addEventListener('change',e=>{const t=e.target;
+ if(t.dataset.all){document.querySelectorAll(`#groups input[data-g="${t.dataset.all}"]`).forEach(b=>b.checked=t.checked);syncGroup(t.dataset.all)}
+ if(t.dataset.k){ /* dependency: any action in a module requires its view permission */
+  const g=t.dataset.g,first=document.querySelector(`#groups input[data-g="${g}"]`);if(t.checked&&first!==t&&!first.checked&&first.dataset.k.endsWith('.view')){first.checked=true;toast('فُعّلت «'+first.closest('.perm').querySelector('.t span').textContent.trim()+'» تلقائيًا لأنها مطلوبة')}
+  syncGroup(g)}count()});
+$('#roleForm').addEventListener('submit',()=>{const r=R[cur];if(r.lock)return;r.name=$('#rName').value.trim()||r.name;r.desc=$('#rDesc').value.trim();r.perms=[...document.querySelectorAll('#groups input[data-k]:checked')].map(b=>b.dataset.k);r.lim=['lDisc','lRet','lDays'].map(id=>+$('#'+id).value||0);load();toast(`حُفظ دور «${r.name}» · يسري على ${r.users} موظف فورًا`)});
+$('#rDup').addEventListener('click',()=>{const k='c'+Date.now(),r=R[cur];R[k]={name:r.name+' (نسخة)',desc:r.desc,users:0,perms:[...r.perms],lim:[...r.lim]};cur=k;load();toast('نُسخ الدور')});
+$('#rDelete').addEventListener('click',()=>{const r=R[cur];if(r.users){toast(`لا يمكن الحذف: عليه ${r.users} موظف. انقلهم لدور آخر أولًا`);return}delete R[cur];cur='cashier';load();toast('حُذف الدور')});
+$('#newForm').addEventListener('submit',()=>{const n=$('#nwName').value.trim();const bad=!n;$('#nwName').classList.toggle('is-invalid',bad);$('#nwName').closest('.field').querySelector('.help.err').hidden=!bad;if(bad)return;
+ const from=$('#nwFrom').value,k='c'+Date.now();R[k]={name:n,desc:'دور مخصص',users:0,perms:from?[...R[from].perms]:[],lim:from?[...R[from].lim]:[0,0,7]};cur=k;$('#m-new').hidden=true;$('#nwName').value='';load();toast('أُنشئ الدور «'+n+'». عدّل صلاحياته ثم احفظ')});
+load();
+})();
+</script>
+</body>
+</html>

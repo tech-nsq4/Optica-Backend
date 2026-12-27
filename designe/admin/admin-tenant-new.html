@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>إضافة محل · OpticFlow Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="admin-tenant-new" data-parent="admin-tenants" data-area="admin">
+<div class="shell"><aside id="rail"></aside><main class="work"><header id="topbar"></header>
+<div class="page">
+ <nav class="crumbs"><a href="admin-tenants.html">المحلات المشتركة</a><span>/</span><span>إضافة محل</span></nav>
+ <div class="head"><div class="grow"><h1>إضافة محل يدويًا</h1><p>للعملاء الذين يتعاقدون مباشرة مع فريق المبيعات. المحلات الأخرى تسجّل بنفسها من صفحة التسجيل.</p></div></div>
+ <form class="card" id="newTenant" data-custom action="#" data-dev="AdminCreateTenant"><div class="cb">
+  <div class="form-section"><div><h3>المنشأة</h3></div><div class="form-grid">
+   <div class="field"><label for="t-n">الاسم التجاري <span class="req">*</span></label><input class="inp" id="t-n" required><span class="help err" hidden>الاسم مطلوب</span></div>
+   <div class="field"><label for="t-s">رابط النظام</label><div class="inp-group"><input class="inp num" id="t-s" placeholder="shop-name"><span class="addon">.opticflow.sa</span></div></div>
+   <div class="field"><label for="t-cr">السجل التجاري</label><input class="inp num" id="t-cr"></div>
+   <div class="field"><label for="t-vat">الرقم الضريبي</label><input class="inp num" id="t-vat" placeholder="3xxxxxxxxxxxxx3"></div>
+  </div></div>
+  <div class="form-section"><div><h3>حساب المالك</h3><p>يدخل المالك بجواله وكلمة المرور التي يعيّنها من رابط يصله برسالة.</p></div><div class="form-grid">
+   <div class="field"><label for="t-on">اسم المالك <span class="req">*</span></label><input class="inp" id="t-on" required><span class="help err" hidden>الاسم مطلوب</span></div>
+   <div class="field"><label for="t-op">جوال المالك <span class="req">*</span></label><input class="inp num" id="t-op" required pattern="05[0-9]{8}" placeholder="05xxxxxxxx"><span class="help err" hidden>جوال غير صحيح</span></div>
+   <div class="field"><label for="t-om">البريد</label><input class="inp num" id="t-om" type="email"></div>
+  </div></div>
+  <div class="form-section"><div><h3>الاشتراك</h3></div><div class="form-grid g3">
+   <div class="field"><label for="t-p">الباقة</label><select class="inp" id="t-p"><option>أساسية · 249</option><option selected>احترافية · 299 للفرع</option><option>مؤسسات</option></select></div>
+   <div class="field"><label for="t-b">عدد الفروع</label><input class="inp num" id="t-b" value="2"></div>
+   <div class="field"><label for="t-t">البداية</label><select class="inp" id="t-t"><option>تجربة 14 يومًا</option><option>تجربة 30 يومًا</option><option>اشتراك مدفوع مباشرة</option></select></div>
+   <div class="field"><label for="t-d">خصم متفق عليه</label><div class="inp-group"><input class="inp num" id="t-d" value="0"><span class="addon">%</span></div></div>
+   <div class="field"><label for="t-c">مدة العقد</label><select class="inp" id="t-c"><option>شهري</option><option>سنوي (خصم شهرين)</option></select></div>
+  </div></div>
+  <div class="form-section"><div><h3>الإعداد الأولي</h3></div><div class="stack">
+   <label class="check"><input type="checkbox" checked> إنشاء الأدوار الافتراضية (مدير فرع، كاشير، أخصائي، محاسب)</label>
+   <label class="check"><input type="checkbox"> تحميل كتالوج الأصناف النموذجي (إطارات وعدسات شائعة)</label>
+   <label class="check"><input type="checkbox" checked> إرسال رسالة ترحيب ورابط الدخول للمالك</label>
+  </div></div>
+ </div><div class="cf"><a class="btn" href="admin-tenants.html">إلغاء</a><button class="btn pri" type="submit">إنشاء المحل</button></div></form>
+</div></main></div>
+<aside class="devnotes" aria-label="ملاحظات المطوّر"><h2><i data-i="code"></i> إضافة محل</h2><pre>POST /admin/tenants   → CreateTenantAction (نفس منطق التسجيل الذاتي)</pre><ul><li>يُعاد استخدام <code>TenantProvisioner</code> نفسه الذي يستخدمه التسجيل العام.</li><li>الخصم المتفق عليه يُحفظ في <code>subscriptions.discount_pct</code> مع اسم من أضافه.</li></ul></aside>
+<script src="assets/app.js"></script>
+<script>document.getElementById('newTenant').addEventListener('submit',e=>{let ok=true;e.target.querySelectorAll('[required]').forEach(i=>{const bad=!i.value.trim()||(i.pattern&&!new RegExp('^(?:'+i.pattern+')$').test(i.value));i.classList.toggle('is-invalid',bad);const h=i.closest('.field').querySelector('.help.err');if(h)h.hidden=!bad;if(bad)ok=false});if(!ok){toast('راجع الحقول المظللة');return}toast('أُنشئ المحل وأُرسل رابط الدخول للمالك');setTimeout(()=>location.href='admin-tenants.html',900)});</script>
+</body>
+</html>

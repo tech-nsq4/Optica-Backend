@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>عميل جديد · OpticFlow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/i18n.js"></script>
+</head>
+<body data-page="customer-form" data-parent="customers">
+<div class="shell"><aside id="rail"></aside><main class="work"><header id="topbar"></header>
+<div class="page">
+ <nav class="crumbs"><a href="customers.html">العملاء</a><span>/</span><span>عميل جديد</span></nav>
+ <div class="head"><div class="grow"><h1>عميل جديد</h1><p>الحقول المعلّمة بـ <span style="color:var(--danger)">*</span> مطلوبة. بقية البيانات تُكمل لاحقًا.</p></div></div>
+
+ <form class="card" data-ok="حُفظ العميل" action="#" data-dev="CustomerForm">
+  <div class="cb">
+   <div class="form-section">
+    <div><h3>البيانات الأساسية</h3><p>الجوال هو معرّف العميل الرئيسي ولا يتكرر.</p></div>
+    <div class="form-grid">
+     <div class="field"><label for="c-name">الاسم الكامل <span class="req">*</span></label><input class="inp" id="c-name" name="name" required minlength="3" autocomplete="name"><span class="help err" hidden>أدخل الاسم الكامل (3 أحرف على الأقل)</span></div>
+     <div class="field"><label for="c-phone">الجوال <span class="req">*</span></label><input class="inp num" id="c-phone" name="phone" required pattern="05[0-9]{8}" inputmode="tel" placeholder="05xxxxxxxx" value="055123"><span class="help err" hidden>يبدأ بـ 05 ويتكون من 10 أرقام</span></div>
+     <div class="field"><label for="c-id">رقم الهوية أو الإقامة</label><input class="inp num" id="c-id" name="national_id" pattern="[12][0-9]{9}" inputmode="numeric"><span class="help">مطلوب لمطالبات التأمين</span></div>
+     <div class="field"><label for="c-dob">تاريخ الميلاد</label><input class="inp" id="c-dob" name="birth_date" type="date"></div>
+     <div class="field"><label>الجنس</label><div class="seg"><button type="button" class="on">ذكر</button><button type="button">أنثى</button></div></div>
+     <div class="field"><label for="c-ch">قناة التواصل المفضلة</label><select class="inp" id="c-ch" name="preferred_channel"><option>واتساب</option><option>رسالة نصية</option><option>اتصال</option></select></div>
+    </div>
+   </div>
+
+   <div class="form-section">
+    <div><h3>التأمين الطبي</h3><p>إذا كانت الوثيقة تغطي النظارات، تُخصم حصة التأمين في نقطة البيع.</p></div>
+    <div class="form-grid">
+     <div class="field"><label for="c-ins">شركة التأمين</label><select class="inp" id="c-ins" name="insurer_id"><option>بدون تأمين</option><option selected>بوبا العربية</option><option>التعاونية</option><option>ميدغلف</option><option>الراجحي تكافل</option></select></div>
+     <div class="field"><label for="c-pol">رقم الوثيقة</label><input class="inp num" id="c-pol" name="policy_no" value="BUP-778120"></div>
+     <div class="field"><label for="c-mem">رقم العضوية</label><input class="inp num" id="c-mem" name="member_no"></div>
+     <div class="field"><label for="c-cls">الفئة</label><input class="inp" id="c-cls" name="class" placeholder="مثال: VIP، A، B"></div>
+     <div class="field"><label for="c-cap">سقف تغطية النظارات</label><div class="inp-group"><input class="inp num" id="c-cap" name="optical_cap"><span class="addon">ر.س / سنة</span></div></div>
+     <div class="field"><label for="c-exp">تاريخ انتهاء الوثيقة</label><input class="inp is-invalid" id="c-exp" name="expires_at" type="date" value="2026-10-20"><span class="help err">الوثيقة منتهية. لن تُخصم حصة التأمين حتى تحديثها</span></div>
+    </div>
+   </div>
+
+   <div class="form-section">
+    <div><h3>منشأة (B2B)</h3><p>فعّلها لعملاء الشركات. تصدر لهم فاتورة ضريبية تعتمدها زاتكا قبل التسليم.</p></div>
+    <div class="stack">
+     <label class="toggle"><input type="checkbox"><span class="sw"></span><span>العميل منشأة</span></label>
+     <div class="form-grid">
+      <div class="field"><label for="c-vat">الرقم الضريبي</label><input class="inp num" id="c-vat" name="vat_number" pattern="3[0-9]{13}3" maxlength="15" disabled placeholder="3xxxxxxxxxxxxx3"><span class="help">15 رقمًا يبدأ وينتهي بـ 3</span></div>
+      <div class="field"><label for="c-cr">السجل التجاري</label><input class="inp num" id="c-cr" name="cr_number" disabled></div>
+      <div class="field full"><label for="c-addr">العنوان الوطني (مبنى، شارع، حي، مدينة، رمز بريدي)</label><input class="inp" id="c-addr" disabled></div>
+     </div>
+    </div>
+   </div>
+
+   <div class="form-section">
+    <div><h3>الموافقات</h3><p>مطلوبة وفق نظام حماية البيانات الشخصية.</p></div>
+    <div class="stack">
+     <label class="check"><input type="checkbox" name="health_data_consent" checked> يوافق العميل على حفظ بيانات فحص النظر في ملفه</label>
+     <label class="check"><input type="checkbox" name="marketing_consent"> يوافق على رسائل التذكير والعروض</label>
+    </div>
+   </div>
+  </div>
+  <div class="cf"><a class="btn" href="customers.html">إلغاء</a><div class="row"><button class="btn" type="submit">حفظ وإضافة آخر</button><button class="btn pri" type="submit">حفظ وفتح الملف</button></div></div>
+ </form>
+
+ <div class="note warn" data-dev="DuplicateWarning"><i data-i="alert"></i><div><b>يوجد عميل بنفس الجوال:</b> سارة العتيبي (0551234871). <a href="customer-detail.html">فتح ملفها</a> بدل إنشاء ملف مكرر.</div></div>
+</div></main></div>
+
+<aside class="devnotes" aria-label="ملاحظات المطوّر">
+ <h2><i data-i="code"></i> نموذج العميل</h2>
+ <h3>المسار</h3>
+ <pre>GET  /customers/create            → Inertia: Customers/Form
+GET  /customers/{id}/edit
+POST /customers                   → StoreCustomerRequest
+PUT  /customers/{id}              → UpdateCustomerRequest
+GET  /api/customers/lookup?phone=  (فحص التكرار أثناء الكتابة)</pre>
+ <h3>FormRequest rules</h3>
+ <pre>name              required|string|min:3|max:120
+phone             required|regex:/^05\d{8}$/|unique:customers,phone,NULL,id,tenant_id,{tenant}
+national_id       nullable|regex:/^[12]\d{9}$/
+birth_date        nullable|date|before:today
+gender            nullable|in:male,female
+preferred_channel in:whatsapp,sms,call
+insurer_id        nullable|exists:insurers,id
+policy_no         required_with:insurer_id|max:40
+optical_cap       nullable|integer|min:0     (هللات)
+expires_at        required_with:insurer_id|date
+is_business       boolean
+vat_number        required_if:is_business,true|regex:/^3\d{13}3$/
+cr_number         nullable|digits:10
+health_data_consent accepted</pre>
+ <h3>قواعد</h3>
+ <ul>
+  <li>قبل الحفظ يُطبَّع الجوال: يُحوّل +9665 أو 9665 إلى 05.</li>
+  <li>التأمين يُحفظ في <code>customer_insurances</code> (له تاريخ)، ولا يُكتب فوق القديم. الوثيقة الحالية = آخر سجل ساري.</li>
+  <li>رسائل الخطأ تظهر تحت الحقل نفسه (Inertia <code>errors</code>)، وأول حقل خاطئ يأخذ التركيز.</li>
+  <li>«حفظ وإضافة آخر» يفرّغ النموذج ويبقى في نفس الصفحة.</li>
+ </ul>
+</aside>
+<script src="assets/app.js"></script>
+</body>
+</html>

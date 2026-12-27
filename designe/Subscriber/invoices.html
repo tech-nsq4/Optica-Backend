@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الفواتير والمرتجعات · OpticFlow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/i18n.js"></script>
+</head>
+<body data-page="invoices">
+<div class="shell"><aside id="rail"></aside><main class="work"><header id="topbar"></header>
+<div class="page">
+ <div class="head"><div class="grow"><h1>الفواتير والمرتجعات</h1><p>كل مستند محفوظ بحالة تبليغه لزاتكا. لا يُحذف ولا يُعدّل بعد إصداره، والتصحيح بإشعار دائن أو مدين.</p></div>
+  <button class="btn" data-toast="جارٍ تجهيز ملف Excel"><i data-i="download"></i> تصدير</button></div>
+
+ <div class="toolbar" data-dev="InvoiceFilters">
+  <div class="search" style="max-width:280px"><input type="search" placeholder="رقم المستند أو العميل" aria-label="بحث الفواتير"><span><i data-i="search"></i></span></div>
+  <div class="seg"><button class="on">الكل</button><button>فواتير</button><button>إشعارات دائنة</button><button>إشعارات مدينة</button></div>
+  <select class="inp" style="width:auto" aria-label="حالة زاتكا"><option>كل حالات زاتكا</option><option>تحتاج متابعة</option><option>مُبلّغة</option><option>معتمدة</option></select>
+  <input class="inp" type="date" style="width:auto" value="2026-10-04" aria-label="من تاريخ"><input class="inp" type="date" style="width:auto" value="2026-11-03" aria-label="إلى تاريخ">
+ </div>
+
+ <section class="card"><div class="tbl-wrap"><table>
+  <thead><tr><th>الرقم</th><th>التاريخ</th><th>الفرع</th><th>العميل</th><th>النوع</th><th class="end">الصافي</th><th class="end">الضريبة</th><th class="end">الإجمالي</th><th>الدفع</th><th>زاتكا</th></tr></thead>
+  <tbody>
+   <tr class="click" data-href="invoice-detail.html"><td class="tag">INV-B1-000232</td><td class="small">اليوم 12:41</td><td>العليا</td><td>سارة العتيبي</td><td class="small">مبسطة <span class="tag">J-1058</span></td><td class="end tnum">2,210.00</td><td class="end tnum">331.50</td><td class="end tnum"><b>2,541.50</b></td><td><span class="pill warn">عربون 871</span></td><td><span class="pill ok">مُبلّغ</span></td></tr>
+   <tr class="click" data-href="zatca.html"><td class="tag">INV-B1-000231</td><td class="small">اليوم 12:02</td><td>العليا</td><td class="muted">عميل نقدي</td><td class="small">مبسطة</td><td class="end tnum">165.00</td><td class="end tnum">24.75</td><td class="end tnum"><b>189.75</b></td><td><span class="pill ok">مدفوعة</span></td><td><span class="pill danger">مرفوض</span></td></tr>
+   <tr class="click" data-href="invoice-detail.html"><td class="tag">INV-B1-000230</td><td class="small">اليوم 11:47</td><td>العليا</td><td>شركة الرواد للمقاولات</td><td class="small"><span class="pill info">ضريبية B2B</span></td><td class="end tnum">4,600.00</td><td class="end tnum">690.00</td><td class="end tnum"><b>5,290.00</b></td><td><span class="pill info">آجل 30 يوم</span></td><td><span class="pill ok">معتمد</span></td></tr>
+   <tr class="click" data-href="invoice-detail.html"><td class="tag">CN-B1-000006</td><td class="small">اليوم 11:15</td><td>العليا</td><td>هند الغامدي</td><td class="small"><span class="pill warn">إشعار دائن</span> ← <span class="tag">INV-B1-000219</span></td><td class="end tnum">− 220.00</td><td class="end tnum">− 33.00</td><td class="end tnum"><b>− 253.00</b></td><td><span class="pill plain">مُسترد</span></td><td><span class="pill ok">مُبلّغ</span></td></tr>
+   <tr class="click" data-href="invoice-detail.html"><td class="tag">INV-B2-000187</td><td class="small">اليوم 10:58</td><td>التحلية</td><td>عبدالله الدوسري</td><td class="small">مبسطة</td><td class="end tnum">690.00</td><td class="end tnum">103.50</td><td class="end tnum"><b>793.50</b></td><td><span class="pill ok">مدفوعة</span></td><td><span class="pill info">محاكاة</span></td></tr>
+   <tr class="click" data-href="invoice-detail.html"><td class="tag">INV-B3-000064</td><td class="small">اليوم 10:20</td><td>الخبر</td><td class="muted">عميل نقدي</td><td class="small">مبسطة</td><td class="end tnum">25.00</td><td class="end tnum">3.75</td><td class="end tnum"><b>28.75</b></td><td><span class="pill ok">مدفوعة</span></td><td><span class="pill">الفرع غير مربوط</span></td></tr>
+  </tbody>
+  <tfoot><tr><td colspan="5" class="small muted">مجموع الصفحة</td><td class="end tnum"><b>7,470.00</b></td><td class="end tnum"><b>1,120.50</b></td><td class="end tnum"><b>8,590.50</b></td><td colspan="2"></td></tr></tfoot>
+ </table></div>
+ <div class="cf pager"><span class="small muted">6 من 2,318 مستندًا</span><div class="seg"><button aria-label="السابق"><i data-i="prev"></i></button><button class="on">1</button><button>2</button><button aria-label="التالي"><i data-i="next"></i></button></div></div></section>
+</div></main></div>
+
+<aside class="devnotes" aria-label="ملاحظات المطوّر">
+ <h2><i data-i="code"></i> الفواتير</h2>
+ <pre>GET /invoices?q=&amp;type=sale|credit|debit&amp;zatca=issue|reported|cleared&amp;from=&amp;to=&amp;page=
+    → Inertia: Invoices/Index (paginate 25)</pre>
+ <h3>الصلاحية</h3><p><code>invoices.view</code> على الفروع المسموحة. الكاشير يرى فواتير فرعه لآخر 7 أيام فقط (<code>invoices.view_all</code> للأقدم).</p>
+ <h3>الترقيم</h3><ul><li>رقم المستند: <code>{TYPE}-{BRANCH_CODE}-{seq:6}</code>، وعداد مستقل لكل (فرع، نوع) في جدول <code>sequences</code> مع قفل.</li><li>الرقم المعروض غير الـ ICV الخاص بزاتكا. ICV عدّاد لكل جهاز فوترة (EGS)، ويشمل كل الأنواع.</li></ul>
+ <h3>حالات الدفع (payment_status)</h3><p><code>paid</code> · <code>partial</code> (عربون) · <code>credit</code> (آجل B2B) · <code>refunded</code></p>
+ <h3>حالات زاتكا (zatca_status)</h3><p><code>not_linked</code> · <code>queued</code> · <code>reported</code> · <code>cleared</code> · <code>reported_with_warnings</code> · <code>rejected</code> · <code>simulation</code></p>
+ <h3>الأداء</h3><p>فهارس: <code>(tenant_id, branch_id, issued_at)</code>، <code>(tenant_id, number)</code> فريد، <code>(zatca_status)</code>. مجموع الصفحة يُحسب في الـ query وليس في الواجهة.</p>
+</aside>
+<script src="assets/app.js"></script>
+</body>
+</html>

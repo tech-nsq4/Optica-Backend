@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>فريق المنصة · OpticFlow Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="admin-team" data-area="admin">
+<div class="shell"><aside id="rail"></aside><main class="work"><header id="topbar"></header>
+<div class="page">
+ <div class="head"><div class="grow"><h1>فريق المنصة</h1><p>الموظفون الداخليون في نسق الذين يديرون المنصة. منفصلون تمامًا عن موظفي المحلات.</p></div><button class="btn pri" data-open="m-add"><i data-i="plus"></i> إضافة عضو</button></div>
+ <section class="card"><div class="tbl-wrap"><table>
+  <thead><tr><th>العضو</th><th>الدور</th><th>التحقق الثنائي</th><th>آخر دخول</th><th>الحالة</th><th></th></tr></thead><tbody id="ptRows">
+   <tr><td><b>حازم فوزي</b><div class="num xs muted">hazem@nasaq.sa</div></td><td>مالك المنصة</td><td><span class="pill ok">مفعّل</span></td><td class="small">الآن</td><td><span class="pill ok">نشط</span></td><td><span class="pill plain">محمي</span></td></tr>
+   <tr><td><b>سارة المطيري</b><div class="num xs muted">sara@nasaq.sa</div></td><td>دعم فني</td><td><span class="pill ok">مفعّل</span></td><td class="small">قبل ساعة</td><td data-st><span class="pill ok">نشط</span></td><td class="end"><button class="btn ghost sm" data-done="أُوقف" data-done-class="" data-status="موقوف|" data-toast="أُوقف الحساب وأُنهيت جلساته">إيقاف</button></td></tr>
+   <tr><td><b>خالد إبراهيم</b><div class="num xs muted">khaled@nasaq.sa</div></td><td>محاسب المنصة</td><td><span class="pill warn">غير مفعّل</span></td><td class="small">أمس</td><td><span class="pill ok">نشط</span></td><td class="end"><button class="btn ghost sm" data-done="طُلب التفعيل" data-done-class="info" data-toast="سيُطلب منه تفعيل التحقق الثنائي عند الدخول">إلزام التفعيل</button></td></tr>
+  </tbody></table></div></section>
+ <section class="card"><div class="ch"><h2>أدوار فريق المنصة</h2></div><div class="tbl-wrap"><table>
+  <thead><tr><th>الصلاحية</th><th style="text-align:center">مالك المنصة</th><th style="text-align:center">دعم فني</th><th style="text-align:center">محاسب المنصة</th><th style="text-align:center">مطوّر (قراءة)</th></tr></thead><tbody>
+   <tr><td>عرض المحلات</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td></tr>
+   <tr><td>الدخول لحساب محل (قراءة)</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td><td style="text-align:center" class="muted">—</td><td style="text-align:center" class="muted">—</td></tr>
+   <tr><td>الدخول لحساب محل (كامل)</td><td style="text-align:center">✓</td><td style="text-align:center">بموافقة المالك</td><td style="text-align:center" class="muted">—</td><td style="text-align:center" class="muted">—</td></tr>
+   <tr><td>إيقاف وإعادة تفعيل محل</td><td style="text-align:center">✓</td><td style="text-align:center" class="muted">—</td><td style="text-align:center">✓</td><td style="text-align:center" class="muted">—</td></tr>
+   <tr><td>الاشتراكات والفواتير والكوبونات</td><td style="text-align:center">✓</td><td style="text-align:center" class="muted">—</td><td style="text-align:center">✓</td><td style="text-align:center" class="muted">—</td></tr>
+   <tr><td>الباقات والأسعار</td><td style="text-align:center">✓</td><td style="text-align:center" class="muted">—</td><td style="text-align:center" class="muted">—</td><td style="text-align:center" class="muted">—</td></tr>
+   <tr><td>تذاكر الدعم</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td><td style="text-align:center" class="muted">—</td><td style="text-align:center">قراءة</td></tr>
+   <tr><td>إعدادات المنصة والمزوّدين</td><td style="text-align:center">✓</td><td style="text-align:center" class="muted">—</td><td style="text-align:center" class="muted">—</td><td style="text-align:center" class="muted">—</td></tr>
+   <tr><td>حالة الأنظمة</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td><td style="text-align:center" class="muted">—</td><td style="text-align:center">✓</td></tr>
+  </tbody></table></div></section>
+</div></main></div>
+<div class="ov" id="m-add" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="ad-t"><div class="mh"><h2 id="ad-t">إضافة عضو للفريق</h2><button class="btn ghost sm" data-close aria-label="إغلاق"><i data-i="x"></i></button></div>
+ <form class="mb" id="addForm" data-custom action="#"><div class="form-grid"><div class="field"><label for="ad-n">الاسم <span class="req">*</span></label><input class="inp" id="ad-n"><span class="help err" hidden>الاسم مطلوب</span></div><div class="field"><label for="ad-e">بريد العمل <span class="req">*</span></label><input class="inp num" id="ad-e" type="email" placeholder="name@nasaq.sa"><span class="help err" hidden>بريد نسق مطلوب</span></div><div class="field"><label for="ad-r">الدور</label><select class="inp" id="ad-r"><option>دعم فني</option><option>محاسب المنصة</option><option>مطوّر (قراءة)</option></select></div></div>
+  <div class="note"><i data-i="info"></i><div>يصله بريد لتعيين كلمة المرور وتفعيل التحقق الثنائي، ولا يدخل قبل تفعيله.</div></div>
+  <div class="mf" style="padding:0;border:0"><button type="button" class="btn" data-close>إلغاء</button><button class="btn pri" type="submit">إضافة</button></div></form></div></div>
+<aside class="devnotes" aria-label="ملاحظات المطوّر"><h2><i data-i="code"></i> فريق المنصة</h2><pre>platform_users (guard: platform) + roles: platform_owner, support, finance, developer_readonly</pre><ul><li>منفصل تمامًا عن <code>users</code> المحلات، ولا يمكن لمستخدم محل الوصول لـ admin.opticflow.sa.</li><li>كل إجراء من فريق المنصة في <code>platform_audit_logs</code>.</li></ul></aside>
+<script src="assets/app.js"></script>
+<script>document.getElementById('addForm').addEventListener('submit',()=>{const n=document.getElementById('ad-n'),e=document.getElementById('ad-e');const bn=!n.value.trim(),be=!/@nasaq\.sa$/.test(e.value.trim());[[n,bn],[e,be]].forEach(([i,b])=>{i.classList.toggle('is-invalid',b);i.closest('.field').querySelector('.help.err').hidden=!b});if(bn||be)return;
+document.getElementById('ptRows').insertAdjacentHTML('beforeend',`<tr><td><b>${n.value.trim()}</b><div class="num xs muted">${e.value.trim()}</div></td><td>${document.getElementById('ad-r').value}</td><td><span class="pill warn">بانتظار التفعيل</span></td><td class="small muted">لم يدخل</td><td><span class="pill info">دعوة مرسلة</span></td><td></td></tr>`);document.getElementById('m-add').hidden=true;toast('أُرسلت الدعوة إلى '+e.value.trim())});</script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>التأمين · OpticFlow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/i18n.js"></script>
+</head>
+<body data-page="insurance">
+<div class="shell"><aside id="rail"></aside><main class="work"><header id="topbar"></header>
+<div class="page">
+ <div class="head"><div class="grow"><h1>التأمين</h1><p>حصة التأمين تُسجَّل عند البيع وتتحول تلقائيًا لمطالبة. الإرسال لنفيس عبر مزوّد ربط معتمد.</p></div>
+  <button class="btn" data-open="m-elig"><i data-i="shield"></i> تحقق من أهلية عميل</button></div>
+
+ <div class="kpis">
+  <div class="kpi"><span class="muted small">مستحق من شركات التأمين</span><span class="v">18,640</span><span class="d muted">ر.س · 31 مطالبة</span></div>
+  <div class="kpi"><span class="muted small">بانتظار الإرسال</span><span class="v">4</span></div>
+  <div class="kpi"><span class="muted small">متوسط أيام السداد</span><span class="v">23</span></div>
+  <div class="kpi"><span class="muted small">نسبة الرفض (90 يومًا)</span><span class="v down">6%</span></div>
+ </div>
+
+ <div class="toolbar"><div class="seg"><button class="on">الكل</button><button>مسودة</button><button>مُرسلة</button><button>موافق عليها</button><button>مرفوضة</button><button>مدفوعة</button></div>
+  <select class="inp" style="width:auto" aria-label="الشركة"><option>كل الشركات</option><option>بوبا العربية</option><option>التعاونية</option><option>ميدغلف</option></select>
+  <span class="grow"></span><button class="btn sm" data-toast="أُرسلت 4 مطالبات"><i data-i="refresh"></i> إرسال المسودات</button></div>
+
+ <section class="card" data-dev="ClaimsTable"><div class="tbl-wrap"><table>
+  <thead><tr><th>المطالبة</th><th>العميل</th><th>الشركة</th><th>الفاتورة</th><th>النوع</th><th class="end">المبلغ</th><th>الحالة</th><th>آخر تحديث</th><th></th></tr></thead>
+  <tbody>
+   <tr><td class="tag">CLM-2216</td><td>سارة العتيبي</td><td>بوبا العربية</td><td class="tag">INV-B1-000232</td><td class="small">مطالبة</td><td class="end tnum">800.00</td><td data-st><span class="pill">مسودة</span></td><td class="small muted">اليوم 12:41</td><td class="end"><button class="btn sm" data-done="أُرسلت" data-done-class="info" data-status="مُرسلة|info" data-toast="أُرسلت المطالبة CLM-2216 عبر مزوّد نفيس">إرسال</button></td></tr>
+   <tr><td class="tag">CLM-2215</td><td>فهد المطيري</td><td>بوبا العربية</td><td class="tag">INV-B1-000221</td><td class="small">موافقة مسبقة</td><td class="end tnum">600.00</td><td><span class="pill info">مُرسلة</span></td><td class="small muted">أمس</td><td></td></tr>
+   <tr><td class="tag">CLM-2214</td><td>لمى الحربي</td><td>التعاونية</td><td class="tag">INV-B1-000218</td><td class="small">مطالبة</td><td class="end tnum">400.00</td><td data-st><span class="pill ok">موافق عليها</span><div class="xs muted">مرجع TAW-AP-55102</div></td><td class="small muted">30 أكتوبر</td><td class="end"><button class="btn sm" data-done="سُجّل" data-status="مدفوعة|brand" data-toast="سُجّل سداد 400.00 من التعاونية">تسجيل السداد</button></td></tr>
+   <tr><td class="tag">CLM-2207</td><td>عبدالله الدوسري</td><td>ميدغلف</td><td class="tag">INV-B2-000171</td><td class="small">مطالبة</td><td class="end tnum">350.00</td><td data-st><span class="pill danger">مرفوضة</span><div class="xs" style="color:var(--danger)">انتهت الوثيقة قبل تاريخ الخدمة</div></td><td class="small muted">23 أكتوبر</td><td class="end"><button class="btn sm" data-done="على العميل" data-done-class="warn" data-status="مُحوّلة للعميل|warn" data-toast="أُضيف 350.00 لمتبقي العميل على الفاتورة">تحويل على العميل</button></td></tr>
+   <tr><td class="tag">CLM-2208</td><td>محمد القحطاني</td><td>التعاونية</td><td class="tag">INV-B1-000207</td><td class="small">مطالبة</td><td class="end tnum">229.00</td><td><span class="pill brand">مدفوعة</span></td><td class="small muted">25 أكتوبر</td><td></td></tr>
+  </tbody></table></div></section>
+</div></main></div>
+
+<div class="ov" id="m-elig" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="el-t">
+ <div class="mh"><h2 id="el-t">التحقق من الأهلية</h2><button class="btn ghost sm" data-close aria-label="إغلاق"><i data-i="x"></i></button></div>
+ <form class="mb" data-ok="العميل مؤهل · تغطية النظارات 800 ر.س متبقية" action="#">
+  <div class="field"><label for="el-c">العميل</label><select class="inp" id="el-c" required><option>سارة العتيبي · بوبا · BUP-778120</option></select></div>
+  <div class="note"><i data-i="info"></i><div>يُرسل الطلب لمزوّد الربط مع نفيس ويعود الرد خلال ثوانٍ. النتيجة تُحفظ في ملف العميل.</div></div>
+  <div class="mf" style="padding:0;border:0"><button type="button" class="btn" data-close>إلغاء</button><button class="btn pri" type="submit">تحقق</button></div>
+ </form></div></div>
+
+<aside class="devnotes" aria-label="ملاحظات المطوّر">
+ <h2><i data-i="code"></i> التأمين</h2>
+ <pre>GET  /insurance/claims?status=&amp;insurer=     → Inertia: Insurance/Index
+POST /api/claims/{id}/submit
+POST /api/claims/submit-drafts
+POST /api/claims/{id}/payment   { amount, paid_at, reference }
+POST /api/claims/{id}/write-off-to-customer
+POST /api/eligibility           { customer_id }
+POST /webhooks/insurance-gateway (رد غير متزامن من المزوّد، موقّع HMAC)</pre>
+ <h3>الجدول: claims</h3><pre>id, tenant_id, number, invoice_id, customer_id, insurer_id,
+type (eligibility|preauth|claim), amount, approved_amount,
+status (draft|submitted|approved|partially_approved|rejected|paid),
+gateway_ref, rejection_reason, response JSON,
+submitted_at, decided_at, paid_at, paid_reference</pre>
+ <h3>التكامل</h3>
+ <ul>
+  <li>لا يوجد ربط مباشر بنفيس. واجهة <code>InsuranceGateway</code> (interface) بمزوّد قابل للتبديل، ومحاكي في بيئة التطوير.</li>
+  <li>كل إرسال بـ <code>Idempotency-Key</code> = claim UUID.</li>
+  <li>الرفض: زر «تحويل على العميل» يضيف المبلغ لمتبقي العميل على الفاتورة (ليس فاتورة جديدة).</li>
+  <li>موافقة جزئية: الفرق يتحول على العميل بنفس الطريقة.</li>
+ </ul>
+</aside>
+<script src="assets/app.js"></script>
+</body>
+</html>

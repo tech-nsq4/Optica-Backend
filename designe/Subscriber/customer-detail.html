@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>سارة العتيبي · OpticFlow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/i18n.js"></script>
+</head>
+<body data-page="customer" data-parent="customers">
+<div class="shell"><aside id="rail"></aside><main class="work"><header id="topbar"></header>
+<div class="page">
+ <nav class="crumbs"><a href="customers.html">العملاء</a><span>/</span><span>سارة العتيبي</span></nav>
+ <div class="head">
+  <div class="avatar lg">س</div>
+  <div class="grow"><h1>سارة العتيبي</h1><p><span class="num">0551234871</span> · عميلة منذ مارس 2024 · 7 زيارات</p></div>
+  <a class="btn" href="customer-form.html"><i data-i="edit"></i> تعديل</a>
+  <a class="btn" href="appointments.html"><i data-i="cal"></i> موعد</a>
+  <a class="btn" href="exam-form.html"><i data-i="eye"></i> فحص جديد</a>
+  <a class="btn pri" href="pos.html"><i data-i="pos"></i> بيع</a>
+ </div>
+
+ <div class="grid g-side">
+  <div class="stack-lg" style="min-width:0">
+   <div class="tabs" data-tabs="cust" role="tablist"><button class="on" data-tab="rx">الوصفات <span class="pill plain">3</span></button><button data-tab="orders">طلبات النظارات <span class="pill plain">2</span></button><button data-tab="inv">الفواتير <span class="pill plain">5</span></button><button data-tab="notes">الملاحظات</button></div>
+   <div data-tabset="cust">
+    <div class="stack" data-panel="rx" data-dev="PrescriptionHistory">
+     <div class="row"><span class="pill brand">الأحدث</span><span class="small muted">1 نوفمبر 2026 · د. ليان المالكي · فرع العليا</span><span class="grow"></span><button class="btn sm" data-toast="جارٍ تجهيز ملف PDF للوصفة"><i data-i="print"></i> طباعة الوصفة</button></div>
+     <div class="rx"><div class="tbl-wrap"><table><thead><tr><th></th><th>SPH</th><th>CYL</th><th>AXIS</th><th>ADD</th><th>PRISM</th><th>VA</th></tr></thead><tbody>
+      <tr><td>OD</td><td class="num">−2.25</td><td class="num">−0.75</td><td class="num">180°</td><td class="num">—</td><td class="num">—</td><td class="num">6/6</td></tr>
+      <tr><td>OS</td><td class="num">−2.00</td><td class="num">−0.50</td><td class="num">170°</td><td class="num">—</td><td class="num">—</td><td class="num">6/6</td></tr></tbody></table></div>
+      <div class="meta"><span>PD <b class="num">63 mm</b></span><span>بعيد</span><span>ملاحظة: يُنصح بعدسات حماية الضوء الأزرق</span></div></div>
+
+     <h3 style="margin-top:8px">تطور النظر</h3>
+     <div class="tbl-wrap card"><table><thead><tr><th>التاريخ</th><th>الأخصائي</th><th>OD SPH/CYL×AXIS</th><th>OS SPH/CYL×AXIS</th><th>التغيّر</th></tr></thead><tbody>
+      <tr><td>1 نوفمبر 2026</td><td>د. ليان المالكي</td><td class="num">−2.25/−0.75×180</td><td class="num">−2.00/−0.50×170</td><td><span class="pill warn">−0.25 OD</span></td></tr>
+      <tr><td>6 أكتوبر 2025</td><td>أ. ماجد الحارثي</td><td class="num">−2.00/−0.75×180</td><td class="num">−2.00/−0.50×170</td><td><span class="pill plain">بدون تغيير</span></td></tr>
+      <tr><td>14 مارس 2024</td><td>د. ليان المالكي</td><td class="num">−2.00/−0.50×175</td><td class="num">−1.75/−0.50×170</td><td class="muted">—</td></tr>
+     </tbody></table></div>
+    </div>
+
+    <div class="stack" data-panel="orders" hidden>
+     <div class="list card">
+      <a class="li" href="order-detail.html" style="color:inherit;text-decoration:none"><span class="tag">J-1045</span><div class="grow"><b>Lindberg إير تيتانيوم + Zeiss 1.67</b><div class="small muted">أُنشئ 1 نوفمبر · التسليم 3 نوفمبر</div></div><span class="pill info">الجودة والتركيب</span></a>
+      <a class="li" href="order-detail.html" style="color:inherit;text-decoration:none"><span class="tag">J-0871</span><div class="grow"><b>Ray-Ban كلوب ماستر + Essilor 1.56</b><div class="small muted">أكتوبر 2025</div></div><span class="pill ok">سُلّمت</span></a>
+     </div>
+    </div>
+
+    <div class="stack" data-panel="inv" hidden>
+     <div class="tbl-wrap card"><table><thead><tr><th>الرقم</th><th>التاريخ</th><th>النوع</th><th class="end">المبلغ</th><th>زاتكا</th></tr></thead><tbody>
+      <tr class="click" data-href="invoice-detail.html"><td class="tag">INV-B1-000226</td><td>1 نوفمبر 2026</td><td>مبسطة</td><td class="end tnum">2,725.00</td><td><span class="pill ok">مُبلّغ</span></td></tr>
+      <tr class="click" data-href="invoice-detail.html"><td class="tag">INV-B1-000198</td><td>22 سبتمبر 2026</td><td>مبسطة</td><td class="end tnum">189.75</td><td><span class="pill ok">مُبلّغ</span></td></tr>
+      <tr class="click" data-href="invoice-detail.html"><td class="tag">CN-B1-000004</td><td>24 سبتمبر 2026</td><td><span class="pill warn">إشعار دائن</span></td><td class="end tnum">− 51.75</td><td><span class="pill ok">مُبلّغ</span></td></tr>
+     </tbody></table></div>
+    </div>
+
+    <div class="stack" data-panel="notes" hidden>
+     <form class="stack" data-ok="أُضيفت الملاحظة" action="#"><textarea class="inp" rows="3" placeholder="ملاحظة داخلية لا تظهر للعميل" aria-label="ملاحظة جديدة"></textarea><button class="btn sm" style="align-self:flex-start" type="submit">إضافة</button></form>
+     <div class="list card"><div class="li"><div class="grow"><b class="small">تفضّل الإطارات الخفيفة، وحساسة لأنف الإطار المعدني.</b><div class="xs muted">منيرة القحطاني · 6 أكتوبر 2025</div></div></div></div>
+    </div>
+   </div>
+  </div>
+
+  <aside class="stack-lg">
+   <section class="card"><div class="ch"><h2>البيانات</h2></div><div class="cb">
+    <dl class="dl"><dt>الجوال</dt><dd class="num">0551234871</dd><dt>الهوية</dt><dd class="num">1•••••••42</dd><dt>تاريخ الميلاد</dt><dd>12 مايو 1991</dd><dt>الجنس</dt><dd>أنثى</dd><dt>قناة التواصل</dt><dd>واتساب</dd></dl>
+   </div></section>
+   <section class="card" data-dev="InsuranceCard"><div class="ch"><h2>التأمين</h2><span class="pill ok">ساري</span></div><div class="cb">
+    <dl class="dl"><dt>الشركة</dt><dd>بوبا العربية</dd><dt>رقم الوثيقة</dt><dd class="num">BUP-778120</dd><dt>رقم العضوية</dt><dd class="num">40028871-02</dd><dt>الفئة</dt><dd>VIP</dd><dt>سقف النظارات</dt><dd>800 ر.س / سنة</dd><dt>المستخدم هذا العام</dt><dd>0 ر.س</dd><dt>تنتهي</dt><dd>1 يونيو 2027</dd></dl>
+    <button class="btn sm" style="margin-top:12px" data-toast="محاكاة: التحقق من الأهلية عبر نفيس">التحقق من الأهلية</button>
+   </div></section>
+   <section class="card"><div class="ch"><h2>الموافقات</h2></div><div class="cb stack small">
+    <label class="check"><input type="checkbox" checked> توافق على رسائل التذكير والعروض</label>
+    <label class="check"><input type="checkbox" checked> توافق على حفظ بياناتها الصحية (نظام حماية البيانات)</label>
+   </div></section>
+  </aside>
+ </div>
+</div></main></div>
+
+<aside class="devnotes" aria-label="ملاحظات المطوّر">
+ <h2><i data-i="code"></i> ملف العميل</h2>
+ <h3>المسار</h3>
+ <pre>GET  /customers/{customer}           → Inertia: Customers/Show
+GET  /customers/{customer}/rx/{rx}/pdf
+POST /api/customers/{customer}/notes
+POST /api/customers/{customer}/eligibility   (عبر مزوّد نفيس)</pre>
+ <h3>الصلاحية</h3><ul><li><code>customers.view</code> للبيانات الأساسية.</li><li><code>prescriptions.view</code> لتبويب الوصفات (بيانات صحية حساسة).</li><li>الهوية تُعرض مقنّعة إلا لمن لديه <code>customers.view_pii</code>.</li></ul>
+ <h3>Props</h3>
+ <pre>customer: { id, name, phone, national_id_masked, birth_date, gender,
+            preferred_channel, marketing_consent, health_data_consent,
+            vat_number, is_business, created_at,
+            insurance: CustomerInsurance | null,
+            prescriptions: Prescription[] (desc, with examiner),
+            orders: Order[] (limit 20), invoices: Invoice[] (paginate),
+            notes: Note[] }</pre>
+ <h3>قواعد</h3>
+ <ul>
+  <li>«التغيّر» يُحسب بمقارنة SPH لكل عين مع الوصفة السابقة. فرق ≥ 0.25 يظهر كتنبيه.</li>
+  <li>«المستخدم هذا العام» = مجموع <code>claims.amount</code> المعتمدة لنفس الوثيقة منذ بداية سنة الوثيقة.</li>
+  <li>حذف العميل غير مسموح إذا له فواتير. يُستخدم <code>archived_at</code> بدل الحذف.</li>
+  <li>بيانات الوصفة صحية: سجل وصول في <code>audit_logs</code> عند فتح تبويب الوصفات.</li>
+ </ul>
+</aside>
+<script src="assets/app.js"></script>
+</body>
+</html>

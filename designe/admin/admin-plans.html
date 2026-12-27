@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الباقات والأسعار · OpticFlow Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="admin-plans" data-area="admin">
+<div class="shell"><aside id="rail"></aside><main class="work"><header id="topbar"></header>
+<div class="page">
+ <div class="head"><div class="grow"><h1>الباقات والأسعار</h1><p>تعديل السعر يسري على المشتركين الجدد فقط، والحاليون عند التجديد بعد إشعار 30 يومًا.</p></div><button class="btn pri" data-open="m-plan"><i data-i="plus"></i> باقة جديدة</button></div>
+ <section class="card" data-dev="PlansMatrix"><div class="tbl-wrap"><table>
+  <thead><tr><th></th><th style="text-align:center">أساسية</th><th style="text-align:center">احترافية</th><th style="text-align:center">مؤسسات</th></tr></thead><tbody>
+   <tr><td><b>السعر الشهري</b></td><td style="text-align:center" class="tnum">249</td><td style="text-align:center" class="tnum">299 / فرع</td><td style="text-align:center">حسب العقد</td></tr>
+   <tr><td><b>المشتركون</b></td><td style="text-align:center" class="num">2 + 2 تجربة</td><td style="text-align:center" class="num">3</td><td style="text-align:center" class="num">1</td></tr>
+   <tr><td>حد الفروع</td><td style="text-align:center" class="num">1</td><td style="text-align:center" class="num">5</td><td style="text-align:center">بلا حد</td></tr>
+   <tr><td>حد المستخدمين</td><td style="text-align:center" class="num">3</td><td style="text-align:center" class="num">10</td><td style="text-align:center">بلا حد</td></tr>
+   <tr><td>رسائل شهريًا</td><td style="text-align:center" class="num">200</td><td style="text-align:center" class="num">1,000</td><td style="text-align:center" class="num">5,000</td></tr>
+   <tr><td>البيع والعملاء والوصفات</td><td style="text-align:center;color:var(--ok)">✓</td><td style="text-align:center;color:var(--ok)">✓</td><td style="text-align:center;color:var(--ok)">✓</td></tr>
+   <tr><td>ربط زاتكا</td><td style="text-align:center;color:var(--ok)">✓</td><td style="text-align:center;color:var(--ok)">✓</td><td style="text-align:center;color:var(--ok)">✓</td></tr>
+   <tr><td>طلبات المعمل وواتساب</td><td style="text-align:center" class="muted">—</td><td style="text-align:center;color:var(--ok)">✓</td><td style="text-align:center;color:var(--ok)">✓</td></tr>
+   <tr><td>التأمين ومواعيد الفحص والتحويلات</td><td style="text-align:center" class="muted">—</td><td style="text-align:center;color:var(--ok)">✓</td><td style="text-align:center;color:var(--ok)">✓</td></tr>
+   <tr><td>الأدوار المخصصة</td><td style="text-align:center" class="muted">—</td><td style="text-align:center;color:var(--ok)">✓</td><td style="text-align:center;color:var(--ok)">✓</td></tr>
+   <tr><td>ربط نفيس وAPI والمحاسبة</td><td style="text-align:center" class="muted">—</td><td style="text-align:center" class="muted">—</td><td style="text-align:center;color:var(--ok)">✓</td></tr>
+   <tr><td></td><td style="text-align:center"><button class="btn sm" data-open="m-plan">تعديل</button></td><td style="text-align:center"><button class="btn sm" data-open="m-plan">تعديل</button></td><td style="text-align:center"><button class="btn sm" data-open="m-plan">تعديل</button></td></tr>
+  </tbody></table></div></section>
+ <div class="form-grid g3"><div class="card cb stack"><b>مدة التجربة الافتراضية</b><div class="inp-group"><input class="inp num" value="14" aria-label="أيام التجربة"><span class="addon">يوم</span></div></div><div class="card cb stack"><b>خصم الدفع السنوي</b><div class="inp-group"><input class="inp num" value="17" aria-label="خصم سنوي"><span class="addon">%</span></div></div><div class="card cb stack"><b>فترة السماح قبل الإيقاف</b><div class="inp-group"><input class="inp num" value="14" aria-label="فترة السماح"><span class="addon">يوم</span></div></div></div>
+</div></main></div>
+<div class="ov" id="m-plan" hidden><div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="pp-t"><div class="mh"><h2 id="pp-t">تعديل باقة احترافية</h2><button class="btn ghost sm" data-close aria-label="إغلاق"><i data-i="x"></i></button></div>
+ <form class="mb" data-ok="حُفظت الباقة. السعر الجديد للمشتركين الجدد، والحاليون يُبلَّغون قبل 30 يومًا" action="#">
+  <div class="form-grid g3"><div class="field"><label for="pp-n">الاسم</label><input class="inp" id="pp-n" required value="احترافية"><span class="help err" hidden>الاسم مطلوب</span></div><div class="field"><label for="pp-p">السعر</label><div class="inp-group"><input class="inp num" id="pp-p" value="299"><span class="addon">ر.س</span></div></div><div class="field"><label for="pp-u">التسعير</label><select class="inp" id="pp-u"><option>لكل فرع</option><option>ثابت للمحل</option></select></div>
+   <div class="field"><label for="pp-b">حد الفروع</label><input class="inp num" id="pp-b" value="5"></div><div class="field"><label for="pp-us">حد المستخدمين</label><input class="inp num" id="pp-us" value="10"></div><div class="field"><label for="pp-s">رسائل شهريًا</label><input class="inp num" id="pp-s" value="1000"></div></div>
+  <div class="field"><label>الوحدات المتاحة</label><div class="form-grid g3">
+   <label class="check small"><input type="checkbox" checked disabled> البيع والعملاء</label><label class="check small"><input type="checkbox" checked disabled> الوصفات</label><label class="check small"><input type="checkbox" checked> زاتكا</label><label class="check small"><input type="checkbox" checked> طلبات المعمل</label><label class="check small"><input type="checkbox" checked> واتساب</label><label class="check small"><input type="checkbox" checked> التأمين</label><label class="check small"><input type="checkbox" checked> المواعيد</label><label class="check small"><input type="checkbox" checked> التحويلات</label><label class="check small"><input type="checkbox" checked> الأدوار المخصصة</label><label class="check small"><input type="checkbox"> ربط نفيس</label><label class="check small"><input type="checkbox"> API</label><label class="check small"><input type="checkbox"> ربط المحاسبة</label></div></div>
+  <div class="mf" style="padding:0;border:0"><button type="button" class="btn" data-close>إلغاء</button><button class="btn pri" type="submit">حفظ</button></div></form></div></div>
+<aside class="devnotes" aria-label="ملاحظات المطوّر"><h2><i data-i="code"></i> الباقات</h2><pre>plans: name, price, pricing (per_branch|flat), branch_limit, user_limit,
+       sms_quota, features JSON, is_public, sort
+GET/PUT /admin/plans · POST /admin/plans</pre><ul><li>كل وحدة في التطبيق تُفحص بـ <code>Feature::active('lab_orders', $tenant)</code> (Laravel Pennant) حسب الباقة.</li><li>الوحدة غير المتاحة تظهر في قائمة المحل مقفلة مع زر «ترقية».</li><li>تغيير السعر: نسخة جديدة من الباقة (<code>plan_versions</code>) حتى لا تتغير اشتراكات قائمة.</li></ul></aside>
+<script src="assets/app.js"></script>
+</body>
+</html>

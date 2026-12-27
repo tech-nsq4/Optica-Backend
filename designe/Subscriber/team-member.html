@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>إضافة موظف · OpticFlow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/i18n.js"></script>
+<style>
+.meter{height:6px;border-radius:99px;background:var(--surface-2);overflow:hidden}.meter i{display:block;height:100%;width:0;transition:width .2s,background .2s}
+.branch-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.bcard{border:1px solid var(--line);border-radius:var(--r-sm);padding:12px;display:flex;flex-direction:column;gap:8px;cursor:pointer;background:var(--surface)}
+.bcard:has(input[type=checkbox]:checked){border-color:var(--brand-fg);background:color-mix(in srgb,var(--brand) 6%,var(--surface))}
+.bcard .def{font-size:.76rem;color:var(--muted);display:flex;gap:6px;align-items:center}
+.perm-chips{display:flex;gap:6px;flex-wrap:wrap}
+.radio-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.radio-cards label{border:1px solid var(--line);border-radius:var(--r-sm);padding:12px;display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.radio-cards label:has(input:checked){border-color:var(--brand-fg);background:color-mix(in srgb,var(--brand) 6%,var(--surface))}
+.radio-cards input{accent-color:var(--brand);margin-top:3px}
+@media (max-width:560px){.radio-cards{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body data-page="team-member" data-parent="team">
+<div class="shell"><aside id="rail"></aside><main class="work"><header id="topbar"></header>
+<div class="page">
+ <nav class="crumbs"><a href="team.html">الموظفون</a><span>/</span><span>إضافة موظف</span></nav>
+ <div class="head"><div class="grow"><h1>إضافة موظف</h1><p>الموظف يدخل بجواله وكلمة المرور التي تحددها هنا.</p></div></div>
+
+ <form class="card" id="memberForm" data-custom action="#" data-dev="EmployeeForm">
+  <div class="cb">
+   <div class="form-section">
+    <div><h3>البيانات الشخصية</h3><p>الجوال هو اسم الدخول ولا يتكرر داخل المحل.</p></div>
+    <div class="form-grid">
+     <div class="field"><label for="m-name">الاسم الكامل <span class="req">*</span></label><input class="inp" id="m-name" required minlength="3"><span class="help err" hidden>الاسم مطلوب</span></div>
+     <div class="field"><label for="m-phone">رقم الجوال (للدخول) <span class="req">*</span></label><input class="inp num" id="m-phone" required pattern="05[0-9]{8}" inputmode="tel" placeholder="05xxxxxxxx"><span class="help err" hidden>رقم جوال سعودي يبدأ بـ 05</span></div>
+     <div class="field"><label for="m-title">المسمى الوظيفي</label><input class="inp" id="m-title" placeholder="مثال: كاشير أول"></div>
+     <div class="field"><label for="m-no">الرقم الوظيفي</label><input class="inp num" id="m-no" placeholder="اختياري"></div>
+     <div class="field"><label for="m-mail">البريد الإلكتروني</label><input class="inp num" id="m-mail" type="email" placeholder="اختياري: للتقارير"></div>
+     <div class="field"><label for="m-id">رقم الهوية</label><input class="inp num" id="m-id" placeholder="اختياري"></div>
+    </div>
+   </div>
+
+   <div class="form-section">
+    <div><h3>بيانات الدخول</h3><p>سلّم كلمة المرور للموظف يدًا بيد، أو أرسلها له برسالة نصية.</p></div>
+    <div class="stack">
+     <div class="form-grid">
+      <div class="field"><label for="m-pw">كلمة المرور <span class="req">*</span></label>
+       <div class="inp-group"><input class="inp num" id="m-pw" type="password" required autocomplete="new-password"><button type="button" class="addon" id="pwShow" style="cursor:pointer" aria-label="إظهار"><i data-i="eye"></i></button><button type="button" class="addon" id="pwGen" style="cursor:pointer;border-radius:var(--r-sm) 0 0 var(--r-sm)" title="توليد كلمة مرور قوية">توليد</button></div>
+       <div class="meter" style="margin-top:6px"><i id="pwMeter"></i></div><span class="help" id="pwHint">8 أحرف على الأقل، وتحتوي رقمًا</span></div>
+      <div class="field"><label for="m-pw2">تأكيد كلمة المرور <span class="req">*</span></label><input class="inp num" id="m-pw2" type="password" required autocomplete="new-password"><span class="help err" id="pwMatch" hidden>كلمتا المرور غير متطابقتين</span></div>
+     </div>
+     <label class="check"><input type="checkbox" id="mustChange" checked> يُطلب من الموظف تغيير كلمة المرور عند أول دخول</label>
+     <label class="check"><input type="checkbox" id="sendSms"> إرسال الجوال وكلمة المرور ورابط الدخول برسالة نصية</label>
+    </div>
+   </div>
+
+   <div class="form-section">
+    <div><h3>الدور</h3><p>الدور يحدد الشاشات والإجراءات. <a href="roles.html">إدارة الأدوار</a></p></div>
+    <div class="stack">
+     <select class="inp" id="m-role" style="max-width:320px" aria-label="الدور">
+      <option value="cashier">كاشير</option><option value="optometrist">أخصائي بصريات</option><option value="manager">مدير فرع</option><option value="inventory">مسؤول مخزون</option><option value="accountant">محاسب</option><option value="senior">كاشير أول (مخصص)</option>
+     </select>
+     <div class="card cb stack" style="gap:8px"><div class="row" style="justify-content:space-between"><b class="small">ما يستطيع هذا الدور فعله</b><span class="pill plain" id="permCount"></span></div><div class="perm-chips" id="permChips"></div><div class="small muted" id="permNo"></div></div>
+    </div>
+   </div>
+
+   <div class="form-section" data-dev="BranchScope">
+    <div><h3>الفروع</h3><p>الموظف يرى بيانات الفروع المختارة فقط: المبيعات، والمخزون، والطلبات، ومواعيد الفحص. ملفات العملاء مشتركة.</p></div>
+    <div class="stack">
+     <div class="radio-cards">
+      <label><input type="radio" name="scope" value="some" checked><div><b>فروع محددة</b><div class="small muted">اختر فرعًا أو أكثر</div></div></label>
+      <label><input type="radio" name="scope" value="all"><div><b>كل الفروع</b><div class="small muted">يشمل أي فرع يُضاف مستقبلًا</div></div></label>
+     </div>
+     <div class="branch-pick" id="branchPick">
+      <label class="bcard"><span class="row"><input type="checkbox" name="br" value="b1" checked> <b>فرع العليا</b></span><span class="small muted">الرياض</span><span class="def"><input type="radio" name="def" value="b1" checked> الفرع الافتراضي عند الدخول</span></label>
+      <label class="bcard"><span class="row"><input type="checkbox" name="br" value="b2"> <b>فرع التحلية</b></span><span class="small muted">جدة</span><span class="def"><input type="radio" name="def" value="b2"> الفرع الافتراضي عند الدخول</span></label>
+      <label class="bcard"><span class="row"><input type="checkbox" name="br" value="b3"> <b>فرع الخبر</b></span><span class="small muted">الخبر</span><span class="def"><input type="radio" name="def" value="b3"> الفرع الافتراضي عند الدخول</span></label>
+     </div>
+     <span class="help err" id="brErr" hidden>اختر فرعًا واحدًا على الأقل</span>
+    </div>
+   </div>
+
+   <div class="form-section">
+    <div><h3>استثناءات لهذا الموظف</h3><p>اختياري: إضافة أو منع صلاحية لهذا الموظف فقط دون تغيير دوره.</p></div>
+    <div class="stack">
+     <div class="tbl-wrap"><table><thead><tr><th>الصلاحية</th><th>الإجراء</th><th></th></tr></thead><tbody id="exRows">
+      <tr><td>الإرجاع والاسترداد</td><td><span class="pill ok">مسموح</span></td><td class="end"><button type="button" class="btn ghost sm" data-remove="أُزيل الاستثناء">حذف</button></td></tr>
+     </tbody></table></div>
+     <div class="row"><select class="inp" id="exPerm" style="width:auto" aria-label="صلاحية الاستثناء"><option>خصم فوق الحد</option><option>رؤية التكلفة</option><option>تعديل الأسعار</option><option>الإقرار الضريبي</option></select><select class="inp" id="exMode" style="width:auto" aria-label="نوع الاستثناء"><option value="ok">مسموح</option><option value="danger">ممنوع</option></select><button type="button" class="btn sm" id="exAdd"><i data-i="plus"></i> إضافة</button></div>
+    </div>
+   </div>
+
+   <div class="form-section">
+    <div><h3>الحالة</h3></div>
+    <div class="stack">
+     <label class="toggle"><input type="checkbox" checked><span class="sw"></span><span>الحساب نشط</span></label>
+     <div class="form-grid"><div class="field"><label for="m-hours">ساعات الدخول المسموحة</label><select class="inp" id="m-hours"><option>بدون قيود</option><option>خلال دوام الفرع فقط</option></select></div></div>
+    </div>
+   </div>
+  </div>
+  <div class="cf"><a class="btn" href="team.html">إلغاء</a><button class="btn pri" type="submit">حفظ الموظف</button></div>
+ </form>
+
+ <section class="card" data-dev="EditOnlyActions"><div class="ch"><h2>عند تعديل موظف موجود</h2><span class="small muted">تظهر هذه الإجراءات بدل حقول كلمة المرور</span></div><div class="cb row">
+  <button class="btn" data-open="m-reset"><i data-i="key"></i> إعادة تعيين كلمة المرور</button>
+  <button class="btn" data-done="سُجّل خروجه من كل الأجهزة" data-done-class="info" data-toast="أُنهيت كل جلسات الموظف">تسجيل خروج من كل الأجهزة</button>
+  <button class="btn danger" data-done="الحساب موقوف" data-done-class="danger" data-toast="أُوقف الحساب ولا يمكنه الدخول">إيقاف الحساب</button>
+ </div></section>
+</div></main></div>
+
+<div class="ov" id="m-reset" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="rs-t">
+ <div class="mh"><h2 id="rs-t">إعادة تعيين كلمة المرور</h2><button class="btn ghost sm" data-close aria-label="إغلاق"><i data-i="x"></i></button></div>
+ <form class="mb" data-ok="عُيّنت كلمة مرور جديدة، وسيُطلب تغييرها عند الدخول" action="#">
+  <div class="field"><label for="rs-p">كلمة المرور الجديدة <span class="req">*</span></label><input class="inp num" id="rs-p" required minlength="8" value="Nk7#qp42"><span class="help err" hidden>8 أحرف على الأقل</span></div>
+  <label class="check"><input type="checkbox" checked> يُطلب تغييرها عند الدخول</label>
+  <label class="check"><input type="checkbox" checked> تسجيل خروجه من كل الأجهزة الآن</label>
+  <div class="mf" style="padding:0;border:0"><button type="button" class="btn" data-close>إلغاء</button><button class="btn pri" type="submit">حفظ</button></div>
+ </form></div></div>
+
+<aside class="devnotes" aria-label="ملاحظات المطوّر">
+ <h2><i data-i="code"></i> نموذج الموظف</h2>
+ <pre>POST /team                      → StoreEmployeeRequest
+PUT  /team/{user}               → UpdateEmployeeRequest (بدون password)
+POST /team/{user}/password      { password, must_change, logout_all }
+POST /team/{user}/logout-all · /team/{user}/suspend</pre>
+ <h3>Validation</h3>
+ <pre>name          required|min:3|max:120
+phone         required|regex:/^05\d{8}$/|unique:users,phone,NULL,id,tenant_id,{tenant}
+password      required|confirmed|min:8|regex:/\d/      (create only)
+role_id       required|exists:roles,id (same tenant)
+branch_scope  required|in:all,some
+branch_ids    required_if:branch_scope,some|array|min:1
+branch_ids.*  exists:branches,id (same tenant)
+default_branch_id  required_if:branch_scope,some|in:branch_ids
+overrides     array of {permission, effect: allow|deny}</pre>
+ <h3>الجداول</h3>
+ <pre>users: + phone, password, must_change_password, all_branches,
+        default_branch_id, title, employee_no, is_active, login_hours
+branch_user: user_id, branch_id
+user_permission_overrides: user_id, permission, effect (allow|deny)</pre>
+ <h3>حساب الصلاحية الفعلية</h3><p><code>effective = (role.permissions ∪ allow_overrides) − deny_overrides</code>. المنع يغلب دائمًا. نطاق الفروع يُطبّق على كل الاستعلامات (Global Scope).</p>
+</aside>
+<script src="assets/app.js"></script>
+<script>
+(function(){
+const ROLES={
+ cashier:{yes:['البيع ونقطة البيع','خصم حتى 10%','تعليق الفواتير','طلبات النظارات: عرض وتسليم','حجز مواعيد الفحص','العملاء: إضافة وتعديل','عرض الوصفات','فواتير الفرع (آخر 7 أيام)'],no:'لا يرى: التكلفة، والتقارير، والمخزون، والإعدادات'},
+ optometrist:{yes:['تسجيل الفحص والوصفات','تصحيح الوصفة','عرض الوصفات','جدول مواعيد الفحص','طلبات النظارات: عرض ونقل المراحل','العملاء: عرض وتعديل'],no:'لا يرى: البيع، والفواتير، والتقارير المالية'},
+ manager:{yes:['كل صلاحيات الكاشير','خصم بلا حد','اعتماد المرتجعات','المخزون والاستلام','التحويلات','التقارير (فرعه)','التأمين','إدارة موظفي فرعه'],no:'لا يرى: الإعدادات العامة، والاشتراك، والإقرار الضريبي'},
+ inventory:{yes:['الأصناف والأرصدة','رؤية التكلفة','الاستلام من الموردين','الجرد والتسوية','التحويلات','استيراد Excel'],no:'لا يرى: البيع، والعملاء، والوصفات'},
+ accountant:{yes:['كل الفواتير والمرتجعات','التأمين والمطالبات','زاتكا','التقارير والإقرار الضريبي','رؤية التكلفة والأرباح','التصدير'],no:'لا يبيع ولا يرى الوصفات'},
+ senior:{yes:['كل صلاحيات الكاشير','خصم حتى 15%','الإرجاع حتى 1,000 ر.س','استلام التحويلات'],no:'دور مخصص أنشأه المالك'}};
+const role=document.getElementById('m-role');
+function showRole(){const r=ROLES[role.value];document.getElementById('permChips').innerHTML=r.yes.map(x=>`<span class="pill ok plain">✓ ${x}</span>`).join('');document.getElementById('permNo').textContent=r.no;document.getElementById('permCount').textContent=r.yes.length+' صلاحيات رئيسية'}
+role.addEventListener('change',showRole);showRole();
+
+/* password */
+const pw=document.getElementById('m-pw'),pw2=document.getElementById('m-pw2'),meter=document.getElementById('pwMeter');
+function strength(){const v=pw.value;let s=0;if(v.length>=8)s++;if(/\d/.test(v))s++;if(/[A-Z]/.test(v)&&/[a-z]/.test(v))s++;if(/[^A-Za-z0-9]/.test(v))s++;if(v.length>=12)s++;
+ const c=['var(--danger)','var(--danger)','var(--warn)','var(--warn)','var(--ok)','var(--ok)'][s];meter.style.width=(s/5*100)+'%';meter.style.background=c;
+ document.getElementById('pwHint').textContent=!v?'8 أحرف على الأقل، وتحتوي رقمًا':s<2?'ضعيفة: 8 أحرف على الأقل ورقم':s<4?'مقبولة':'قوية'}
+pw.addEventListener('input',strength);
+document.getElementById('pwShow').addEventListener('click',()=>{const t=pw.type==='password'?'text':'password';pw.type=t;pw2.type=t});
+document.getElementById('pwGen').addEventListener('click',()=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789#@$';let v='';for(let i=0;i<10;i++)v+=a[Math.floor(Math.random()*a.length)];v+=Math.floor(Math.random()*9+1);pw.value=pw2.value=v;pw.type=pw2.type='text';strength();toast('وُلّدت كلمة مرور قوية: '+v)});
+
+/* branches */
+const pick=document.getElementById('branchPick');
+document.querySelectorAll('input[name=scope]').forEach(r=>r.addEventListener('change',()=>{pick.hidden=document.querySelector('input[name=scope]:checked').value==='all'}));
+pick.addEventListener('change',e=>{if(e.target.name==='def'){const cb=e.target.closest('.bcard').querySelector('input[name=br]');cb.checked=true}
+ if(e.target.name==='br'&&!e.target.checked){const d=e.target.closest('.bcard').querySelector('input[name=def]');if(d.checked){const other=[...pick.querySelectorAll('input[name=br]:checked')][0];if(other)other.closest('.bcard').querySelector('input[name=def]').checked=true}}});
+
+/* overrides */
+document.getElementById('exAdd').addEventListener('click',()=>{const p=document.getElementById('exPerm'),m=document.getElementById('exMode');
+ document.getElementById('exRows').insertAdjacentHTML('beforeend',`<tr><td>${p.value}</td><td><span class="pill ${m.value}">${m.value==='ok'?'مسموح':'ممنوع'}</span></td><td class="end"><button type="button" class="btn ghost sm" data-remove="أُزيل الاستثناء">حذف</button></td></tr>`);toast('أُضيف استثناء: '+p.value)});
+
+/* submit */
+document.getElementById('memberForm').addEventListener('submit',()=>{let ok=true;const chk=(el,bad)=>{el.classList.toggle('is-invalid',bad);const h=el.closest('.field')?.querySelector('.help.err');if(h)h.hidden=!bad;if(bad)ok=false};
+ const n=document.getElementById('m-name'),ph=document.getElementById('m-phone');chk(n,n.value.trim().length<3);chk(ph,!/^05\d{8}$/.test(ph.value));
+ const weak=pw.value.length<8||!/\d/.test(pw.value);pw.classList.toggle('is-invalid',weak);if(weak){ok=false;document.getElementById('pwHint').textContent='كلمة المرور: 8 أحرف على الأقل ورقم'}
+ const mis=pw.value!==pw2.value;pw2.classList.toggle('is-invalid',mis);document.getElementById('pwMatch').hidden=!mis;if(mis)ok=false;
+ const some=document.querySelector('input[name=scope]:checked').value==='some',nb=pick.querySelectorAll('input[name=br]:checked').length;document.getElementById('brErr').hidden=!(some&&!nb);if(some&&!nb)ok=false;
+ if(!ok){toast('راجع الحقول المظللة بالأحمر');document.querySelector('.is-invalid')?.focus();return}
+ toast('أُضيف '+n.value.trim()+(document.getElementById('sendSms').checked?' وأُرسلت بيانات الدخول برسالة نصية':''));setTimeout(()=>location.href='team.html',900)});
+})();
+</script>
+</body>
+</html>

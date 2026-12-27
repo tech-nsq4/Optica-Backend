@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>نظرة عامة · OpticFlow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/i18n.js"></script>
+</head>
+<body data-page="dashboard">
+<div class="shell"><aside id="rail"></aside><main class="work"><header id="topbar"></header>
+<div class="page">
+
+ <div class="head">
+  <div class="grow"><div class="eyebrow">الثلاثاء 3 نوفمبر 2026</div><h1>صباح الخير، عبدالرحمن</h1><p>فرع العليا · 14 عملية بيع اليوم حتى الآن</p></div>
+  <a class="btn pri" href="pos.html"><i data-i="plus"></i> فاتورة جديدة</a>
+  <a class="btn" href="exam-form.html"><i data-i="eye"></i> فحص جديد</a>
+ </div>
+
+ <div class="kpis" data-dev="DashboardKpis">
+  <div class="kpi"><span class="muted small">مبيعات اليوم</span><span class="v">9,842.50</span><span class="d up">▲ 12% عن نفس اليوم الأسبوع الماضي</span></div>
+  <div class="kpi"><span class="muted small">نظارات قيد التنفيذ</span><span class="v">7</span><span class="d"><span class="up">2 جاهزة</span> · <span class="down">1 متأخر</span></span></div>
+  <div class="kpi"><span class="muted small">مواعيد الفحص اليوم</span><span class="v">10</span><span class="d muted">6 قادمة · 3 مكتملة · 1 لم يحضر</span></div>
+  <div class="kpi"><span class="muted small">فواتير زاتكا المعلقة</span><span class="v">2</span><span class="d down">1 مرفوضة تحتاج تصحيح</span></div>
+ </div>
+
+ <div class="grid g-main">
+  <section class="card" data-dev="SalesChart">
+   <div class="ch"><h2>المبيعات اليومية</h2><div class="seg"><button class="on">14 يوم</button><button>30 يوم</button><button>90 يوم</button></div></div>
+   <div class="cb">
+    <svg viewBox="0 0 640 220" style="width:100%;height:auto" role="img" aria-label="منحنى المبيعات اليومية لآخر 14 يومًا">
+     <defs><linearGradient id="ga" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--brand)" stop-opacity=".26"/><stop offset="1" stop-color="var(--brand)" stop-opacity="0"/></linearGradient></defs>
+     <g stroke="var(--line)" stroke-dasharray="3 4"><line x1="8" x2="592" y1="20" y2="20"/><line x1="8" x2="592" y1="100" y2="100"/><line x1="8" x2="592" y1="180" y2="180"/></g>
+     <g fill="var(--muted)" font-size="11" font-family="IBM Plex Mono, monospace"><text x="600" y="24">16k</text><text x="600" y="104">8k</text><text x="600" y="184">0</text>
+      <text x="8" y="212">21/10</text><text x="178" y="212">25/10</text><text x="358" y="212">29/10</text><text x="560" y="212">3/11</text></g>
+     <path d="M8 104 L53 92 L98 118 L143 80 L188 70 L233 96 L278 60 L323 86 L368 74 L413 52 L458 66 L503 44 L548 58 L592 82 L592 180 L8 180 Z" fill="url(#ga)"/>
+     <path d="M8 104 L53 92 L98 118 L143 80 L188 70 L233 96 L278 60 L323 86 L368 74 L413 52 L458 66 L503 44 L548 58 L592 82" fill="none" stroke="var(--brand)" stroke-width="2.2" stroke-linejoin="round"/>
+     <circle cx="592" cy="82" r="4.5" fill="var(--brand)" stroke="var(--surface)" stroke-width="2"/>
+    </svg>
+    <p class="small muted">شامل الضريبة، وبعد خصم المرتجعات. اليوم جزئي حتى الساعة الحالية.</p>
+   </div>
+  </section>
+
+  <section class="card" data-dev="ReadyOrdersList">
+   <div class="ch"><h2>جاهزة للتسليم</h2><span class="pill ok">2</span><a class="btn ghost sm" href="orders.html">كل الطلبات</a></div>
+   <div class="list">
+    <div class="li"><div class="grow"><b>محمد القحطاني</b><div class="small muted"><span class="tag">J-1046</span> · المتبقي 229.00 ر.س</div></div><span class="pill ok">أُشعر 10:42</span></div>
+    <div class="li"><div class="grow"><b>نورة الشهري</b><div class="small muted"><span class="tag">J-1049</span> · المتبقي 691.00 ر.س</div></div><button class="btn sm" data-done="أُشعر الآن" data-toast="أُرسل إشعار واتساب إلى 0567720114"><i data-i="msg"></i> إشعار</button></div>
+   </div>
+  </section>
+ </div>
+
+ <div class="grid g3">
+  <section class="card" data-dev="BranchComparison">
+   <div class="ch"><h2>الفروع</h2><span class="muted small">آخر 30 يومًا</span></div>
+   <div class="cb stack">
+    <div><div class="sum small"><span>فرع العليا</span><b class="tnum">186,420.00</b></div><div style="height:10px;background:var(--surface-2);border-radius:99px;margin-top:6px"><div style="width:100%;height:100%;background:var(--brand);border-radius:99px"></div></div></div>
+    <div><div class="sum small"><span>فرع التحلية</span><b class="tnum">118,905.50</b></div><div style="height:10px;background:var(--surface-2);border-radius:99px;margin-top:6px"><div style="width:64%;height:100%;background:var(--brand);border-radius:99px"></div></div></div>
+    <div><div class="sum small"><span>فرع الخبر</span><b class="tnum">54,210.00</b></div><div style="height:10px;background:var(--surface-2);border-radius:99px;margin-top:6px"><div style="width:29%;height:100%;background:var(--brand);border-radius:99px"></div></div></div>
+   </div>
+  </section>
+
+  <section class="card">
+   <div class="ch"><h2>مواعيد الفحص اليوم</h2><a class="btn ghost sm" href="appointments.html">الجدول</a></div>
+   <div class="list">
+    <div class="li"><span class="num small muted" style="width:44px">16:00</span><div class="grow"><b>فهد المطيري</b><div class="small muted">فحص نظر شامل · د. ليان المالكي</div></div><span class="pill warn">وصل</span></div>
+    <div class="li"><span class="num small muted" style="width:44px">16:30</span><div class="grow"><b>ريم الزهراني</b><div class="small muted">تجربة عدسات لاصقة · أ. ماجد</div></div><span class="pill info">محجوز</span></div>
+    <div class="li"><span class="num small muted" style="width:44px">17:30</span><div class="grow"><b>هند الغامدي</b><div class="small muted">متابعة · د. ليان المالكي</div></div><span class="pill info">محجوز</span></div>
+    <div class="li"><span class="num small muted" style="width:44px">18:00</span><div class="grow"><b>خالد الشمري</b><div class="small muted">استلام نظارة · أ. ماجد</div></div><span class="pill info">محجوز</span></div>
+   </div>
+  </section>
+
+  <section class="card" data-dev="AlertsFeed">
+   <div class="ch"><h2>يحتاج انتباهك</h2><span class="pill warn">4</span></div>
+   <div class="list">
+    <a class="li" href="zatca.html" style="color:inherit;text-decoration:none"><span class="pill danger plain">زاتكا</span><div class="grow"><b class="small">فاتورة INV-B1-000231 مرفوضة</b><div class="small muted">BR-KSA-37: رقم المبنى يجب أن يكون 4 أرقام</div></div><i data-i="next"></i></a>
+    <a class="li" href="order-detail.html" style="color:inherit;text-decoration:none"><span class="pill danger plain">متأخر</span><div class="grow"><b class="small">طلب J-1044 تجاوز موعده بيوم</b><div class="small muted">فهد المطيري · معمل إيسيلور</div></div><i data-i="next"></i></a>
+    <a class="li" href="zatca.html" style="color:inherit;text-decoration:none"><span class="pill warn plain">شهادة</span><div class="grow"><b class="small">شهادة فرع التحلية تنتهي بعد 38 يومًا</b><div class="small muted">جدّدها برمز OTP جديد</div></div><i data-i="next"></i></a>
+    <a class="li" href="inventory.html" style="color:inherit;text-decoration:none"><span class="pill warn plain">مخزون</span><div class="grow"><b class="small">ديليز توتال 1: باقٍ 2 في فرع الخبر</b><div class="small muted">حد الطلب 3</div></div><i data-i="next"></i></a>
+   </div>
+  </section>
+ </div>
+</div></main></div>
+
+<aside class="devnotes" aria-label="ملاحظات المطوّر">
+ <h2><i data-i="code"></i> نظرة عامة</h2>
+ <h3>المسار</h3>
+ <pre>GET /dashboard            → Inertia: Dashboard/Index
+GET /api/dashboard/sales?days=14&amp;branch=b1   (للتبديل بين 14/30/90)</pre>
+ <h3>الصلاحية</h3><p><code>dashboard.view</code>. الأرقام تُحسب على الفروع المسموحة للمستخدم فقط (<code>branch_user</code>). الكاشير لا يرى هذه الشاشة.</p>
+ <h3>Props من الـ Controller</h3>
+ <pre>{
+  kpis: { sales_today, sales_same_day_last_week,
+          orders_open, orders_ready, orders_late,
+          appts_today: {booked, done, noshow},
+          zatca_pending, zatca_failed },
+  sales_series: [{date:'2026-10-21', total: 9120.50}, ...],
+  ready_orders: Order[] (stage=ready, with customer),
+  branches: [{id, name, total_30d}],
+  appointments_today: Appointment[] (limit 6),
+  alerts: [{type, level, title, detail, link}]
+}</pre>
+ <h3>قواعد الحساب</h3>
+ <ul>
+  <li>المبيعات = مجموع <code>invoices.total</code> من نوع sale ناقص نوع credit، بتوقيت الرياض.</li>
+  <li>المقارنة بنفس اليوم من الأسبوع الماضي حتى نفس الساعة، وليس اليوم كاملًا.</li>
+  <li>الطلب «متأخر» إذا <code>due_at &lt; now()</code> ومرحلته ليست ready أو delivered.</li>
+  <li>التنبيهات تُبنى من: فواتير زاتكا failed، وشهادة تنتهي خلال 45 يومًا، وطلبات متأخرة، ورصيد ≤ <code>min_stock</code>، وعملاء آخر فحص لهم قبل 365 يومًا.</li>
+ </ul>
+ <h3>الحالات</h3>
+ <ul><li>تحميل: Skeleton مكان الأرقام والرسم.</li><li>فرع جديد بلا مبيعات: رسالة «ستظهر المبيعات بعد أول فاتورة» بدل الرسم.</li><li>زر «إشعار» يُرسل قالب <code>order_ready</code> عبر واتساب ويسجّل <code>orders.notified_at</code>.</li></ul>
+</aside>
+<script src="assets/app.js"></script>
+</body>
+</html>

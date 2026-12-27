@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>التكاليف والأرباح · OpticFlow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/i18n.js"></script>
+<style>.mbar{height:8px;border-radius:99px;background:var(--surface-2);overflow:hidden;min-width:80px}.mbar i{display:block;height:100%;background:var(--ok)}</style>
+</head>
+<body data-page="cost-reports">
+<div class="shell"><aside id="rail"></aside><main class="work"><header id="topbar"></header>
+<div class="page">
+ <div class="head"><div class="grow"><h1>التكاليف والأرباح</h1><p>الربح الإجمالي من المبيعات بعد خصم تكلفة الأصناف. لا يشمل الإيجار والرواتب والمصاريف الأخرى.</p></div>
+  <select class="inp" style="width:auto" aria-label="الفرع"><option>كل الفروع</option><option>العليا</option><option>التحلية</option><option>الخبر</option></select>
+  <div class="seg"><button>هذا الأسبوع</button><button class="on">أكتوبر 2026</button><button>الربع</button></div>
+  <button class="btn" data-toast="نُسخت تفاصيل الحركات بصيغة CSV"><i data-i="download"></i> تصدير التفاصيل</button></div>
+
+ <div class="kpis" data-dev="CostKpis">
+  <div class="kpi"><span class="muted small">صافي المبيعات قبل الضريبة</span><span class="v">312,640</span><span class="d muted">بعد الخصومات والمرتجعات</span></div>
+  <div class="kpi"><span class="muted small">تكلفة المبيعات</span><span class="v">151,208</span><span class="d muted">بعد المرتجعات، وتشمل التالف</span></div>
+  <div class="kpi"><span class="muted small">الربح الإجمالي</span><span class="v up">161,432</span><span class="d up">هامش 51.6%</span></div>
+  <div class="kpi"><span class="muted small">قيمة المخزون الحالية بالتكلفة</span><span class="v">412,880</span><span class="d muted">الآن، ولا تتأثر بالفترة</span></div>
+ </div>
+
+ <div class="note warn"><i data-i="alert"></i><div><b>12 بندًا مباعًا بدون تكلفة مسجّلة</b> (أصناف أُضيفت قبل تفعيل التكلفة). الأرقام أعلاه تستبعدها، والربح الحقيقي قد يختلف. <a href="inventory.html">سجّل تكلفتها من المخزون</a>.</div></div>
+
+ <div class="grid g2">
+  <section class="card" data-dev="ProfitByCategory"><div class="ch"><h2>الربح حسب الفئة</h2></div><div class="tbl-wrap"><table>
+   <thead><tr><th>الفئة</th><th class="end">المبيعات</th><th class="end">التكلفة</th><th class="end">الربح</th><th>الهامش</th></tr></thead><tbody>
+    <tr><td>عدسات طبية</td><td class="end tnum">132,840</td><td class="end tnum">60,110</td><td class="end tnum">72,730</td><td><div class="row" style="flex-wrap:nowrap"><div class="mbar grow"><i style="width:54.7%"></i></div><span class="num small">54.7%</span></div></td></tr>
+    <tr><td>إطارات</td><td class="end tnum">104,310</td><td class="end tnum">54,920</td><td class="end tnum">49,390</td><td><div class="row" style="flex-wrap:nowrap"><div class="mbar grow"><i style="width:47.3%"></i></div><span class="num small">47.3%</span></div></td></tr>
+    <tr><td>نظارات شمسية</td><td class="end tnum">41,120</td><td class="end tnum">23,640</td><td class="end tnum">17,480</td><td><div class="row" style="flex-wrap:nowrap"><div class="mbar grow"><i style="width:42.5%"></i></div><span class="num small">42.5%</span></div></td></tr>
+    <tr><td>عدسات لاصقة</td><td class="end tnum">28,460</td><td class="end tnum">11,190</td><td class="end tnum">17,270</td><td><div class="row" style="flex-wrap:nowrap"><div class="mbar grow"><i style="width:60.7%"></i></div><span class="num small">60.7%</span></div></td></tr>
+    <tr><td>إكسسوارات وخدمات</td><td class="end tnum">5,910</td><td class="end tnum">1,348</td><td class="end tnum">4,562</td><td><div class="row" style="flex-wrap:nowrap"><div class="mbar grow"><i style="width:77.2%"></i></div><span class="num small">77.2%</span></div></td></tr>
+   </tbody></table></div></section>
+
+  <section class="card"><div class="ch"><h2>كيف حُسب الربح</h2></div><div class="cb stack">
+   <div class="sum"><span class="muted">صافي المبيعات قبل الضريبة</span><span class="tnum">312,640.00</span></div>
+   <div class="sum"><span class="muted">− تكلفة الأصناف المباعة</span><span class="tnum">153,870.00</span></div>
+   <div class="sum"><span class="muted">+ تكلفة المرتجعات التي عادت للمخزون</span><span class="tnum">3,140.00</span></div>
+   <div class="sum"><span class="muted">− تكلفة المرتجعات التالفة</span><span class="tnum">478.00</span></div>
+   <div class="sum total"><span>الربح الإجمالي</span><span class="tnum">161,432.00</span></div>
+   <p class="small muted">تكلفة كل بند تُثبَّت لحظة البيع. تعديل تكلفة الصنف لاحقًا لا يغيّر أرباح الفواتير السابقة.</p>
+  </div></section>
+ </div>
+
+ <section class="card"><div class="ch"><h2>الأصناف الأعلى ربحًا</h2></div><div class="tbl-wrap"><table>
+  <thead><tr><th>الصنف</th><th class="end">الكمية</th><th class="end">متوسط سعر البيع</th><th class="end">متوسط التكلفة</th><th class="end">الربح</th><th class="end">الهامش</th></tr></thead><tbody>
+   <tr><td><div class="row" style="flex-wrap:nowrap"><div class="pimg thumb"><img src="assets/products/ln-167.svg" alt=""></div><b>Zeiss 1.67 BlueGuard</b></div></td><td class="end num">96</td><td class="end tnum">520.00</td><td class="end tnum">260.00</td><td class="end tnum">24,960</td><td class="end num">50.0%</td></tr>
+   <tr><td><div class="row" style="flex-wrap:nowrap"><div class="pimg thumb"><img src="assets/products/ln-156.svg" alt=""></div><b>Essilor 1.56</b></div></td><td class="end num">141</td><td class="end tnum">240.00</td><td class="end tnum">110.00</td><td class="end tnum">18,330</td><td class="end num">54.2%</td></tr>
+   <tr><td><div class="row" style="flex-wrap:nowrap"><div class="pimg thumb"><img src="assets/products/ln-prog.svg" alt=""></div><b>Varilux متعددة البؤر</b></div></td><td class="end num">21</td><td class="end tnum">1,450.00</td><td class="end tnum">760.00</td><td class="end tnum">14,490</td><td class="end num">47.6%</td></tr>
+   <tr><td><div class="row" style="flex-wrap:nowrap"><div class="pimg thumb"><img src="assets/products/fr-browline.svg" alt=""></div><b>Ray-Ban كلوب ماستر</b></div></td><td class="end num">38</td><td class="end tnum">690.00</td><td class="end tnum">379.20</td><td class="end tnum">11,810</td><td class="end num">45.0%</td></tr>
+  </tbody></table></div></section>
+</div></main></div>
+
+<aside class="devnotes" aria-label="ملاحظات المطوّر">
+ <h2><i data-i="code"></i> التكاليف والأرباح</h2>
+ <pre>GET /reports/costs?branch=&amp;from=&amp;to=     → Inertia: Reports/Costs
+GET /reports/costs/export?...            (CSV: كل بند مبيع أو مرتجع مع تكلفته)</pre>
+ <h3>الصلاحية</h3><p><code>reports.profit</code> فقط (المالك والمحاسب افتراضيًا). الكاشير لا يرى التكلفة في أي شاشة أو API.</p>
+ <h3>المعادلة</h3>
+ <pre>gross_profit = net_sales_ex_vat
+             − Σ sale_lines.unit_cost × qty
+             + Σ restocked_return_lines.unit_cost × qty
+             − Σ damaged_return_lines.unit_cost × qty</pre>
+ <ul><li><code>invoice_lines.unit_cost</code> يُنسخ من <code>stock.avg_cost</code> لحظة البيع في نفس Transaction.</li><li>بند بدون تكلفة (null) لا يُحسب صفرًا: يُستبعد ويُعرض تنبيه بعدده.</li><li>الفترة بتوقيت الرياض، والمرتجعات تُحسب بتاريخ صدورها.</li><li>قيمة المخزون = Σ stock.qty × avg_cost الآن.</li></ul>
+</aside>
+<script src="assets/app.js"></script>
+</body>
+</html>

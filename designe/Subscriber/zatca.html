@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>زاتكا · OpticFlow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/i18n.js"></script>
+</head>
+<body data-page="zatca">
+<div class="shell"><aside id="rail"></aside><main class="work"><header id="topbar"></header>
+<div class="page">
+ <div class="head"><div class="grow"><h1>زاتكا · الفوترة الإلكترونية</h1><p>كل فرع جهاز فوترة مستقل (EGS). الربط مرة واحدة برمز OTP من بوابة فاتورة، وبعدها تُوقَّع كل فاتورة وتُبلَّغ تلقائيًا.</p></div></div>
+
+ <div class="grid g3" data-dev="EgsUnitCards">
+  <section class="card"><div class="ch"><h2>فرع العليا</h2><span class="pill ok">إنتاج</span></div><div class="cb stack">
+   <dl class="dl small"><dt>عدّاد ICV</dt><dd class="num">1842</dd><dt>انتهاء الشهادة</dt><dd>21 أغسطس 2027</dd><dt>آخر تبليغ</dt><dd>قبل دقيقتين</dd><dt>الرقم التسلسلي</dt><dd class="tag">1-OpticFlow|2-2.0|3-B1</dd></dl>
+   <div class="row"><button class="btn sm" data-open="m-onb">تجديد الشهادة</button><button class="btn ghost sm" data-toast="سجل الجهاز">السجل</button></div></div></section>
+  <section class="card"><div class="ch"><h2>فرع التحلية</h2><span class="pill info">محاكاة</span></div><div class="cb stack">
+   <dl class="dl small"><dt>عدّاد ICV</dt><dd class="num">412</dd><dt>انتهاء الشهادة</dt><dd style="color:var(--warn)">11 ديسمبر 2026 (38 يومًا)</dd><dt>آخر تبليغ</dt><dd>قبل 20 دقيقة</dd></dl>
+   <div class="row"><button class="btn pri sm" data-open="m-onb">الانتقال للإنتاج</button><button class="btn sm" data-open="m-onb">تجديد</button></div></div></section>
+  <section class="card"><div class="ch"><h2>فرع الخبر</h2><span class="pill">غير مربوط</span></div><div class="cb stack">
+   <p class="small muted">فواتير هذا الفرع لا تُبلَّغ. 64 فاتورة في آخر 30 يومًا ستُرسل تلقائيًا بعد الربط، إن كانت ضمن المهلة.</p>
+   <div class="note warn"><i data-i="alert"></i><div>رقم المبنى في عنوان الفرع ناقص. أكمله في <a href="settings.html">الإعدادات</a> قبل الربط.</div></div>
+   <button class="btn pri sm" style="align-self:flex-start" data-open="m-onb"><i data-i="qr"></i> ربط الفرع</button></div></section>
+ </div>
+
+ <div class="kpis"><div class="kpi"><span class="muted small">مُبلّغة ومعتمدة (30 يومًا)</span><span class="v up">2,284</span></div><div class="kpi"><span class="muted small">بانتظار الإرسال</span><span class="v">1</span></div><div class="kpi"><span class="muted small">مرفوضة</span><span class="v down">1</span></div><div class="kpi"><span class="muted small">بتحذيرات</span><span class="v">3</span></div></div>
+
+ <section class="card" data-dev="ZatcaQueue"><div class="ch"><h2>طابور الإرسال</h2><span class="small muted">المبسطة خلال 24 ساعة كحد أقصى · الضريبية تُعتمد قبل تسليمها</span><button class="btn sm" data-toast="أُعيدت المحاولة"><i data-i="refresh"></i> إعادة المحاولة للكل</button></div>
+  <div class="tbl-wrap"><table><thead><tr><th>المستند</th><th>الفرع</th><th>النوع</th><th>صدر</th><th>المهلة</th><th>المحاولات</th><th>الحالة</th><th>الرد</th><th></th></tr></thead><tbody>
+   <tr><td class="tag">INV-B1-000231</td><td>العليا</td><td class="small">مبسطة</td><td class="small">12:02</td><td class="small">باقي 23 ساعة</td><td class="num">3</td><td><span class="pill danger">مرفوض</span></td><td class="small" style="color:var(--danger)"><span class="tag">BR-KSA-37</span> رقم المبنى في عنوان البائع يجب أن يكون 4 أرقام</td><td class="end"><a class="btn sm" href="settings.html">تصحيح العنوان</a></td></tr>
+   <tr><td class="tag">INV-B1-000229</td><td>العليا</td><td class="small">مبسطة</td><td class="small">11:31</td><td class="small">باقي 23 ساعة</td><td class="num">1</td><td data-st><span class="pill warn">بانتظار</span></td><td class="small muted">انتهت مهلة الاتصال، إعادة تلقائية بعد 5 دقائق</td><td class="end"><button class="btn sm" data-done="قُبلت" data-status="مُبلّغ|ok" data-toast="أُرسلت INV-B1-000229 وقبلتها زاتكا">إرسال الآن</button></td></tr>
+   <tr><td class="tag">INV-B1-000214</td><td>العليا</td><td class="small">مبسطة</td><td class="small">أمس</td><td class="small muted">—</td><td class="num">1</td><td><span class="pill ok">مُبلّغ بتحذير</span></td><td class="small muted"><span class="tag">BR-KSA-F-06</span> اسم الشارع يحتوي أرقامًا فقط</td><td></td></tr>
+  </tbody></table></div></section>
+</div></main></div>
+
+<div class="ov" id="m-onb" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="onb-t">
+ <div class="mh"><h2 id="onb-t">ربط فرع الخبر بزاتكا</h2><button class="btn ghost sm" data-close aria-label="إغلاق"><i data-i="x"></i></button></div>
+ <form class="mb" data-ok="تم الربط. الفواتير ستُبلَّغ تلقائيًا" action="#" data-dev="OnboardingWizard">
+  <div class="note"><i data-i="info"></i><div>ادخل <a href="https://fatoora.zatca.gov.sa/" target="_blank" rel="noopener">بوابة فاتورة</a> بحساب المنشأة، واختر «تسجيل وحدة جديدة»، ثم انسخ رمز OTP. الرمز صالح لساعة واحدة.</div></div>
+  <div class="form-grid">
+   <div class="field"><label for="o-env">البيئة</label><select class="inp" id="o-env"><option>المحاكاة (للتجربة)</option><option>الإنتاج</option></select></div>
+   <div class="field"><label for="o-type">نوع الفواتير</label><select class="inp" id="o-type"><option>مبسطة وضريبية (1100)</option><option>مبسطة فقط (0100)</option></select></div>
+  </div>
+  <div class="field"><label>رمز OTP <span class="req">*</span></label><div class="otp"><input maxlength="1" inputmode="numeric" aria-label="رقم 1" value="4"><input maxlength="1" inputmode="numeric" aria-label="رقم 2" value="8"><input maxlength="1" inputmode="numeric" aria-label="رقم 3" value="2"><input maxlength="1" inputmode="numeric" aria-label="رقم 4"><input maxlength="1" inputmode="numeric" aria-label="رقم 5"><input maxlength="1" inputmode="numeric" aria-label="رقم 6"></div></div>
+  <div class="card" style="padding:12px 14px"><div class="stack" style="gap:8px">
+   <div class="row small"><span class="pill ok plain">✓</span>توليد مفتاح الفرع وطلب الشهادة (CSR)</div>
+   <div class="row small"><span class="pill ok plain">✓</span>شهادة الامتثال (Compliance CSID)</div>
+   <div class="row small"><span class="pill info plain">…</span>6 مستندات اختبار: فاتورة وإشعار دائن وإشعار مدين، لكل من المبسطة والضريبية</div>
+   <div class="row small muted"><span class="pill plain">4</span>شهادة الإنتاج وحفظها مشفّرة</div>
+  </div></div>
+  <div class="mf" style="padding:0;border:0"><button type="button" class="btn" data-close>إلغاء</button><button class="btn pri" type="submit">ربط</button></div>
+ </form></div></div>
+
+<aside class="devnotes" aria-label="ملاحظات المطوّر">
+ <h2><i data-i="code"></i> زاتكا</h2>
+ <pre>GET  /zatca                                → Inertia: Zatca/Index
+POST /api/zatca/units/{branch}/onboard     { environment, invoice_types, otp }
+POST /api/zatca/units/{unit}/renew         { otp }
+POST /api/zatca/documents/{id}/retry
+POST /api/zatca/documents/retry-all</pre>
+ <h3>الصلاحية</h3><p><code>zatca.view</code> للطابور. <code>zatca.manage</code> للربط والتجديد (مالك أو محاسب).</p>
+ <h3>خطوات الربط (Job: OnboardEgsUnit)</h3>
+ <ol style="margin:0;padding-inline-start:18px;display:flex;flex-direction:column;gap:4px">
+  <li>توليد مفتاح <b>secp256k1</b> وCSR: Subject (C, OU=اسم الفرع, O, CN) + SAN directoryName (SN=<code>1-OpticFlow|2-2.0|3-{branch}</code>, UID=VAT, title=1100, registeredAddress, businessCategory) + امتداد certificateTemplateName.</li>
+  <li><code>POST /compliance</code> مع OTP ⇒ binarySecurityToken + secret + requestID.</li>
+  <li><code>POST /compliance/invoices</code>: 6 مستندات (388/381/383 × 0100000/0200000).</li>
+  <li><code>POST /production/csids</code> ⇒ الشهادة النهائية. <b>احفظ الـ secret</b> مشفّرًا (مطلوب لكل إرسال).</li>
+ </ol>
+ <h3>مع كل فاتورة (Job: ReportInvoiceToZatca)</h3>
+ <ul><li>UBL 2.1 XML، ثم ICV وPIH (قفل على zatca_units)، ثم hash بعد C14N 1.1، ثم توقيع XAdES، ثم QR بتسعة حقول.</li><li>المبسطة: <code>/invoices/reporting/single</code>. الضريبية: <code>/invoices/clearance/single</code> مع <code>Clearance-Status: 1</code>.</li><li>Retry بتأخير متزايد (1، 5، 15، 60 دقيقة)، وتنبيه قبل انتهاء الـ 24 ساعة.</li><li>رفض بسبب بيانات (BR-KSA-*) لا يُعاد تلقائيًا: يظهر بزر «تصحيح».</li><li>تحقق من الـ hash والـ QR والتوقيع مقابل <b>ZATCA SDK الرسمي (Java)</b> في اختبارات CI قبل أي اتصال حقيقي.</li></ul>
+ <h3>الجداول</h3><pre>zatca_units: id, branch_id, environment, serial, invoice_types,
+  private_key_enc, certificate, csid_token_enc, csid_secret_enc,
+  cert_expires_at, last_icv, last_hash, status
+zatca_documents: id, invoice_id, unit_id, uuid, icv, pih, hash, qr,
+  xml_path, status, attempts, last_error_code, last_error,
+  warnings JSON, submitted_at, reported_at</pre>
+</aside>
+<script src="assets/app.js"></script>
+</body>
+</html>

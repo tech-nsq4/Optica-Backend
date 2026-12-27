@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>دخول إدارة المنصة · OpticFlow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="admin-login" data-area="admin">
+<div class="auth">
+ <section class="art" style="background:#2B3A55"><div class="lens"></div>
+  <div class="row"><div class="logo" style="background:rgba(255,255,255,.16)">OF</div><div><b style="font-family:var(--f-display);font-size:1.1rem">OpticFlow</b><div style="opacity:.75;font-size:.8rem">إدارة المنصة</div></div></div>
+  <div class="stack" style="position:relative"><h1>لوحة تحكم المنصة</h1><p>للفريق الداخلي فقط: المحلات المشتركة، والاشتراكات، والدعم، وإعدادات النظام. الدخول مراقب ومسجّل.</p></div>
+  <div style="opacity:.7;font-size:.78rem;position:relative">admin.opticflow.sa</div>
+ </section>
+ <section class="panel">
+  <div class="tabs" data-tabs="al" hidden><button class="on" data-tab="pw">1</button><button data-tab="mfa">2</button></div>
+  <div data-tabset="al">
+   <form class="stack" data-panel="pw" data-ok="أدخل رمز التحقق الثنائي" data-next="mfa" action="#">
+    <div><h2 style="font-size:1.4rem">دخول فريق المنصة</h2><p class="muted" style="margin-top:4px">بالبريد الإلكتروني للعمل وكلمة المرور.</p></div>
+    <div class="field"><label for="a-e">البريد الإلكتروني</label><input class="inp num" id="a-e" type="email" required value="hazem@nasaq.sa" autocomplete="username"><span class="help err" hidden>البريد مطلوب</span></div>
+    <div class="field"><label for="a-p">كلمة المرور</label><input class="inp" id="a-p" type="password" required autocomplete="current-password"><span class="help err" hidden>كلمة المرور مطلوبة</span></div>
+    <button class="btn pri lg block" type="submit">متابعة</button>
+   </form>
+   <form class="stack" data-panel="mfa" hidden action="#" data-custom id="mfaForm">
+    <div><h2 style="font-size:1.4rem">التحقق الثنائي</h2><p class="muted" style="margin-top:4px">أدخل الرمز من تطبيق المصادقة (Google Authenticator أو مشابه). إلزامي لكل حسابات المنصة.</p></div>
+    <div class="otp"><input maxlength="1" inputmode="numeric" aria-label="رقم 1"><input maxlength="1" inputmode="numeric" aria-label="رقم 2"><input maxlength="1" inputmode="numeric" aria-label="رقم 3"><input maxlength="1" inputmode="numeric" aria-label="رقم 4"><input maxlength="1" inputmode="numeric" aria-label="رقم 5"><input maxlength="1" inputmode="numeric" aria-label="رقم 6"></div>
+    <button class="btn pri lg block" type="submit">دخول</button>
+    <a href="#" class="small" data-tab="pw">رجوع</a>
+   </form>
+  </div>
+ </section>
+</div>
+<aside class="devnotes" aria-label="ملاحظات المطوّر">
+ <h2><i data-i="code"></i> دخول إدارة المنصة</h2>
+ <pre>Domain: admin.opticflow.sa (Route group + middleware 'platform')
+POST /admin/login     { email, password }
+POST /admin/2fa       { code }   (TOTP — pragmaprogrammers/google2fa)</pre>
+ <ul><li>جدول مستقل <code>platform_users</code> (ليس users المحلات) وguard مستقل <code>platform</code>.</li><li>التحقق الثنائي إلزامي. السماح بقائمة IP اختيارية.</li><li>الجلسة 8 ساعات، وكل دخول يُسجَّل في <code>platform_audit_logs</code>.</li></ul>
+</aside>
+<script src="assets/app.js"></script>
+<script>document.getElementById('mfaForm').addEventListener('submit',()=>{location.href='admin.html'});</script>
+</body>
+</html>

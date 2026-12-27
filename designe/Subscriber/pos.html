@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>نقطة البيع · OpticFlow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/i18n.js"></script>
+<style>
+.pay-methods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pay-methods button{border:1px solid var(--line);background:var(--surface);border-radius:var(--r-sm);padding:12px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:600}
+.pay-methods button.on{border-color:var(--brand-fg);background:color-mix(in srgb,var(--brand) 9%,var(--surface));color:var(--brand-fg);box-shadow:0 0 0 1px var(--brand-fg) inset}
+.big-amount{font-size:1.3rem!important;padding:12px!important}
+.steps-mini{display:flex;flex-direction:column;gap:6px;margin:0;padding-inline-start:20px;font-size:.84rem;color:var(--muted)}
+.change{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:var(--r-sm);background:color-mix(in srgb,var(--ok) 10%,transparent);font-weight:600}
+.change.bad{background:color-mix(in srgb,var(--danger) 10%,transparent);color:var(--danger)}
+.success{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:8px 0}
+.success .ok-dot{width:56px;height:56px;border-radius:50%;background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok);display:grid;place-items:center}
+.success .ok-dot .ico{width:28px;height:28px}
+.line .rm{border:0;background:none;color:var(--muted);cursor:pointer;padding:2px;font-size:.75rem}
+.line .rm:hover{color:var(--danger)}
+@media (max-width:560px){.pay-methods{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body data-page="pos" class="has-cartbar">
+<div class="shell"><aside id="rail"></aside><main class="work"><header id="topbar"></header>
+<div class="page" style="gap:14px">
+ <div class="head"><div class="grow"><h1>نقطة البيع</h1></div>
+  <button class="btn ghost" data-open="m-hold"><i data-i="clock"></i> المعلّقة <span class="pill plain">2</span></button>
+  <button class="btn pri" data-open="m-glasses" data-dev="GlassesBuilderButton"><i data-i="eye"></i> تجهيز نظارة</button></div>
+
+ <div class="pos">
+  <section class="stack" style="min-width:0;gap:14px" data-dev="ProductPicker">
+   <div class="pos-search">
+    <div class="search"><input type="search" id="q" placeholder="ابحث بالاسم أو الماركة، أو امسح الباركود" aria-label="بحث الأصناف" autocomplete="off"><span><i data-i="search"></i></span></div>
+    <button class="btn" data-open="m-scan" aria-label="إدخال الباركود"><i data-i="qr"></i></button>
+   </div>
+   <div class="cats" id="cats"><button class="chip on" data-cat="">الكل</button><button class="chip" data-cat="frame">إطارات<small>6</small></button><button class="chip" data-cat="lens">عدسات طبية<small>3</small></button><button class="chip" data-cat="contact">عدسات لاصقة<small>1</small></button><button class="chip" data-cat="sun">شمسية<small>2</small></button><button class="chip" data-cat="acc">إكسسوارات<small>1</small></button></div>
+
+   <div class="prods" id="prods">
+    <button class="prod" data-id="FR-RB5154" data-cat="frame" data-name="Ray-Ban كلوب ماستر" data-price="690" data-img="fr-browline"><div class="pimg"><img src="assets/products/fr-browline.svg" alt="إطار كلوب ماستر أسود وذهبي"></div><span class="pill stock">9</span><div class="body"><span class="brand">RAY-BAN</span><span class="nm">كلوب ماستر</span><span class="attr"><span class="num">51□21</span> · أسود/ذهبي</span><span class="price">690 <span class="cur">ر.س</span></span></div><span class="add"><i data-i="plus"></i></span></button>
+    <button class="prod" data-id="FR-OK8046" data-cat="frame" data-name="Oakley إيردروب" data-price="620" data-img="fr-sport-black"><div class="pimg"><img src="assets/products/fr-sport-black.svg" alt="إطار رياضي أسود"></div><span class="pill stock">6</span><div class="body"><span class="brand">OAKLEY</span><span class="nm">إيردروب</span><span class="attr"><span class="num">57□18</span> · أسود مطفي</span><span class="price">620 <span class="cur">ر.س</span></span></div><span class="add"><i data-i="plus"></i></span></button>
+    <button class="prod" data-id="FR-TF5591" data-cat="frame" data-name="Tom Ford أسيتيت هافانا" data-price="1250" data-img="fr-havana"><div class="pimg"><img src="assets/products/fr-havana.svg" alt="إطار أسيتيت هافانا"></div><span class="pill warn stock">3</span><div class="body"><span class="brand">TOM FORD</span><span class="nm">أسيتيت هافانا</span><span class="attr"><span class="num">54□18</span> · هافانا</span><span class="price">1,250 <span class="cur">ر.س</span></span></div><span class="add"><i data-i="plus"></i></span></button>
+    <button class="prod" data-id="FR-LB9612" data-cat="frame" data-name="Lindberg إير تيتانيوم" data-price="1850" data-img="fr-titanium"><div class="pimg"><img src="assets/products/fr-titanium.svg" alt="إطار تيتانيوم بدون حواف"></div><span class="pill warn stock">2</span><div class="body"><span class="brand">LINDBERG</span><span class="nm">إير تيتانيوم</span><span class="attr"><span class="num">50□19</span> · تيتانيوم</span><span class="price">1,850 <span class="cur">ر.س</span></span></div><span class="add"><i data-i="plus"></i></span></button>
+    <button class="prod" data-id="FR-CK5401" data-cat="frame" data-name="Calvin Klein معدني رفيع" data-price="480" data-img="fr-silver"><div class="pimg"><img src="assets/products/fr-silver.svg" alt="إطار معدني فضي"></div><span class="pill stock">11</span><div class="body"><span class="brand">CALVIN KLEIN</span><span class="nm">معدني رفيع</span><span class="attr"><span class="num">53□17</span> · فضي</span><span class="price">480 <span class="cur">ر.س</span></span></div><span class="add"><i data-i="plus"></i></span></button>
+    <button class="prod" data-id="FR-HS0110" data-cat="frame" data-name="أسيتيت شفاف" data-price="220" data-img="fr-clear"><div class="pimg"><img src="assets/products/fr-clear.svg" alt="إطار أسيتيت شفاف"></div><span class="pill stock">24</span><div class="body"><span class="brand">ماركة المحل</span><span class="nm">أسيتيت شفاف</span><span class="attr"><span class="num">49□20</span> · شفاف</span><span class="price">220 <span class="cur">ر.س</span></span></div><span class="add"><i data-i="plus"></i></span></button>
+    <button class="prod" data-id="LN-SV167" data-cat="lens" data-name="Zeiss 1.67 BlueGuard" data-price="520" data-img="ln-167"><div class="pimg"><img src="assets/products/ln-167.svg" alt="عدسات 1.67"></div><span class="pill stock">22</span><div class="body"><span class="brand">ZEISS</span><span class="nm">أحادية 1.67 BlueGuard</span><span class="attr">زوج · حماية الضوء الأزرق</span><span class="price">520 <span class="cur">ر.س</span></span></div><span class="add"><i data-i="plus"></i></span></button>
+    <button class="prod" data-id="LN-SV156" data-cat="lens" data-name="Essilor أحادية 1.56" data-price="240" data-img="ln-156"><div class="pimg"><img src="assets/products/ln-156.svg" alt="عدسات 1.56"></div><span class="pill stock">40</span><div class="body"><span class="brand">ESSILOR</span><span class="nm">أحادية 1.56</span><span class="attr">زوج · مضادة للانعكاس</span><span class="price">240 <span class="cur">ر.س</span></span></div><span class="add"><i data-i="plus"></i></span></button>
+    <button class="prod" data-id="LN-PR160" data-cat="lens" data-name="Varilux متعددة البؤر 1.60" data-price="1450" data-img="ln-prog"><div class="pimg"><img src="assets/products/ln-prog.svg" alt="عدسات متعددة البؤر"></div><span class="pill info plain stock">بالطلب</span><div class="body"><span class="brand">VARILUX</span><span class="nm">متعددة البؤر 1.60</span><span class="attr">زوج · تُصنّع في المعمل</span><span class="price">1,450 <span class="cur">ر.س</span></span></div><span class="add"><i data-i="plus"></i></span></button>
+    <button class="prod" data-id="CL-OASYS" data-cat="contact" data-name="Acuvue أوازيس" data-price="165" data-img="cl-oasys"><div class="pimg"><img src="assets/products/cl-oasys.svg" alt="علبة عدسات لاصقة"></div><span class="pill stock">30</span><div class="body"><span class="brand">ACUVUE</span><span class="nm">أوازيس أسبوعين</span><span class="attr">علبة 6 حبات</span><span class="price">165 <span class="cur">ر.س</span></span></div><span class="add"><i data-i="plus"></i></span></button>
+    <button class="prod" data-id="SG-RB3025" data-cat="sun" data-name="Ray-Ban أفييتر" data-price="760" data-img="sg-aviator"><div class="pimg"><img src="assets/products/sg-aviator.svg" alt="نظارة شمسية أفييتر"></div><span class="pill stock">8</span><div class="body"><span class="brand">RAY-BAN</span><span class="nm">أفييتر كلاسيك</span><span class="attr"><span class="num">58□14</span> · G-15</span><span class="price">760 <span class="cur">ر.س</span></span></div><span class="add"><i data-i="plus"></i></span></button>
+    <button class="prod" data-id="SG-PR17WS" data-cat="sun" disabled><div class="pimg"><img src="assets/products/sg-black.svg" alt="نظارة شمسية سوداء"></div><span class="pill danger stock">نفد</span><div class="body"><span class="brand">PRADA</span><span class="nm">سيمبول</span><span class="attr"><span class="num">49□20</span> · أسود</span><span class="price">1,490 <span class="cur">ر.س</span></span></div></button>
+    <button class="prod" data-id="AC-CLN" data-cat="acc" data-name="بخاخ تنظيف" data-price="25" data-img="ac-spray"><div class="pimg"><img src="assets/products/ac-spray.svg" alt="بخاخ تنظيف"></div><span class="pill stock">60</span><div class="body"><span class="brand">ماركة المحل</span><span class="nm">بخاخ تنظيف العدسات</span><span class="attr">60 مل</span><span class="price">25 <span class="cur">ر.س</span></span></div><span class="add"><i data-i="plus"></i></span></button>
+   </div>
+   <div class="empty" id="noProds" hidden><i data-i="search"></i><b>لا توجد أصناف مطابقة</b></div>
+  </section>
+
+  <aside class="card cart" id="cart" data-cart data-dev="Cart">
+   <div class="sec" id="custSec"></div>
+   <div class="sec items" id="items"></div>
+   <div class="sec" id="totals"></div>
+  </aside>
+ </div>
+</div></main></div>
+
+<div class="cart-bar" data-dev="MobileCartBar"><div class="grow"><b class="tnum" id="barTotal">0.00</b><span class="xs muted" id="barInfo"></span></div><a class="btn" href="#cart">السلة</a><button class="btn pri" id="barPay" data-open="m-pay">الدفع</button></div>
+
+<!-- Modal: customer -->
+<div class="ov" id="m-cust" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="cu-t">
+ <div class="mh"><h2 id="cu-t">العميل</h2><button class="btn ghost sm" data-close aria-label="إغلاق"><i data-i="x"></i></button></div>
+ <div class="mb">
+  <div class="search" style="max-width:none"><input placeholder="الجوال أو الاسم" aria-label="بحث العميل"><span><i data-i="search"></i></span></div>
+  <div class="list card">
+   <button class="li" data-cust="sara" style="border-inline:0;border-top:0;background:none;text-align:start;cursor:pointer;width:100%"><span class="avatar">س</span><div class="grow"><b>سارة العتيبي</b><div class="xs muted num">0551234871</div></div><span class="pill ok">بوبا · وصفة</span></button>
+   <button class="li" data-cust="rawad" style="border-inline:0;background:none;text-align:start;cursor:pointer;width:100%"><span class="avatar">ر</span><div class="grow"><b>شركة الرواد للمقاولات</b><div class="xs muted">منشأة · فاتورة ضريبية B2B</div></div><span class="pill info">B2B</span></button>
+   <button class="li" data-cust="khaled" style="border-inline:0;background:none;text-align:start;cursor:pointer;width:100%"><span class="avatar">خ</span><div class="grow"><b>خالد الشمري</b><div class="xs muted num">0506672910 · بدون تأمين</div></div><span class="pill plain">وصفة</span></button>
+  </div>
+  <div class="row"><button class="btn sm" data-cust="cash">عميل نقدي</button><a class="btn sm pri" href="customer-form.html">+ عميل جديد</a></div>
+ </div></div></div>
+
+<!-- Modal: quick add customer -->
+<div class="ov" id="m-quick" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="qk-t">
+ <div class="mh"><h2 id="qk-t">عميل جديد سريع</h2><button class="btn ghost sm" data-close aria-label="إغلاق"><i data-i="x"></i></button></div>
+ <form class="mb" id="quickForm" data-custom action="#" data-dev="QuickCustomer">
+  <p class="small muted">الاسم والجوال فقط، ويُختار في الفاتورة مباشرة. أكمل الهوية والتأمين لاحقًا من ملفه.</p>
+  <div class="field"><label for="q-name">اسم العميل <span class="req">*</span></label><input class="inp" id="q-name" autocomplete="off"><span class="help err" hidden>اكتب الاسم</span></div>
+  <div class="field"><label for="q-phone">رقم الجوال <span class="req">*</span></label><input class="inp num" id="q-phone" inputmode="tel" placeholder="05xxxxxxxx أو 9665xxxxxxxx+"><span class="help err" hidden>رقم جوال سعودي: 05 ثم 8 أرقام</span><span class="help">جرّب رقمًا مسجّلًا: 0551234871</span></div>
+  <div id="qCand" class="stack" hidden></div>
+  <div class="mf" style="padding:0;border:0"><a class="btn ghost" href="customer-form.html">النموذج الكامل</a><button class="btn pri" type="submit">حفظ واختيار العميل</button></div>
+ </form></div></div>
+
+<!-- Modal: barcode -->
+<div class="ov" id="m-scan" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="sc-t">
+ <div class="mh"><h2 id="sc-t">إدخال الباركود</h2><button class="btn ghost sm" data-close aria-label="إغلاق"><i data-i="x"></i></button></div>
+ <form class="mb" id="scanForm" data-custom action="#">
+  <p class="small muted">وجّه قارئ الباركود هنا، أو اكتب رمز الصنف واضغط Enter. جرّب: <span class="tag">FR-OK8046</span></p>
+  <input class="inp num big-amount" id="scanInput" placeholder="FR-XXXX أو 8056597…" autocomplete="off">
+  <div class="mf" style="padding:0;border:0"><button class="btn pri" type="submit">إضافة</button></div>
+ </form></div></div>
+
+<!-- Modal: lab -->
+<div class="ov" id="m-lab" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="lb-t">
+ <div class="mh"><h2 id="lb-t">طلب المعمل</h2><button class="btn ghost sm" data-close aria-label="إغلاق"><i data-i="x"></i></button></div>
+ <form class="mb" id="labForm" data-custom action="#">
+  <div class="note"><i data-i="info"></i><div>عند وجود عدسات طبية في السلة يُنشأ طلب تصنيع تلقائيًا، ويُحصّل عربون الآن والباقي عند الاستلام.</div></div>
+  <div class="form-grid">
+   <div class="field"><label for="lab">المعمل</label><select class="inp" id="lab"><option>إيسيلور</option><option>زايس فيجن</option><option>المعمل الداخلي</option></select></div>
+   <div class="field"><label for="due">موعد التسليم</label><input class="inp" type="date" id="due" value="2026-11-06"></div>
+   <div class="field"><label for="depPct">العربون</label><select class="inp" id="depPct"><option value="50">50%</option><option value="30">30%</option><option value="100">المبلغ كاملًا</option></select></div>
+   <div class="field"><label for="labnote">ملاحظة للمعمل</label><input class="inp" id="labnote" placeholder="مثال: تلوين 20%"></div>
+  </div>
+  <div class="mf" style="padding:0;border:0"><button class="btn pri" type="submit">حفظ</button></div>
+ </form></div></div>
+
+
+<!-- Modal: build a pair of glasses (frame + lenses + order type) -->
+<div class="ov" id="m-glasses" hidden><div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="gl-t">
+ <div class="mh"><h2 id="gl-t">تجهيز نظارة</h2><button class="btn ghost sm" data-close aria-label="إغلاق"><i data-i="x"></i></button></div>
+ <form class="mb" id="glForm" data-custom action="#" data-dev="GlassesBuilder">
+  <div class="tabs" data-tabs="gl"><button type="button" class="on" data-tab="g1">1. الإطار</button><button type="button" data-tab="g2">2. العدسات</button><button type="button" data-tab="g3">3. المراجعة</button></div>
+  <div class="stack" data-panel="g1">
+   <div class="seg" id="glFrameSrc"><button type="button" class="on" data-src="stock">من المخزون</button><button type="button" data-src="own">إطار العميل</button></div>
+   <div class="field" id="glStockBox"><label for="glFrame">الإطار</label><select class="inp" id="glFrame"></select></div>
+   <div class="stack" id="glOwnBox" hidden>
+    <div class="note"><i data-i="info"></i><div>إطار يحضره العميل. تُضاف «خدمة تركيب» بدل سعر الإطار، ويُفحص الإطار قبل الاستلام.</div></div>
+    <div class="field"><label for="glOwnNote">وصف الإطار وحالته</label><input class="inp" id="glOwnNote" placeholder="مثال: معدني أسود، خدش بسيط في الذراع اليسرى"></div>
+   </div>
+   <div class="mf" style="padding:0;border:0"><button type="button" class="btn pri" data-go-tab="g2">التالي: العدسات</button></div>
+  </div>
+  <div class="stack" data-panel="g2" hidden>
+   <div id="glRx"></div>
+   <div class="form-grid">
+    <div class="field"><label for="glType">نوع العدسة</label><select class="inp" id="glType"><option value="sv">أحادية الرؤية</option><option value="bi">ثنائية البؤرة</option><option value="pr">متعددة البؤر (بروجرسف)</option><option value="of">مكتبية</option></select></div>
+    <div class="field"><label for="glMat">المادة</label><select class="inp" id="glMat"><option value="cr">بلاستيك CR-39</option><option value="pc">بولي كربونات</option><option value="tx">ترايفكس</option><option value="gl">زجاج</option></select></div>
+    <div class="field"><label for="glIdx">معامل الانكسار</label><select class="inp num" id="glIdx"><option>1.50</option><option>1.56</option><option>1.60</option><option selected>1.67</option><option>1.74</option></select></div>
+    <div class="field"><label for="glLab">المصدر</label><select class="inp" id="glLab"><option value="stock">جاهزة من المخزون</option><option value="إيسيلور" selected>تصنيع: إيسيلور</option><option value="زايس فيجن">تصنيع: زايس فيجن</option><option value="المعمل الداخلي">تصنيع: المعمل الداخلي</option></select></div>
+   </div>
+   <fieldset class="field"><legend class="small">الطلاءات والإضافات</legend><div class="chips" id="glCoat">
+    <label class="check small"><input type="checkbox" value="ar" checked> مضاد للانعكاس</label>
+    <label class="check small"><input type="checkbox" value="blue"> حماية الضوء الأزرق</label>
+    <label class="check small"><input type="checkbox" value="photo"> فوتوكروميك</label>
+    <label class="check small"><input type="checkbox" value="pol"> مستقطب</label>
+    <label class="check small"><input type="checkbox" value="hard" checked> مقاوم للخدش</label>
+   </div></fieldset>
+   <div class="sum total" style="border:0;padding:0"><span>سعر الزوج</span><span class="tnum" id="glLensPrice">0.00</span></div>
+   <div class="mf" style="padding:0;border:0"><button type="button" class="btn" data-go-tab="g1">رجوع</button><button type="button" class="btn pri" data-go-tab="g3">التالي: المراجعة</button></div>
+  </div>
+  <div class="stack" data-panel="g3" hidden>
+   <div class="card cb small" id="glSummary"></div>
+   <div class="seg" id="glMode"><button type="button" class="on" data-mode="order">طلب تصنيع (عربون والباقي عند الاستلام)</button><button type="button" data-mode="direct">بيع مباشر</button></div>
+   <div class="form-grid" id="glOrderBox">
+    <div class="field"><label for="glDue">موعد التسليم المتفق عليه</label><input class="inp" type="date" id="glDue" value="2026-11-12"></div>
+    <div class="field"><label for="glDep">العربون</label><select class="inp" id="glDep"><option value="50">50%</option><option value="30">30%</option><option value="100">المبلغ كاملًا</option></select></div>
+    <div class="field full"><label for="glNote">تعليمات للمعمل</label><input class="inp" id="glNote" placeholder="مثال: ارتفاع التركيب 22 مم، تلوين 10%"></div>
+   </div>
+   <p class="small muted">الخصم وحصة التأمين تُراجع في السلة قبل الدفع. المواصفات تُحفظ مع الطلب وتُطبع في ورقة المعمل.</p>
+   <div class="mf" style="padding:0;border:0"><button type="button" class="btn" data-go-tab="g2">رجوع</button><button class="btn pri" type="submit"><i data-i="check"></i> إضافة للسلة</button></div>
+  </div>
+ </form></div></div>
+
+<!-- Modal: discount -->
+<div class="ov" id="m-disc" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="ds-t">
+ <div class="mh"><h2 id="ds-t">خصم على الفاتورة</h2><button class="btn ghost sm" data-close aria-label="إغلاق"><i data-i="x"></i></button></div>
+ <form class="mb" id="discForm" data-custom action="#">
+  <div class="seg" id="discMode"><button type="button" class="on" data-mode="amt">مبلغ</button><button type="button" data-mode="pct">نسبة %</button></div>
+  <div class="inp-group"><input class="inp num big-amount" id="discVal" inputmode="decimal" aria-label="قيمة الخصم"><span class="addon" id="discUnit">ر.س</span></div>
+  <div class="help" id="discHelp"></div>
+  <div class="mf" style="padding:0;border:0"><button type="button" class="btn ghost danger" id="discClear">إزالة الخصم</button><button class="btn pri" type="submit">تطبيق</button></div>
+ </form></div></div>
+
+<!-- Modal: insurance -->
+<div class="ov" id="m-ins" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="in-t">
+ <div class="mh"><h2 id="in-t">حصة التأمين</h2><button class="btn ghost sm" data-close aria-label="إغلاق"><i data-i="x"></i></button></div>
+ <form class="mb" id="insForm" data-custom action="#">
+  <dl class="dl small"><dt>الشركة</dt><dd>بوبا العربية · VIP</dd><dt>الوثيقة</dt><dd class="num">BUP-778120 · سارية</dd><dt>سقف النظارات</dt><dd>800 ر.س · المتبقي 800</dd></dl>
+  <div class="inp-group"><input class="inp num big-amount" id="insVal" inputmode="decimal" aria-label="حصة التأمين"><span class="addon">ر.س</span></div>
+  <div class="help err" id="insErr" hidden>الحد الأعلى 800 ر.س</div>
+  <div class="mf" style="padding:0;border:0"><button type="button" class="btn ghost danger" id="insClear">بدون تأمين</button><button class="btn pri" type="submit">تطبيق</button></div>
+ </form></div></div>
+
+<!-- Modal: payment -->
+<div class="ov" id="m-pay" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="pay-t">
+ <div class="mh"><h2 id="pay-t">التحصيل</h2><button class="btn ghost sm" data-close aria-label="إغلاق"><i data-i="x"></i></button></div>
+ <form class="mb" id="payForm" data-custom action="#" data-dev="PaymentDialog">
+  <div class="sum total" style="border:0;padding:0"><span id="payLabel">المطلوب الآن</span><span class="tnum" id="payDue">0.00</span></div>
+  <div class="pay-methods" role="radiogroup" aria-label="طريقة الدفع">
+   <button type="button" class="on" data-m="mada"><i data-i="receipt"></i>مدى / بطاقة</button>
+   <button type="button" data-m="cash"><i data-i="store"></i>نقدي</button>
+   <button type="button" data-m="transfer"><i data-i="swap"></i>تحويل بنكي</button>
+   <button type="button" data-m="split"><i data-i="layers"></i>تقسيم</button>
+  </div>
+
+  <div class="stack" data-pm="mada">
+   <ol class="steps-mini"><li>أدخل المبلغ في جهاز نقاط البيع واطلب من العميل تمرير البطاقة.</li><li>بعد ظهور «مقبولة» على الجهاز، اكتب رقم العملية من الإيصال.</li></ol>
+   <div class="field"><label for="madaRef">رقم العملية (من إيصال الجهاز) <span class="req">*</span></label><input class="inp num" id="madaRef" inputmode="numeric" maxlength="12" placeholder="مثال: 418273"><span class="help err" hidden>رقم العملية مطلوب، 6 أرقام على الأقل</span></div>
+  </div>
+
+  <div class="stack" data-pm="cash" hidden>
+   <div class="field"><label for="cashIn">المبلغ المستلم من العميل</label><input class="inp num big-amount" id="cashIn" inputmode="decimal"></div>
+   <div class="chips" id="cashQuick"></div>
+   <div class="change" id="cashChange"><span>الباقي للعميل</span><span class="tnum">0.00</span></div>
+  </div>
+
+  <div class="stack" data-pm="transfer" hidden>
+   <ol class="steps-mini"><li>أعطِ العميل رقم الآيبان أدناه.</li><li>بعد التحويل، اطلب صورة الإشعار واكتب رقم المرجع.</li><li>إن لم يظهر المبلغ في الحساب بعد، اختر «بانتظار التأكيد»، فيُحفظ الطلب ولا تُسلَّم النظارة حتى التأكيد.</li></ol>
+   <div class="card cb small" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div class="grow"><div class="muted xs">مصرف الراجحي · نظارات النخبة</div><b class="num">SA03 8000 0000 6080 1016 7519</b></div><button type="button" class="btn sm" data-toast="نُسخ رقم الآيبان"><i data-i="copy"></i> نسخ</button></div>
+   <div class="form-grid">
+    <div class="field"><label for="trRef">رقم المرجع <span class="req">*</span></label><input class="inp num" id="trRef"><span class="help err" hidden>رقم المرجع مطلوب</span></div>
+    <div class="field"><label for="trName">اسم المحوِّل</label><input class="inp" id="trName" placeholder="كما يظهر في الإشعار"></div>
+   </div>
+   <div class="seg" id="trState"><button type="button" class="on" data-s="ok">وصل المبلغ</button><button type="button" data-s="wait">بانتظار التأكيد</button></div>
+  </div>
+
+  <div class="stack" data-pm="split" hidden>
+   <p class="small muted">وزّع المبلغ على أكثر من طريقة. المجموع يجب أن يساوي المطلوب.</p>
+   <div class="form-grid">
+    <div class="field"><label for="spMada">مدى</label><input class="inp num" id="spMada" inputmode="decimal" value="500"></div>
+    <div class="field"><label for="spCash">نقدي</label><input class="inp num" id="spCash" inputmode="decimal"></div>
+    <div class="field full"><label for="spRef">رقم عملية مدى</label><input class="inp num" id="spRef"></div>
+   </div>
+   <div class="change" id="spLeft"><span>المتبقي</span><span class="tnum">0.00</span></div>
+  </div>
+
+  <label class="check small"><input type="checkbox" id="sendWa" checked> إرسال الفاتورة ورقم الطلب للعميل عبر واتساب</label>
+  <div class="mf" style="padding:0;border:0"><button type="button" class="btn" data-close>رجوع</button><button class="btn pri" type="submit" id="payGo">تأكيد وطباعة</button></div>
+ </form>
+</div></div>
+
+<!-- Modal: success -->
+<div class="ov" id="m-done" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="dn-t">
+ <div class="mb"><div class="success"><div class="ok-dot"><i data-i="check"></i></div><h2 id="dn-t">تمت العملية</h2><div class="small muted" id="doneInfo"></div></div>
+  <div class="card" id="doneLines"></div></div>
+ <div class="mf"><button class="btn" id="newSale">فاتورة جديدة</button><a class="btn" href="order-detail.html" id="openOrder">فتح طلب المعمل</a><a class="btn pri" href="invoice-detail.html" id="invLink"><i data-i="print"></i> الفاتورة</a></div>
+</div></div>
+
+<!-- Modal: held sales -->
+<div class="ov" id="m-hold" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="h-t">
+ <div class="mh"><h2 id="h-t">الفواتير المعلّقة</h2><button class="btn ghost sm" data-close aria-label="إغلاق"><i data-i="x"></i></button></div>
+ <div class="list">
+  <div class="li"><div class="grow"><b>خالد الشمري</b><div class="small muted">3 أصناف · علّقها سلطان 11:20</div></div><span class="tnum">1,104.00</span><button class="btn sm" data-resume="khaled">استكمال</button></div>
+  <div class="li"><div class="grow"><b>عميل نقدي</b><div class="small muted">2 صنف · 12:05</div></div><span class="tnum">55.00</span><button class="btn sm" data-resume="cash">استكمال</button></div>
+ </div>
+</div></div>
+
+<aside class="devnotes" aria-label="ملاحظات المطوّر">
+ <h2><i data-i="code"></i> نقطة البيع</h2>
+ <p>هذه الصفحة <b>تعمل فعليًا</b> كمرجع للسلوك: الإضافة، والكميات، والحذف، والخصم، والتأمين، والعربون، وطرق الدفع، والتحقق. المنطق في السكربت أسفل الصفحة (state + render) ويُنقل كما هو إلى React (useReducer).</p>
+ <h3>طرق الدفع</h3>
+ <table><tbody>
+  <tr><td><b>مدى/بطاقة</b></td><td>المبلغ = المطلوب. رقم العملية إلزامي (≥ 6 أرقام). المرحلة 2: ربط جهاز الشبكة مباشرة (Geidea/Nearpay) فيُملأ الرقم تلقائيًا.</td></tr>
+  <tr><td><b>نقدي</b></td><td>المستلم ≥ المطلوب. الباقي يُحسب ويُعرض. يُسجّل المستلم والباقي في <code>payments.meta</code>. يُحدّث رصيد الدرج (cash drawer).</td></tr>
+  <tr><td><b>تحويل</b></td><td>رقم المرجع إلزامي. «بانتظار التأكيد» ⇒ <code>payments.status=pending</code>، والطلب لا يُسلَّم حتى يؤكد المحاسب، والفاتورة تصدر عادي.</td></tr>
+  <tr><td><b>تقسيم</b></td><td>مدى + نقدي. مدى ≤ المطلوب، والنقدي = الباقي. رقم عملية مدى إلزامي إذا مدى &gt; 0.</td></tr>
+ </tbody></table>
+ <h3>المسار والـ Payload</h3>
+ <pre>POST /api/sales
+{ "idempotency_key": "uuid", "branch_id": 1, "customer_id": 12, "prescription_id": 88,
+  "lines": [{ "product_id": 4, "qty": 1 }], "discount": 18500, "insurance_share": 80000,
+  "order": { "lab_id": 1, "due_at": "2026-11-06", "deposit_pct": 50, "lab_note": "" },
+  "payments": [{ "method": "mada", "amount": 87100, "reference": "418273" }] }
+// method: mada | cash (+ tendered) | transfer (+ reference, status) | split = عدة عناصر</pre>
+ <h3>قواعد</h3><ul><li><b>تجهيز نظارة</b>: إطار من المخزون أو «إطار العميل» (سطر خدمة تركيب)، ثم نوع العدسة والمادة ومعامل الانكسار والطلاءات والمصدر. السعر من جدول تسعير العدسات (<code>lens_prices</code>: type, material, index + إضافات الطلاءات). يُحفظ <code>orders.spec</code> JSON مع الطلب ويُطبع في ورقة المعمل. «بيع مباشر» = عدسات من المخزون بدون طلب تصنيع.</li><li><b>البدء من فحص</b>: <code>GET /pos?exam={id}</code> يفتح السلة بالعميل والوصفة والفرع. السلة مرتبطة بالفحص (<code>suspended_carts.exam_id</code> فريد): لو فيه سلة معلّقة لنفس الفحص تُستكمل بدل إنشاء أخرى. رسوم الفحص تُضاف مرة واحدة فقط إذا كان المحل يحصّلها (إعداد <code>settings.exam_fee</code>) ولم تُدفع في فاتورة سابقة لنفس الفحص.</li><li>عدسات طبية في السلة ⇒ يُنشأ طلب معمل تلقائيًا. ربط الوصفة <b>اختياري</b> (الافتراضي «بدون وصفة») ولا يمنع الدفع، ويمكن إرفاقها لاحقًا من شاشة طلب المعمل. <code>sales.prescription_id</code> nullable.</li><li>منشأة B2B ⇒ فاتورة ضريبية، ولا تأمين.</li><li>الخصم ≤ 10% للكاشير، والأعلى يطلب رمز المدير.</li><li>التأمين ≤ سقف الوثيقة المتبقي، ويظهر فقط لعميل مؤمَّن.</li></ul>
+</aside>
+<script src="assets/app.js"></script>
+<script>
+/* ===== POS reference behaviour (port to React: useReducer + derived totals) ===== */
+(function(){
+const CUST={
+ sara:{name:'سارة العتيبي',phone:'0551234871',ins:{name:'بوبا VIP',cap:800},rxs:[{date:'1 نوفمبر 2026',by:'د. ليان المالكي',od:'OD −2.25 / −0.75 × 180',os:'OS −2.00 / −0.50 × 170',pd:63},{date:'6 أكتوبر 2025',by:'أ. ماجد الحارثي',od:'OD −2.00 / −0.75 × 180',os:'OS −2.00 / −0.50 × 170',pd:63}]},
+ khaled:{name:'خالد الشمري',phone:'0506672910',ins:null,rxs:[{date:'18 سبتمبر 2025',by:'د. ليان المالكي',od:'OD −1.75 / −0.50 × 20',os:'OS −1.50 / −0.50 × 160',pd:67}]},
+ rawad:{name:'شركة الرواد للمقاولات',phone:'0114492200',ins:null,rxs:[],b2b:true},
+ cash:null};
+/* phone normalisation shared with the server: 05…, +9665…, 009665…, Arabic/Persian digits */
+const normPhone=v=>{let x=String(v).replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-1776).replace(/[\s()+-]/g,'');if(x.startsWith('00966'))x=x.slice(2);if(x.startsWith('966'))x='0'+x.slice(3);return x};
+const rxOf=c=>c&&c.rxs&&c.rxs.length&&S.rxIdx>=0?c.rxs[S.rxIdx]:null;
+const P={};document.querySelectorAll('.prod[data-id]').forEach(b=>{if(b.dataset.price)P[b.dataset.id]={id:b.dataset.id,name:b.dataset.name,price:+b.dataset.price,img:b.dataset.img,cat:b.dataset.cat}});
+const S={cust:'sara',items:[{id:'FR-LB9612',qty:1},{id:'LN-SV167',qty:1},{id:'AC-CLN',qty:1}],disc:185,ins:800,lab:{name:'إيسيلور',due:'2026-11-06',pct:50},method:'mada',trState:'ok',rxIdx:-1,printRx:false};
+const $=s=>document.querySelector(s), r2=n=>Math.round(n*100)/100, m=n=>r2(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const dayName=d=>new Date(d+'T12:00').toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{weekday:'long'});
+
+function calc(){const c=CUST[S.cust];const sub=S.items.reduce((s,i)=>s+P[i.id].price*i.qty,0);const disc=Math.min(S.disc,sub);const taxable=r2(sub-disc);const vat=r2(taxable*.15);const total=r2(taxable+vat);
+ const ins=c&&c.ins?Math.min(S.ins,c.ins.cap,total):0;const due=r2(total-ins);const hasLens=S.items.some(i=>P[i.id].cat==='lens'&&!P[i.id].direct);
+ const now=hasLens?(S.lab.pct===100?due:Math.ceil(due*S.lab.pct/100)):due;return{sub,disc,taxable,vat,total,ins,due,hasLens,now:r2(now),rest:r2(due-now)}}
+
+function render(){
+ const c=CUST[S.cust],t=calc();
+ const rx=rxOf(c);
+ $('#custSec').innerHTML=(S.fromExam?`<div class="note info" data-dev="StartedFromExam"><i data-i="eye"></i><div>بدأت من فحص <b>${S.fromExam.date}</b> · ${S.fromExam.by}${S.fromExam.fee?' · رسوم الفحص أُضيفت مرة واحدة':''}${S.fromExam.resumed?' · <b>استُكملت السلة المعلّقة لهذا الفحص</b>':''}</div></div>`:'')+(c?`<div class="cust"><span class="avatar">${c.name[0]}</span><div class="grow"><b>${c.name}</b><div class="xs muted"><span class="num">${c.phone}</span>${c.ins?` · <span style="color:var(--ok)">${c.ins.name} · سارية</span>`:''}${c.b2b?' · <span style="color:var(--info)">فاتورة ضريبية B2B</span>':''}</div></div><button class="btn ghost sm" data-open="m-cust">تغيير</button><button class="btn sm" data-open="m-quick" aria-label="إضافة عميل سريع" title="إضافة عميل سريع"><i data-i="plus"></i></button></div>`
+  :`<div class="cust"><span class="avatar">؟</span><div class="grow"><b>عميل نقدي</b><div class="xs muted">بدون ملف</div></div><button class="btn sm" data-open="m-cust">اختيار</button><button class="btn sm pri" data-open="m-quick" aria-label="إضافة عميل سريع" title="إضافة عميل سريع"><i data-i="plus"></i></button></div>`)
+  +(c&&c.rxs.length?`<div class="field" data-dev="LinkedPrescription"><label for="rxSel">وصفة النظر <span class="muted xs">(اختياري)</span></label><select class="inp" id="rxSel"><option value="-1" ${S.rxIdx<0?'selected':''}>بدون وصفة</option>${c.rxs.map((r,i)=>`<option value="${i}" ${S.rxIdx===i?'selected':''}>${i===0?'الأحدث · ':''}${r.date} · ${r.by}</option>`).join('')}</select></div>`:'')
+  +(rx?`<div class="rxline"><i data-i="eye" class="sm"></i><div class="rxmini"><span>${rx.od}</span><span>${rx.os}</span></div><span class="xs muted num">PD ${rx.pd}</span></div>
+   <label class="check small" data-dev="PrintRxWithInvoice"><input type="checkbox" id="printRx" ${S.printRx?'checked':''}> طباعة الوصفة مع الفاتورة (بطلب العميل)</label>`
+   :'');
+ $('#items').innerHTML=S.items.length?S.items.map(i=>{const p=P[i.id];return `<div class="line"><div class="pimg thumb"><img src="assets/products/${p.img}.svg" alt=""></div><div class="meta"><b>${p.name}</b><div class="row" style="gap:6px;margin-top:4px"><div class="qty"><button data-q="${i.id}" data-d="1" aria-label="زيادة">+</button><span>${i.qty}</span><button data-q="${i.id}" data-d="-1" aria-label="إنقاص">−</button></div><button class="rm" data-rm="${i.id}">حذف</button></div></div><div class="side"><span class="tnum">${m(p.price*i.qty)}</span></div></div>`}).join('')
+  :'<div class="empty" style="padding:24px 8px"><i data-i="pos"></i><b>السلة فارغة</b><span class="small">اضغط على أي صنف لإضافته</span></div>';
+ const blocked=false; /* prescription is optional: lenses can be sold without one, the lab order takes it later */
+ $('#totals').innerHTML=S.items.length?`<div class="adds">
+   ${t.hasLens?`<button class="add-chip set" data-open="m-lab"><i data-i="lab" class="sm"></i> المعمل: ${S.lab.name} · ${dayName(S.lab.due)}</button>`:''}
+   ${S.spec?`<button class="add-chip set" data-open="m-glasses"><i data-i="eye" class="sm"></i> ${S.spec.label}</button>`:''}
+   <button class="add-chip ${t.disc?'set':''}" data-open="m-disc">${t.disc?'خصم '+m(t.disc).replace('.00',''):'+ خصم'}</button>
+   ${c&&c.ins?`<button class="add-chip ${t.ins?'set':''}" data-open="m-ins">${t.ins?'تأمين '+m(t.ins).replace('.00',''):'+ تأمين'}</button>`:''}
+  </div>
+  <div class="stack" style="gap:4px"><div class="sum small"><span class="muted">${t.disc?'المجموع بعد الخصم':'المجموع'}</span><span class="tnum">${m(t.taxable)}</span></div><div class="sum small"><span class="muted">الضريبة 15%</span><span class="tnum">${m(t.vat)}</span></div><div class="sum total"><span>الإجمالي</span><span class="tnum">${m(t.total)} <span class="cur">ر.س</span></span></div></div>
+  ${t.ins||t.hasLens?`<div class="due-box">${t.ins?`<div class="sum"><span class="muted">على التأمين</span><span class="tnum">${m(t.ins)}</span></div>`:''}<div class="sum"><span class="muted">على العميل${t.hasLens&&t.rest?' · الباقي عند الاستلام '+m(t.rest):''}</span><span class="tnum">${m(t.due)}</span></div></div>`:''}
+  <button class="btn pri lg block" data-open="m-pay" ${blocked?'disabled':''}><i data-i="check"></i> ${t.hasLens&&t.rest?'تحصيل العربون':'تحصيل'} ${m(t.now)} ر.س</button>`:'';
+ $('#barTotal').innerHTML=`${m(t.total)} <span class="cur">ر.س</span>`;$('#barInfo').textContent=`${S.items.reduce((s,i)=>s+i.qty,0)} أصناف · ${c?c.name:'عميل نقدي'}`;$('#barPay').disabled=!S.items.length||blocked;
+ document.querySelectorAll('#cart i[data-i]').forEach(el=>{el.outerHTML=I(el.dataset.i,el.className)});
+}
+
+function add(id){const p=P[id];if(!p)return false;const it=S.items.find(i=>i.id===id);it?it.qty++:S.items.push({id,qty:1});render();toast('أُضيف: '+p.name);return true}
+document.getElementById('prods').addEventListener('click',e=>{const b=e.target.closest('.prod');if(b&&!b.disabled)add(b.dataset.id)});
+document.getElementById('cart').addEventListener('click',e=>{const q=e.target.closest('[data-q]'),rm=e.target.closest('[data-rm]');
+ if(q){const it=S.items.find(i=>i.id===q.dataset.q);it.qty+=+q.dataset.d;if(it.qty<=0)S.items=S.items.filter(i=>i!==it);render()}
+ if(rm){S.items=S.items.filter(i=>i.id!==rm.dataset.rm);render()}});
+
+/* filter */
+let cat='';const q=$('#q');
+function filter(){const s=q.value.trim().toLowerCase();let n=0;document.querySelectorAll('.prod').forEach(b=>{const ok=(!cat||b.dataset.cat===cat)&&(!s||(b.textContent+b.dataset.id).toLowerCase().includes(s));b.hidden=!ok;if(ok)n++});$('#noProds').hidden=n>0}
+$('#cats').addEventListener('click',e=>{const c=e.target.closest('[data-cat]');if(c){cat=c.dataset.cat;document.querySelectorAll('#cats .chip').forEach(x=>x.classList.toggle('on',x===c));filter()}});
+q.addEventListener('input',filter);
+q.addEventListener('keydown',e=>{if(e.key==='Enter'){const v=q.value.trim().toUpperCase();if(P[v]){add(v);q.value='';filter()}}});
+
+/* customer */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cust]');if(b){S.cust=b.dataset.cust;S.rxIdx=-1;S.printRx=false;if(!CUST[S.cust]||!CUST[S.cust].ins)S.ins=0;else S.ins=CUST[S.cust].ins.cap;$('#m-cust').hidden=true;render();toast('العميل: '+(CUST[S.cust]?CUST[S.cust].name:'عميل نقدي'))}
+ const rs=e.target.closest('[data-resume]');if(rs){S.cust=rs.dataset.resume;S.rxIdx=-1;S.items=rs.dataset.resume==='khaled'?[{id:'FR-CK5401',qty:1},{id:'LN-SV156',qty:1},{id:'AC-CLN',qty:1}]:[{id:'AC-CLN',qty:1}];S.disc=0;S.ins=0;$('#m-hold').hidden=true;render();toast('استُكملت الفاتورة المعلّقة')}});
+
+/* linked prescription */
+document.getElementById('cart').addEventListener('change',e=>{if(e.target.id==='rxSel'){S.rxIdx=+e.target.value;if(S.rxIdx<0)S.printRx=false;render()}if(e.target.id==='printRx'){S.printRx=e.target.checked}});
+
+/* quick add customer: name + phone only; duplicates resolved by normalised phone */
+const qf=$('#quickForm'),qn=$('#q-name'),qp=$('#q-phone'),qc=$('#qCand');
+function qErr(el,bad){el.classList.toggle('is-invalid',bad);el.closest('.field').querySelector('.help.err').hidden=!bad;return bad}
+function pick(k,msg){S.cust=k;S.rxIdx=-1;S.printRx=false;const c=CUST[k];S.ins=c&&c.ins?c.ins.cap:0;$('#m-quick').hidden=true;qn.value='';qp.value='';qc.hidden=true;render();toast(msg)}
+qf.addEventListener('submit',()=>{const name=qn.value.trim(),ph=normPhone(qp.value);const b1=qErr(qn,name.length<2),b2=qErr(qp,!/^05\d{8}$/.test(ph));if(b1||b2)return;
+ const hit=Object.entries(CUST).find(([k,c])=>c&&normPhone(c.phone)===ph);
+ if(hit){const [k,c]=hit;if(c.name.replace(/\s+/g,' ')===name.replace(/\s+/g,' ')){pick(k,'العميل مسجّل من قبل، واخترناه: '+c.name);return}
+  qc.hidden=false;qc.innerHTML=`<div class="note warn"><i data-i="alert"></i><div>الرقم <span class="num">${ph}</span> مسجّل باسم <b>${c.name}</b>.</div></div><div class="row"><button type="button" class="btn sm pri" data-pick="${k}">اختيار ${c.name}</button><a class="btn sm" href="customer-form.html">شخص آخر بنفس الرقم: النموذج الكامل</a></div>`;
+  qc.querySelectorAll('i[data-i]').forEach(el=>{el.outerHTML=I(el.dataset.i,el.className)});return}
+ const k='n'+Date.now();CUST[k]={name,phone:ph,ins:null,rxs:[]};pick(k,'أُضيف العميل واختير في الفاتورة: '+name)});
+qc.addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(b)pick(b.dataset.pick,'اخترنا العميل الموجود')});
+
+/* barcode */
+$('#scanForm').addEventListener('submit',()=>{const v=$('#scanInput').value.trim().toUpperCase();if(add(v)){$('#scanInput').value='';$('#m-scan').hidden=true}else toast('لا يوجد صنف بهذا الرمز')});
+
+
+/* glasses builder: frame (stock or customer's own) + lens spec → cart lines + workshop order spec */
+P['SV-FIT']={id:'SV-FIT',name:'خدمة تركيب على إطار العميل',price:60,img:'sv-fit',cat:'svc'};
+P['SV-EXAM']={id:'SV-EXAM',name:'رسوم فحص النظر',price:100,img:'sv-fit',cat:'svc'};
+const LBASE={'1.50':180,'1.56':240,'1.60':380,'1.67':520,'1.74':780},LTYPE={sv:0,bi:300,pr:900,of:600},LMAT={cr:0,pc:60,tx:120,gl:0},LCOAT={ar:0,blue:80,photo:250,pol:300,hard:0};
+const TN={sv:'أحادية الرؤية',bi:'ثنائية البؤرة',pr:'متعددة البؤر',of:'مكتبية'},MN={cr:'CR-39',pc:'بولي كربونات',tx:'ترايفكس',gl:'زجاج'},CN={ar:'مضاد للانعكاس',blue:'ضوء أزرق',photo:'فوتوكروميك',pol:'مستقطب',hard:'مقاوم للخدش'};
+const G={src:'stock',mode:'order'};
+$('#glFrame').innerHTML=Object.values(P).filter(p=>p.cat==='frame').map(p=>`<option value="${p.id}">${p.name} · ${m(p.price).replace('.00','')} ر.س</option>`).join('');
+const coats=()=>[...document.querySelectorAll('#glCoat input:checked')].map(i=>i.value);
+const lensPrice=()=>LBASE[$('#glIdx').value]+LTYPE[$('#glType').value]+LMAT[$('#glMat').value]+coats().reduce((s,k)=>s+LCOAT[k],0);
+function glRefresh(){$('#glLensPrice').innerHTML=`${m(lensPrice())} <span class="cur">ر.س</span>`;
+ const rx=rxOf(CUST[S.cust]);$('#glRx').innerHTML=rx?`<div class="rxline"><i data-i="eye" class="sm"></i><div class="rxmini"><span>${rx.od}</span><span>${rx.os}</span></div><span class="xs muted num">PD ${rx.pd}</span></div>`:'<div class="note"><i data-i="info"></i><div>لا توجد وصفة مرتبطة. يمكنك المتابعة وربط الوصفة لاحقًا من طلب المعمل.</div></div>';
+ const fr=G.src==='stock'?P[$('#glFrame').value]:P['SV-FIT'],lp=lensPrice(),direct=$('#glLab').value==='stock'||G.mode==='direct';
+ $('#glSummary').innerHTML=`<div class="sum"><span>${G.src==='stock'?fr.name:'إطار العميل · '+fr.name}</span><span class="tnum">${m(fr.price)}</span></div><div class="sum"><span>عدسات ${TN[$('#glType').value]} ${$('#glIdx').value} · ${MN[$('#glMat').value]}${coats().length?' · '+coats().map(k=>CN[k]).join('، '):''}</span><span class="tnum">${m(lp)}</span></div><div class="sum total"><span>قبل الضريبة والخصم</span><span class="tnum">${m(fr.price+lp)} <span class="cur">ر.س</span></span></div>${direct?'<div class="xs muted">بيع مباشر: تُصرف العدسات من المخزون بدون طلب تصنيع.</div>':''}`;
+ $('#glOrderBox').hidden=G.mode!=='order';
+ document.querySelectorAll('#m-glasses i[data-i]').forEach(el=>{el.outerHTML=I(el.dataset.i,el.className)})}
+$('#m-glasses').addEventListener('click',e=>{const g=e.target.closest('[data-go-tab]');if(g){document.querySelector(`#m-glasses [data-tab="${g.dataset.goTab}"]`).click();glRefresh()}
+ const sb=e.target.closest('[data-src]');if(sb){G.src=sb.dataset.src;document.querySelectorAll('#glFrameSrc button').forEach(b=>b.classList.toggle('on',b===sb));$('#glStockBox').hidden=G.src!=='stock';$('#glOwnBox').hidden=G.src==='stock';glRefresh()}
+ const mb=e.target.closest('#glMode [data-mode]');if(mb){G.mode=mb.dataset.mode;document.querySelectorAll('#glMode button').forEach(b=>b.classList.toggle('on',b===mb));glRefresh()}
+ if(e.target.closest('[data-tab]'))glRefresh()});
+$('#m-glasses').addEventListener('change',glRefresh);
+document.querySelector('[data-open="m-glasses"]').addEventListener('click',glRefresh);
+$('#glForm').addEventListener('submit',()=>{const direct=G.mode==='direct'||$('#glLab').value==='stock';
+ const fid=G.src==='stock'?$('#glFrame').value:'SV-FIT';
+ const label=`${TN[$('#glType').value]} ${$('#glIdx').value}${coats().length?' · '+coats().map(k=>CN[k]).join('، '):''}`;
+ const lid='GL-LENS';P[lid]={id:lid,name:'عدسات '+label,price:lensPrice(),img:$('#glType').value==='pr'?'ln-prog':'ln-167',cat:'lens',direct};
+ S.items=S.items.filter(i=>!['GL-LENS','SV-FIT'].includes(i.id)&&!(P[i.id].cat==='frame'&&S.spec&&i.id===S.spec.frame));
+ if(!S.items.some(i=>i.id===fid))S.items.push({id:fid,qty:1});S.items.push({id:lid,qty:1});
+ S.spec={label:(direct?'بيع مباشر · ':'طلب تصنيع · ')+label,frame:fid,own:G.src==='own'?$('#glOwnNote').value:''};
+ if(!direct)S.lab={name:$('#glLab').value,due:$('#glDue').value,pct:+$('#glDep').value};
+ $('#m-glasses').hidden=true;render();toast(direct?'أُضيفت النظارة للسلة (بيع مباشر)':'أُضيفت النظارة للسلة · طلب تصنيع')});
+
+/* started from a saved exam (exams list / "ready for frame selection"): one cart per exam, exam fee once */
+(function(){const u=new URLSearchParams(location.search);if(!u.get('exam'))return;
+ S.cust='sara';S.rxIdx=0;S.disc=0;S.ins=CUST.sara.ins.cap;S.spec=null;
+ const resumed=u.get('resume')==='1';
+ S.items=resumed?[{id:'SV-EXAM',qty:1},{id:'FR-TF5591',qty:1}]:[{id:'SV-EXAM',qty:1}];
+ S.fromExam={date:'1 نوفمبر 2026',by:'د. ليان المالكي',fee:true,resumed};})();
+
+/* lab */
+document.querySelector('[data-open="m-lab"]');
+$('#labForm').addEventListener('submit',()=>{S.lab={name:$('#lab').value,due:$('#due').value,pct:+$('#depPct').value};$('#m-lab').hidden=true;render();toast('حُفظت بيانات المعمل')});
+
+/* discount */
+let dMode='amt';
+function discHelp(){const t=calc(),max=r2(t.sub*.1);$('#discHelp').textContent=`حدك كـ كاشير: 10% (${m(max)} ر.س). أكثر من ذلك يحتاج رمز المدير.`}
+$('#discMode').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(b){dMode=b.dataset.mode;$('#discUnit').textContent=dMode==='pct'?'%':'ر.س'}});
+$('#discForm').addEventListener('submit',()=>{const t=calc(),v=+$('#discVal').value||0;const amt=dMode==='pct'?r2(t.sub*v/100):v;if(amt>r2(t.sub*.1)){toast('الخصم أكبر من حدك (10%). اطلب رمز المدير');return}S.disc=amt;$('#m-disc').hidden=true;render();toast('طُبّق خصم '+m(amt))});
+$('#discClear').addEventListener('click',()=>{S.disc=0;$('#m-disc').hidden=true;render()});
+
+/* insurance */
+$('#insForm').addEventListener('submit',()=>{const v=+$('#insVal').value||0,cap=CUST[S.cust].ins.cap;if(v>cap){$('#insErr').hidden=false;return}$('#insErr').hidden=true;S.ins=v;$('#m-ins').hidden=true;render()});
+$('#insClear').addEventListener('click',()=>{S.ins=0;$('#m-ins').hidden=true;render()});
+
+/* prefill dialogs when opened */
+document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(!o)return;const id=o.dataset.open;
+ if(id==='m-disc'){$('#discVal').value=S.disc||'';discHelp()}
+ if(id==='m-ins'){$('#insVal').value=S.ins||''}
+ if(id==='m-scan'){setTimeout(()=>$('#scanInput').focus(),30)}
+ if(id==='m-pay')openPay()},true);
+
+/* payment */
+function setMethod(k){S.method=k;document.querySelectorAll('.pay-methods [data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===k));document.querySelectorAll('[data-pm]').forEach(p=>p.hidden=p.dataset.pm!==k);payCalc()}
+function openPay(){const t=calc();$('#payLabel').textContent=t.hasLens&&t.rest?'العربون المطلوب الآن':'المطلوب الآن';$('#payDue').innerHTML=`${m(t.now)} <span class="cur">ر.س</span>`;
+ const rnd=[Math.ceil(t.now/10)*10,Math.ceil(t.now/50)*50,Math.ceil(t.now/100)*100,Math.ceil(t.now/500)*500].filter((v,i,a)=>a.indexOf(v)===i);
+ $('#cashQuick').innerHTML=[t.now,...rnd.filter(v=>v>t.now)].slice(0,4).map(v=>`<button type="button" class="chip" data-cash="${v}">${v===t.now?'المبلغ بالضبط':m(v).replace('.00','')}</button>`).join('');
+ $('#cashIn').value=Math.ceil(t.now/100)*100;$('#spMada').value=Math.min(500,t.now);$('#spCash').value=r2(t.now-Math.min(500,t.now));setMethod(S.method)}
+function payCalc(){const now=calc().now;
+ const ci=+$('#cashIn').value||0,ch=r2(ci-now),cc=$('#cashChange');cc.classList.toggle('bad',ch<0);cc.innerHTML=`<span>${ch<0?'المبلغ أقل من المطلوب بـ':'الباقي للعميل'}</span><span class="tnum">${m(Math.abs(ch))}</span>`;
+ const left=r2(now-(+$('#spMada').value||0)-(+$('#spCash').value||0)),sl=$('#spLeft');sl.classList.toggle('bad',left!==0);sl.innerHTML=`<span>${left>0?'المتبقي':left<0?'زيادة عن المطلوب':'المجموع مطابق ✓'}</span><span class="tnum">${m(Math.abs(left))}</span>`}
+document.querySelector('.pay-methods').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)setMethod(b.dataset.m)});
+$('#cashQuick').addEventListener('click',e=>{const b=e.target.closest('[data-cash]');if(b){$('#cashIn').value=b.dataset.cash;payCalc()}});
+['cashIn','spMada','spCash'].forEach(id=>$('#'+id).addEventListener('input',payCalc));
+$('#trState').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)S.trState=b.dataset.s});
+function err(id,bad){const i=$('#'+id);i.classList.toggle('is-invalid',bad);const h=i.closest('.field').querySelector('.help.err');if(h)h.hidden=!bad;return bad}
+$('#payForm').addEventListener('submit',()=>{const t=calc();let bad=false,label='';
+ if(S.method==='mada'){bad=err('madaRef',!/^\d{6,12}$/.test($('#madaRef').value.trim()));label='مدى '+m(t.now)}
+ if(S.method==='cash'){const ci=+$('#cashIn').value||0;bad=ci<t.now;if(bad)toast('المبلغ المستلم أقل من المطلوب');label=`نقدي: استُلم ${m(ci)} · الباقي ${m(ci-t.now)}`}
+ if(S.method==='transfer'){bad=err('trRef',!$('#trRef').value.trim());label='تحويل '+m(t.now)+(S.trState==='wait'?' · بانتظار التأكيد':'')}
+ if(S.method==='split'){const md=+$('#spMada').value||0,cs=+$('#spCash').value||0;if(r2(md+cs)!==t.now){bad=true;toast('مجموع التقسيم لا يساوي المطلوب')}else if(md>0&&!/^\d{6,12}$/.test($('#spRef').value.trim())){bad=true;toast('اكتب رقم عملية مدى')}label=`مدى ${m(md)} + نقدي ${m(cs)}`}
+ if(bad)return;
+ $('#m-pay').hidden=true;
+ const c=CUST[S.cust];
+ $('#doneInfo').innerHTML=`فاتورة <span class="tag">INV-B1-000233</span>${t.hasLens?` · طلب معمل <span class="tag">J-1058</span>`:''}<br>${c?c.name:'عميل نقدي'} · ${label}${$('#sendWa').checked&&c?' · أُرسلت الفاتورة عبر واتساب':''}`;
+ $('#doneLines').innerHTML=`<div class="cb stack" style="gap:4px"><div class="sum small"><span class="muted">الإجمالي</span><span class="tnum">${m(t.total)}</span></div>${t.ins?`<div class="sum small"><span class="muted">على التأمين (مطالبة تلقائية)</span><span class="tnum">${m(t.ins)}</span></div>`:''}<div class="sum small"><span class="muted">مدفوع الآن</span><span class="tnum">${m(t.now)}</span></div>${t.rest?`<div class="sum small"><span class="muted">الباقي عند الاستلام (${dayName(S.lab.due)})</span><span class="tnum">${m(t.rest)}</span></div>`:''}<div class="sum small"><span class="muted">زاتكا</span><span class="pill ok">مُبلّغة</span></div></div>`;
+ $('#openOrder').hidden=!t.hasLens;$('#invLink').href=S.printRx&&rxOf(c)?'invoice-detail.html#rx':'invoice-detail.html';$('#invLink').lastChild.textContent=S.printRx&&rxOf(c)?' الفاتورة مع الوصفة':' الفاتورة';$('#m-done').hidden=false});
+$('#newSale').addEventListener('click',()=>{S.items=[];S.disc=0;S.cust='cash';S.ins=0;S.method='mada';$('#madaRef').value='';$('#trRef').value='';$('#m-done').hidden=true;render();q.focus()});
+
+/* shortcuts */
+document.addEventListener('keydown',e=>{if(e.key==='F2'){e.preventDefault();q.focus()}if(e.key==='F4'){e.preventDefault();$('#m-cust').hidden=false}if(e.key==='F9'&&S.items.length){e.preventDefault();openPay();$('#m-pay').hidden=false}});
+render();
+})();
+</script>
+</body>
+</html>

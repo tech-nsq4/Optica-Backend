@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الموظفون · OpticFlow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/i18n.js"></script>
+</head>
+<body data-page="team">
+<div class="shell"><aside id="rail"></aside><main class="work"><header id="topbar"></header>
+<div class="page">
+ <div class="head"><div class="grow"><h1>الموظفون</h1><p>8 موظفين من 10 في باقتك. كل موظف يدخل بجواله وكلمة مرور، ويرى فروعه وشاشاته فقط.</p></div>
+  <a class="btn" href="roles.html"><i data-i="key"></i> الأدوار والصلاحيات</a>
+  <a class="btn pri" href="team-member.html"><i data-i="plus"></i> إضافة موظف</a></div>
+
+ <div class="toolbar">
+  <div class="search" style="max-width:280px"><input type="search" id="tq" placeholder="الاسم أو الجوال" aria-label="بحث الموظفين"><span><i data-i="search"></i></span></div>
+  <select class="inp" style="width:auto" id="tb" aria-label="الفرع"><option value="">كل الفروع</option><option>العليا</option><option>التحلية</option><option>الخبر</option></select>
+  <select class="inp" style="width:auto" id="tr" aria-label="الدور"><option value="">كل الأدوار</option><option>مدير فرع</option><option>أخصائي بصريات</option><option>كاشير</option><option>محاسب</option><option>مسؤول مخزون</option></select>
+  <div class="seg" id="ts"><button class="on" data-v="">الكل</button><button data-v="نشط">نشط</button><button data-v="موقوف">موقوف</button></div>
+ </div>
+
+ <section class="card" data-dev="UsersTable"><div class="tbl-wrap"><table>
+  <thead><tr><th>الموظف</th><th>الجوال</th><th>الدور</th><th>الفروع</th><th>آخر دخول</th><th>الحالة</th><th></th></tr></thead><tbody id="trows">
+   <tr data-b="العليا التحلية الخبر" data-r="مالك" data-s="نشط"><td><div class="row"><span class="avatar">ع</span><b>عبدالرحمن السالم</b></div></td><td class="num">0505551212</td><td>مالك المحل</td><td><span class="pill brand plain">كل الفروع</span></td><td class="small">الآن</td><td data-st><span class="pill ok">نشط</span></td><td class="end"><span class="pill plain">محمي</span></td></tr>
+   <tr data-b="العليا" data-r="مدير فرع" data-s="نشط"><td><div class="row"><span class="avatar">م</span><b>منيرة القحطاني</b></div></td><td class="num">0551203344</td><td>مدير فرع</td><td><span class="pill plain">العليا</span></td><td class="small">قبل 12 دقيقة</td><td data-st><span class="pill ok">نشط</span></td><td class="end"><a class="btn ghost sm" href="team-member.html" aria-label="تعديل"><i data-i="edit"></i></a></td></tr>
+   <tr data-b="العليا التحلية" data-r="أخصائي بصريات" data-s="نشط"><td><div class="row"><span class="avatar">ل</span><b>د. ليان المالكي</b></div></td><td class="num">0569981122</td><td>أخصائي بصريات</td><td><span class="pill plain">العليا</span> <span class="pill plain">التحلية</span></td><td class="small">قبل ساعة</td><td data-st><span class="pill ok">نشط</span></td><td class="end"><a class="btn ghost sm" href="team-member.html" aria-label="تعديل"><i data-i="edit"></i></a></td></tr>
+   <tr data-b="العليا" data-r="كاشير" data-s="نشط"><td><div class="row"><span class="avatar">س</span><b>سلطان العمري</b></div></td><td class="num">0533310987</td><td>كاشير</td><td><span class="pill plain">العليا</span></td><td class="small">قبل 3 دقائق</td><td data-st><span class="pill ok">نشط</span></td><td class="end"><a class="btn ghost sm" href="team-member.html" aria-label="تعديل"><i data-i="edit"></i></a></td></tr>
+   <tr data-b="التحلية" data-r="كاشير" data-s="نشط"><td><div class="row"><span class="avatar">ج</span><b>جود الفيفي</b></div></td><td class="num">0541122876</td><td>كاشير</td><td><span class="pill plain">التحلية</span></td><td class="small">قبل 20 دقيقة</td><td data-st><span class="pill ok">نشط</span></td><td class="end"><a class="btn ghost sm" href="team-member.html" aria-label="تعديل"><i data-i="edit"></i></a></td></tr>
+   <tr data-b="العليا التحلية الخبر" data-r="محاسب" data-s="نشط"><td><div class="row"><span class="avatar">أ</span><b>أحمد بن زيد</b></div></td><td class="num">0507710045</td><td>محاسب</td><td><span class="pill brand plain">كل الفروع</span></td><td class="small">أمس</td><td data-st><span class="pill ok">نشط</span></td><td class="end"><a class="btn ghost sm" href="team-member.html" aria-label="تعديل"><i data-i="edit"></i></a></td></tr>
+   <tr data-b="العليا" data-r="مسؤول مخزون" data-s="نشط"><td><div class="row"><span class="avatar">ف</span><b>فيصل العتيبي</b></div></td><td class="num">0552278810</td><td>مسؤول مخزون</td><td><span class="pill plain">العليا</span></td><td class="small">أمس</td><td data-st><span class="pill ok">نشط</span></td><td class="end"><a class="btn ghost sm" href="team-member.html" aria-label="تعديل"><i data-i="edit"></i></a></td></tr>
+   <tr data-b="الخبر" data-r="كاشير" data-s="موقوف"><td><div class="row"><span class="avatar">ب</span><b>بندر الرشيدي</b></div></td><td class="num">0598832210</td><td>كاشير</td><td><span class="pill plain">الخبر</span></td><td class="small">قبل 41 يومًا</td><td data-st><span class="pill">موقوف</span></td><td class="end"><button class="btn ghost sm" data-done="فُعّل" data-status="نشط|ok" data-toast="أُعيد تفعيل حساب بندر">تفعيل</button></td></tr>
+  </tbody></table></div>
+  <div class="empty" id="tempty" hidden><i data-i="team"></i><b>لا يوجد موظفون مطابقون</b></div></section>
+
+ <section class="card"><div class="ch"><h2>آخر التغييرات على الحسابات</h2></div><div class="list">
+  <div class="li"><div class="grow"><b class="small">أعاد عبدالرحمن السالم تعيين كلمة مرور جود الفيفي</b><div class="xs muted">أمس 18:20</div></div></div>
+  <div class="li"><div class="grow"><b class="small">أضاف عبدالرحمن فرع التحلية لصلاحيات د. ليان المالكي</b><div class="xs muted">28 أكتوبر 2026</div></div></div>
+  <div class="li"><div class="grow"><b class="small">أوقف عبدالرحمن حساب بندر الرشيدي</b><div class="xs muted">23 سبتمبر 2026 · IP 188.48.x.x</div></div></div>
+ </div></section>
+</div></main></div>
+
+<aside class="devnotes" aria-label="ملاحظات المطوّر">
+ <h2><i data-i="code"></i> الموظفون</h2>
+ <pre>GET /team?q=&amp;branch=&amp;role=&amp;status=     → Inertia: Team/Index
+GET /team/create · /team/{user}/edit     → Team/Form (team-member.html)</pre>
+ <h3>الصلاحية</h3><p><code>team.view</code> للعرض و<code>team.manage</code> للإضافة والتعديل. مدير الفرع يرى موظفي فرعه فقط ولا يرى المالك أو المحاسب.</p>
+ <h3>قواعد</h3><ul><li>حد الموظفين من الباقة (<code>plans.user_limit</code>). عند الوصول للحد يُعطّل زر الإضافة مع رابط ترقية.</li><li>المالك محمي: لا يُعدّل دوره ولا يُوقف ولا يُحذف.</li><li>كل تغيير (إضافة، دور، فروع، إيقاف، كلمة مرور) يُسجَّل في <code>audit_logs</code>.</li></ul>
+</aside>
+<script src="assets/app.js"></script>
+<script>
+(function(){const rows=[...document.querySelectorAll('#trows tr')];let st='';
+function f(){const q=document.getElementById('tq').value.trim(),b=document.getElementById('tb').value,r=document.getElementById('tr').value;let n=0;
+ rows.forEach(x=>{const ok=(!q||x.textContent.includes(q))&&(!b||x.dataset.b.includes(b))&&(!r||x.dataset.r===r)&&(!st||x.dataset.s===st);x.hidden=!ok;if(ok)n++});document.getElementById('tempty').hidden=n>0}
+['tq'].forEach(id=>document.getElementById(id).addEventListener('input',f));['tb','tr'].forEach(id=>document.getElementById(id).addEventListener('change',f));
+document.getElementById('ts').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){st=b.dataset.v;f()}});})();
+</script>
+</body>
+</html>

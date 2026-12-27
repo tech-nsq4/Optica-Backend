@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>جاهز لاختيار النظارة · OpticFlow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/i18n.js"></script>
+<style>
+.fu{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+.fu:last-child{border-bottom:0}
+.fu .who{display:flex;gap:10px;align-items:center;min-width:0}
+.fu .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+@media (max-width:560px){.fu{grid-template-columns:minmax(0,1fr)}.fu .acts{justify-content:flex-start}}
+</style>
+</head>
+<body data-page="ready">
+<div class="shell"><aside id="rail"></aside><main class="work"><header id="topbar"></header>
+<div class="page">
+ <div class="head"><div class="grow"><h1>جاهز لاختيار النظارة</h1><p>عملاء فرع العليا الذين أنهوا فحص النظر ويحتاجون نظارة. ابدأ البيع بضغطة، وتبقى السلة مرتبطة بالفحص نفسه.</p></div></div>
+
+ <div class="kpis k3"><div class="kpi"><span class="muted small">بانتظار البيع</span><span class="v" id="kOpen">3</span><span class="d muted">منهم 1 بسلة معلّقة</span></div><div class="kpi"><span class="muted small">بِيع اليوم من الفحص</span><span class="v">2</span><span class="d up">فاتورتين · 3,915 ر.س</span></div><div class="kpi"><span class="muted small">أُغلقت بدون شراء (الشهر)</span><span class="v">9</span><span class="d muted">أكثر سبب: سيعود لاحقًا</span></div></div>
+
+ <div class="tabs" data-tabs="fu"><button class="on" data-tab="open">بانتظار البيع</button><button data-tab="closed">مُغلقة</button></div>
+
+ <section class="card" data-panel="open" data-dev="FollowUpQueue" id="fuOpen">
+  <div class="fu" data-fu="1"><div class="who"><span class="avatar">س</span><div class="grow"><b>سارة العتيبي</b><div class="xs muted">فحص 1 نوفمبر · د. ليان المالكي · <span class="num">OD −2.25 / −0.75 × 180</span></div></div><span class="pill warn">سلة معلّقة</span></div>
+   <div class="acts"><a class="btn pri sm" href="pos.html?exam=EX-2291&amp;resume=1"><i data-i="pos"></i> استكمال السلة</a><button class="btn sm" data-close-fu="1">إغلاق المتابعة</button></div></div>
+  <div class="fu" data-fu="2"><div class="who"><span class="avatar">م</span><div class="grow"><b>محمد القحطاني</b><div class="xs muted">فحص اليوم 10:30 · د. ليان المالكي · <span class="num">OD −1.00 / −0.25 × 90</span></div></div><span class="pill info">جديد</span></div>
+   <div class="acts"><a class="btn pri sm" href="pos.html?exam=EX-2290"><i data-i="pos"></i> بدء البيع</a><button class="btn sm" data-close-fu="2">إغلاق المتابعة</button></div></div>
+  <div class="fu" data-fu="3"><div class="who"><span class="avatar">ل</span><div class="grow"><b>لمى الحربي</b><div class="xs muted">فحص اليوم 11:05 · أ. ماجد الحارثي · <span class="num">OD +1.50 ADD 2.00</span></div></div><span class="pill info">جديد</span></div>
+   <div class="acts"><a class="btn pri sm" href="pos.html?exam=EX-2289"><i data-i="pos"></i> بدء البيع</a><button class="btn sm" data-close-fu="3">إغلاق المتابعة</button></div></div>
+  <div class="empty" id="fuEmpty" hidden><i data-i="check"></i><b>لا يوجد عملاء بالانتظار</b><span class="small">يظهر هنا كل فحص جديد يحتاج نظارة.</span></div>
+ </section>
+
+ <section class="card" data-panel="closed" hidden><div class="tbl-wrap"><table>
+  <thead><tr><th>العميل</th><th>الفحص</th><th>النتيجة</th><th>بواسطة</th></tr></thead>
+  <tbody id="fuClosed">
+   <tr><td><b>فهد المطيري</b></td><td class="small">أمس 16:20</td><td><span class="pill ok">بِيع · INV-B1-000231</span></td><td class="small">عبدالرحمن السالم</td></tr>
+   <tr><td><b>نورة الشهري</b></td><td class="small">أمس 12:10</td><td><span class="pill plain">سيعود لاحقًا</span></td><td class="small">منيرة القحطاني</td></tr>
+  </tbody></table></div></section>
+</div></main></div>
+
+<div class="ov" id="m-closefu" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="cf-t">
+ <div class="mh"><h2 id="cf-t">إغلاق المتابعة</h2><button class="btn ghost sm" data-close aria-label="إغلاق"><i data-i="x"></i></button></div>
+ <form class="mb" id="closeFuForm" data-custom action="#">
+  <p class="small muted">يبقى الفحص في ملف العميل، والإغلاق يزيله من هذه القائمة فقط.</p>
+  <div class="field"><label for="cfReason">السبب <span class="req">*</span></label><select class="inp" id="cfReason"><option value="">اختر السبب</option><option>سيعود لاحقًا</option><option>وصفة فقط بدون نظارة</option><option>اشترى من مكان آخر</option><option>السعر</option><option>أخرى</option></select><span class="help err" hidden>اختر السبب</span></div>
+  <div class="field"><label for="cfNote">ملاحظة</label><input class="inp" id="cfNote" placeholder="اختياري"></div>
+  <div class="mf" style="padding:0;border:0"><button type="button" class="btn" data-close>رجوع</button><button class="btn pri" type="submit">إغلاق المتابعة</button></div>
+ </form></div></div>
+
+<aside class="devnotes" aria-label="ملاحظات المطوّر">
+ <h2><i data-i="code"></i> جاهز لاختيار النظارة</h2>
+ <pre>GET  /follow-ups?branch=&amp;status=open|closed     → Inertia: FollowUps/Index
+POST /follow-ups/{id}/close   {reason, note}
+GET  /pos?exam={exam_id}                       → يفتح أو يستكمل سلة الفحص</pre>
+ <h3>الصلاحية</h3><p><code>sales.create</code> للبدء، و<code>followups.close</code> للإغلاق. القائمة على الفروع المسموحة للمستخدم فقط.</p>
+ <h3>الجدول</h3><p><code>exam_followups</code>: id, branch_id, exam_id (فريد), customer_id, status (open|sold|closed), reason, note, invoice_id, cart_id, closed_by, closed_at.</p>
+ <h3>القواعد</h3><ul>
+  <li>يُنشأ سجل متابعة عند حفظ الفحص إذا علّم الأخصائي «يحتاج نظارة» (افتراضي عند وجود قيم للبعيد أو القراءة).</li>
+  <li>«بدء البيع» يفتح سلة واحدة للفحص: <code>suspended_carts.exam_id</code> فريد، فالضغط مرتين أو الرجوع لاحقًا يستكمل نفس السلة.</li>
+  <li>رسوم الفحص تُضاف مرة واحدة فقط إذا كان المحل يحصّلها، ولا تتكرر لو اتلغت السلة واتعملت تاني.</li>
+  <li>إصدار فاتورة مرتبطة بالفحص يقفل المتابعة تلقائيًا بحالة <code>sold</code>.</li>
+  <li>الإغلاق اليدوي يتطلب سببًا ويُسجّل في سجل التدقيق.</li>
+ </ul>
+</aside>
+<script src="assets/app.js"></script>
+<script>
+(function(){let cur=null;const wrap=document.getElementById('fuOpen');
+function count(){const n=wrap.querySelectorAll('[data-fu]').length;document.getElementById('kOpen').textContent=n;document.getElementById('fuEmpty').hidden=n>0}
+wrap.addEventListener('click',e=>{const b=e.target.closest('[data-close-fu]');if(b){cur=b.dataset.closeFu;document.getElementById('m-closefu').hidden=false}});
+document.getElementById('closeFuForm').addEventListener('submit',()=>{const r=document.getElementById('cfReason');const bad=!r.value;r.classList.toggle('is-invalid',bad);r.closest('.field').querySelector('.help.err').hidden=!bad;if(bad)return;
+ const row=wrap.querySelector(`[data-fu="${cur}"]`);const name=row.querySelector('b').textContent;row.remove();
+ document.getElementById('fuClosed').insertAdjacentHTML('afterbegin',`<tr><td><b>${name}</b></td><td class="small">اليوم</td><td><span class="pill plain">${r.value}</span></td><td class="small">عبدالرحمن السالم</td></tr>`);
+ document.getElementById('m-closefu').hidden=true;r.value='';count();toast('أُغلقت المتابعة: '+name)});})();
+</script>
+</body>
+</html>

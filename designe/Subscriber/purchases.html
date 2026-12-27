@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>المشتريات · OpticFlow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/i18n.js"></script>
+</head>
+<body data-page="purchases">
+<div class="shell"><aside id="rail"></aside><main class="work"><header id="topbar"></header>
+<div class="page">
+ <div class="head"><div class="grow"><h1>المشتريات</h1><p>فواتير الموردين. كل فاتورة مُرحّلة تضيف الكميات للمخزون وتحدّث متوسط تكلفة الصنف.</p></div>
+  <button class="btn" data-open="m-supplier"><i data-i="plus"></i> مورد جديد</button>
+  <a class="btn pri" href="purchase-form.html"><i data-i="plus"></i> تسجيل فاتورة شراء</a></div>
+
+ <div class="kpis">
+  <div class="kpi"><span class="muted small">مشتريات نوفمبر</span><span class="v">18,600</span><span class="d muted">ر.س قبل الضريبة · فاتورتان مُرحّلتان</span></div>
+  <div class="kpi"><span class="muted small">ضريبة المدخلات</span><span class="v">2,790</span><span class="d muted">تُخصم في الإقرار الضريبي</span></div>
+  <div class="kpi"><span class="muted small">مستحق للموردين</span><span class="v down">21,390</span><span class="d muted">3 فواتير غير مسددة</span></div>
+  <div class="kpi"><span class="muted small">أقرب استحقاق</span><span class="v">12 نوفمبر</span><span class="d"><span class="down">Luxottica · 9,430.00</span></span></div>
+ </div>
+
+ <div class="tabs" data-tabs="pu"><button class="on" data-tab="inv">فواتير الشراء</button><button data-tab="sup">الموردون</button></div>
+ <div data-tabset="pu">
+  <div class="stack" data-panel="inv">
+   <div class="toolbar">
+    <div class="search" style="max-width:280px"><input type="search" id="pq" placeholder="المورد أو رقم الفاتورة" aria-label="بحث المشتريات"><span><i data-i="search"></i></span></div>
+    <div class="seg" id="pst"><button class="on" data-v="">الكل</button><button data-v="unpaid">غير مسددة</button><button data-v="partial">مسددة جزئيًا</button><button data-v="paid">مسددة</button><button data-v="draft">مسودات</button></div>
+    <select class="inp" style="width:auto" aria-label="الفرع"><option>كل الفروع</option><option>العليا</option><option>التحلية</option><option>الخبر</option></select>
+   </div>
+   <section class="card" data-dev="PurchasesTable"><div class="tbl-wrap"><table>
+    <thead><tr><th>الرقم</th><th>المورد</th><th>فاتورة المورد</th><th>التاريخ</th><th>الفرع</th><th class="end">قطع</th><th class="end">قبل الضريبة</th><th class="end">الضريبة</th><th class="end">الإجمالي</th><th>السداد</th></tr></thead>
+    <tbody id="prows">
+     <tr class="click" data-href="purchase-form.html" data-s="unpaid"><td class="tag">PO-0118</td><td><b>Luxottica السعودية</b></td><td class="num small">LX-55120</td><td class="small">2 نوفمبر</td><td>العليا</td><td class="end num">22</td><td class="end tnum">8,200.00</td><td class="end tnum">1,230.00</td><td class="end tnum"><b>9,430.00</b></td><td><span class="pill danger">غير مسددة</span><div class="xs muted">تستحق 12 نوفمبر</div></td></tr>
+     <tr class="click" data-href="purchase-form.html" data-s="partial"><td class="tag">PO-0117</td><td><b>Zeiss Vision Care</b></td><td class="num small">ZV-2026-8841</td><td class="small">1 نوفمبر</td><td>العليا</td><td class="end num">40</td><td class="end tnum">10,400.00</td><td class="end tnum">1,560.00</td><td class="end tnum"><b>11,960.00</b></td><td><span class="pill warn">مسدد 6,000</span><div class="xs muted">الباقي 5,960.00</div></td></tr>
+     <tr class="click" data-href="purchase-form.html" data-s="paid"><td class="tag">PO-0116</td><td><b>Essilor الشرق الأوسط</b></td><td class="num small">ESS-90221</td><td class="small">30 أكتوبر</td><td>التحلية</td><td class="end num">60</td><td class="end tnum">8,640.00</td><td class="end tnum">1,296.00</td><td class="end tnum"><b>9,936.00</b></td><td><span class="pill ok">مسددة</span></td></tr>
+     <tr class="click" data-href="purchase-form.html" data-s="unpaid"><td class="tag">PO-0115</td><td><b>Alcon للعدسات اللاصقة</b></td><td class="num small">ALC-7710</td><td class="small">28 أكتوبر</td><td>الخبر</td><td class="end num">48</td><td class="end tnum">5,217.39</td><td class="end tnum">782.61</td><td class="end tnum"><b>6,000.00</b></td><td><span class="pill danger">غير مسددة</span><div class="xs muted">تستحق 27 نوفمبر</div></td></tr>
+     <tr class="click" data-href="purchase-form.html" data-s="draft"><td class="tag">PO-0119</td><td><b>مؤسسة الرؤية للإكسسوارات</b></td><td class="num small">—</td><td class="small">اليوم</td><td>العليا</td><td class="end num">120</td><td class="end tnum">1,560.00</td><td class="end tnum">234.00</td><td class="end tnum"><b>1,794.00</b></td><td><span class="pill">مسودة · لم تُرحّل</span></td></tr>
+    </tbody></table></div>
+    <div class="empty" id="pempty" hidden><i data-i="receipt"></i><b>لا توجد فواتير شراء مطابقة</b></div></section>
+  </div>
+
+  <section class="card" data-panel="sup" hidden data-dev="SuppliersTable"><div class="tbl-wrap"><table>
+   <thead><tr><th>المورد</th><th>الرقم الضريبي</th><th>التواصل</th><th>شروط الدفع</th><th class="end">مشتريات السنة</th><th class="end">الرصيد المستحق</th></tr></thead><tbody id="srows">
+    <tr><td><b>Luxottica السعودية</b><div class="xs muted">إطارات وشمسية: Ray-Ban، Oakley، Prada</div></td><td class="num small">300512448900003</td><td class="small num">0112109900</td><td class="small">30 يومًا</td><td class="end tnum">142,300</td><td class="end tnum down">9,430.00</td></tr>
+    <tr><td><b>Zeiss Vision Care</b><div class="xs muted">عدسات طبية</div></td><td class="num small">300988120400003</td><td class="small num">0114778200</td><td class="small">15 يومًا</td><td class="end tnum">96,410</td><td class="end tnum down">5,960.00</td></tr>
+    <tr><td><b>Essilor الشرق الأوسط</b><div class="xs muted">عدسات طبية ومعمل</div></td><td class="num small">310221670500003</td><td class="small num">0126601144</td><td class="small">نقدًا</td><td class="end tnum">71,880</td><td class="end tnum">0.00</td></tr>
+    <tr><td><b>Alcon للعدسات اللاصقة</b><div class="xs muted">عدسات لاصقة ومحاليل</div></td><td class="num small">300744910200003</td><td class="small num">0138890012</td><td class="small">30 يومًا</td><td class="end tnum">38,200</td><td class="end tnum down">6,000.00</td></tr>
+   </tbody></table></div></section>
+ </div>
+</div></main></div>
+
+<div class="ov" id="m-supplier" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="sp-t">
+ <div class="mh"><h2 id="sp-t">مورد جديد</h2><button class="btn ghost sm" data-close aria-label="إغلاق"><i data-i="x"></i></button></div>
+ <form class="mb" id="supForm" data-custom action="#">
+  <div class="form-grid">
+   <div class="field full"><label for="sp-n">اسم المورد <span class="req">*</span></label><input class="inp" id="sp-n" required><span class="help err" hidden>اسم المورد مطلوب</span></div>
+   <div class="field"><label for="sp-v">الرقم الضريبي</label><input class="inp num" id="sp-v" placeholder="3xxxxxxxxxxxxx3"><span class="help">لاحتساب ضريبة المدخلات</span></div>
+   <div class="field"><label for="sp-p">الهاتف</label><input class="inp num" id="sp-p"></div>
+   <div class="field"><label for="sp-t2">شروط الدفع</label><select class="inp" id="sp-t2"><option>نقدًا</option><option>15 يومًا</option><option>30 يومًا</option><option>60 يومًا</option></select></div>
+   <div class="field"><label for="sp-c">ماذا يورّد؟</label><input class="inp" id="sp-c" placeholder="مثال: إطارات Tom Ford"></div>
+  </div>
+  <div class="mf" style="padding:0;border:0"><button type="button" class="btn" data-close>إلغاء</button><button class="btn pri" type="submit">حفظ</button></div>
+ </form></div></div>
+
+<aside class="devnotes" aria-label="ملاحظات المطوّر">
+ <h2><i data-i="code"></i> المشتريات</h2>
+ <pre>GET  /purchases?status=&amp;branch=&amp;q=      → Inertia: Purchases/Index
+GET  /purchases/create · /purchases/{id}   → Purchases/Form
+POST /api/suppliers</pre>
+ <h3>الجداول</h3>
+ <pre>suppliers: id, tenant_id, name, vat_number, phone, payment_terms_days, notes
+purchase_invoices: id, tenant_id, branch_id, number (PO-xxxx), supplier_id,
+  supplier_invoice_no, invoice_date, due_date, status (draft|posted|void),
+  subtotal, discount, vat, total, paid, attachment_path, posted_at, posted_by
+purchase_lines: purchase_invoice_id, product_id, qty, unit_cost, discount, vat, total
+supplier_payments: purchase_invoice_id, amount, method, reference, paid_at</pre>
+ <h3>الصلاحية</h3><p><code>purchases.view</code>، و<code>purchases.manage</code> للتسجيل والترحيل، و<code>purchases.pay</code> لتسجيل السداد. تكلفة الوحدة تظهر فقط لمن لديه <code>inventory.view_cost</code>.</p>
+ <h3>قواعد</h3><ul><li>المسودة لا تؤثر على المخزون. «ترحيل» يضيف الكميات (حركة <code>receipt</code>) ويحدّث متوسط التكلفة لكل صنف في نفس Transaction.</li><li>الفاتورة المُرحّلة لا تُعدّل. التصحيح بمرتجع مشتريات أو إلغاء (void) يعكس الحركة.</li><li>تكرار رقم فاتورة المورد لنفس المورد يُرفض.</li><li>ضريبة المدخلات تظهر في تقرير الإقرار الضريبي.</li></ul>
+</aside>
+<script src="assets/app.js"></script>
+<script>
+(function(){const rows=[...document.querySelectorAll('#prows tr')];let st='';
+function f(){const q=document.getElementById('pq').value.trim();let n=0;rows.forEach(r=>{const ok=(!q||r.textContent.includes(q))&&(!st||r.dataset.s===st);r.hidden=!ok;if(ok)n++});document.getElementById('pempty').hidden=n>0}
+document.getElementById('pq').addEventListener('input',f);document.getElementById('pst').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){st=b.dataset.v;f()}});
+document.getElementById('supForm').addEventListener('submit',()=>{const n=document.getElementById('sp-n');const bad=!n.value.trim();n.classList.toggle('is-invalid',bad);n.closest('.field').querySelector('.help.err').hidden=!bad;if(bad)return;
+ document.getElementById('srows').insertAdjacentHTML('afterbegin',`<tr><td><b>${n.value.trim().replace(/</g,'&lt;')}</b><div class="xs muted">${document.getElementById('sp-c').value.replace(/</g,'&lt;')}</div></td><td class="num small">${document.getElementById('sp-v').value||'—'}</td><td class="small num">${document.getElementById('sp-p').value||'—'}</td><td class="small">${document.getElementById('sp-t2').value}</td><td class="end tnum">0</td><td class="end tnum">0.00</td></tr>`);
+ document.getElementById('m-supplier').hidden=true;document.querySelector('[data-tab="sup"]').click();toast('أُضيف المورد');n.value=''});
+if(location.hash==='#sup')document.querySelector('[data-tab="sup"]').click();})();
+</script>
+</body>
+</html>

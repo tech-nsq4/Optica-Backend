@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>تسجيل محل جديد · OpticFlow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/i18n.js"></script>
+</head>
+<body data-page="signup">
+<div class="auth">
+ <section class="art"><div class="lens"></div>
+  <div class="row"><div class="logo" style="background:rgba(255,255,255,.16)">OF</div><b style="font-family:var(--f-display);font-size:1.1rem">OpticFlow</b></div>
+  <div class="stack" style="position:relative"><h1>نظام محلات النظارات، جاهز خلال 10 دقائق.</h1><p>تجربة مجانية 14 يومًا بكل المزايا، بدون بطاقة دفع. بياناتك معزولة ولا يراها غيرك.</p>
+   <div class="stack small" style="gap:6px;opacity:.9"><span>✓ نقطة بيع ووصفات وطلبات معمل</span><span>✓ ربط زاتكا المرحلة الثانية من شاشة واحدة</span><span>✓ إشعارات واتساب للعملاء</span></div></div>
+  <div style="opacity:.7;font-size:.78rem;position:relative">© 2026 OpticFlow · من نسق</div>
+ </section>
+
+ <section class="panel" data-dev="SignupWizard">
+  <div class="stepper"><span class="done">1. الحساب</span><span class="now">2. المنشأة</span><span>3. الفرع الأول</span><span>4. جاهز</span></div>
+  <form class="stack" data-ok="أُنشئ حسابك. جارٍ تجهيز النظام" action="#">
+   <div><h2 style="font-size:1.35rem">بيانات المنشأة</h2><p class="muted" style="margin-top:4px">تظهر في فواتيرك. يمكنك تعديلها لاحقًا من الإعدادات.</p></div>
+   <div class="field"><label for="s-n">الاسم التجاري <span class="req">*</span></label><input class="inp" id="s-n" required placeholder="مثال: نظارات النخبة"><span class="help err" hidden>الاسم مطلوب</span></div>
+   <div class="field"><label for="s-slug">رابط نظامك</label><div class="inp-group"><input class="inp num" id="s-slug" value="alnukhba"><span class="addon">.opticflow.sa</span></div><span class="help" style="color:var(--ok)">✓ متاح</span></div>
+   <div class="form-grid">
+    <div class="field"><label for="s-vat">الرقم الضريبي</label><input class="inp num" id="s-vat" pattern="3[0-9]{13}3" placeholder="3xxxxxxxxxxxxx3"><span class="help">اتركه فارغًا إن لم تكن مسجلًا في الضريبة</span></div>
+    <div class="field"><label for="s-cr">السجل التجاري <span class="req">*</span></label><input class="inp num" id="s-cr" required><span class="help err" hidden>السجل التجاري مطلوب</span></div>
+    <div class="field"><label for="s-b">عدد الفروع</label><select class="inp" id="s-b"><option>فرع واحد</option><option selected>2–5 فروع</option><option>أكثر من 5</option></select></div>
+    <div class="field"><label for="s-city">المدينة</label><select class="inp" id="s-city"><option>الرياض</option><option>جدة</option><option>الدمام</option><option>أخرى</option></select></div>
+   </div>
+   <div class="field"><label>هل تتعامل مع شركات التأمين؟</label><div class="seg"><button type="button" class="on">نعم</button><button type="button">لا</button></div></div>
+   <label class="check small"><input type="checkbox" required> أوافق على <a href="#" data-open="m-terms">شروط الاستخدام</a> و<a href="#" data-open="m-terms">سياسة الخصوصية</a></label>
+   <div class="row" style="justify-content:space-between"><button class="btn ghost" type="button" data-go="login.html">رجوع</button><button class="btn pri lg" type="submit">التالي: الفرع الأول</button></div>
+  </form>
+ </section>
+</div>
+
+<div class="ov" id="m-terms" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="m-terms-t"><div class="mh"><h2 id="m-terms-t">شروط الاستخدام وسياسة الخصوصية</h2><button class="btn ghost sm" data-close aria-label="إغلاق"><i data-i="x"></i></button></div><div class="mb small"><p><b>بياناتك ملكك.</b> تُحفظ بيانات محلك معزولة عن بقية المحلات، ويمكنك تصديرها في أي وقت.</p><p><b>البيانات الصحية.</b> وصفات النظر تُعامل كبيانات حساسة وفق نظام حماية البيانات الشخصية، ولا يطّلع عليها فريق المنصة إلا بطلبك للدعم.</p><p><b>الفوترة.</b> الاشتراك شهري ويُلغى في أي وقت، ويبقى الحساب للقراءة 90 يومًا بعد الإلغاء.</p></div><div class="mf"><button class="btn pri" data-close>فهمت</button></div></div></div>
+<aside class="devnotes" aria-label="ملاحظات المطوّر">
+ <h2><i data-i="code"></i> تسجيل محل جديد</h2>
+ <pre>GET  /signup                → Inertia: Auth/Signup (Domain: opticflow.sa)
+POST /signup/account        { name, phone }  ⇒ OTP
+POST /signup/organization   { trade_name, slug, vat_number?, cr_number, ... }
+POST /signup/branch         { name, national_address... }
+GET  /api/slug-available?slug=</pre>
+ <h3>ما يحدث عند الإنهاء (Transaction + Job)</h3>
+ <ol style="margin:0;padding-inline-start:18px;display:flex;flex-direction:column;gap:4px">
+  <li>إنشاء <code>tenants</code> بحالة trial و<code>trial_ends_at = +14d</code>.</li>
+  <li>إنشاء المستخدم المالك والأدوار الافتراضية (seeder لكل tenant).</li>
+  <li>إنشاء الفرع الأول، وأرقام التسلسل، والإعدادات الافتراضية.</li>
+  <li>بيانات تجريبية <b>اختيارية</b> (زر «جرّب ببيانات وهمية») مع إمكانية مسحها بضغطة.</li>
+  <li>بريد أو رسالة ترحيب، وقائمة خطوات الإعداد في لوحة التحكم (الشعار، الأصناف، الفريق، زاتكا).</li>
+ </ol>
+ <h3>Validation</h3><pre>slug  required|alpha_dash|min:3|max:30|unique:tenants|not_in:admin,www,api,app
+cr_number  required|digits:10</pre>
+</aside>
+<script src="assets/app.js"></script>
+</body>
+</html>

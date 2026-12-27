@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>إعدادات المحل · OpticFlow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/i18n.js"></script>
+</head>
+<body data-page="settings">
+<div class="shell"><aside id="rail"></aside><main class="work"><header id="topbar"></header>
+<div class="page">
+ <div class="head"><div class="grow"><h1>إعدادات المحل</h1><p>بيانات المنشأة تظهر في كل فاتورة، والهوية تظهر لكل الموظفين والعملاء.</p></div></div>
+
+ <div class="tabs" data-tabs="set"><button class="on" data-tab="org">المنشأة</button><button data-tab="branches">الفروع</button><button data-tab="brand">الهوية</button><button data-tab="sales">البيع والضريبة</button><button data-tab="msgs">رسائل العملاء</button><button data-tab="plan">الاشتراك والفوترة</button></div>
+ <div data-tabset="set">
+  <form class="card" data-panel="org" data-ok="حُفظت بيانات المنشأة" action="#" data-dev="OrgSettings"><div class="cb">
+   <div class="form-section"><div><h3>البيانات النظامية</h3><p>يجب أن تطابق شهادة التسجيل في ضريبة القيمة المضافة.</p></div>
+    <div class="form-grid">
+     <div class="field"><label for="o-n">الاسم التجاري (عربي) <span class="req">*</span></label><input class="inp" id="o-n" required value="نظارات النخبة"></div>
+     <div class="field"><label for="o-ne">الاسم التجاري (إنجليزي)</label><input class="inp num" id="o-ne" value="Al-Nukhba Optics"></div>
+     <div class="field"><label for="o-vat">الرقم الضريبي <span class="req">*</span></label><input class="inp num" id="o-vat" required pattern="3[0-9]{13}3" value="310123456700003"><span class="help">15 رقمًا يبدأ وينتهي بـ 3</span><span class="help err" hidden>الرقم الضريبي غير صحيح</span></div>
+     <div class="field"><label for="o-cr">السجل التجاري <span class="req">*</span></label><input class="inp num" id="o-cr" required value="1010789456"></div>
+     <div class="field"><label for="o-act">النشاط</label><input class="inp" id="o-act" value="تجارة النظارات والعدسات الطبية"></div>
+     <div class="field"><label for="o-lic">رقم ترخيص وزارة الصحة (البصريات)</label><input class="inp num" id="o-lic"></div>
+    </div></div>
+  </div><div class="cf"><span></span><button class="btn pri" type="submit">حفظ</button></div></form>
+
+  <section class="card" data-panel="branches" hidden><div class="ch"><h2>الفروع</h2><span class="small muted">3 من 5 في باقتك</span><button class="btn sm pri" data-open="m-branch"><i data-i="plus"></i> فرع جديد</button></div><div class="tbl-wrap"><table>
+   <thead><tr><th>الفرع</th><th>العنوان الوطني</th><th>المبنى</th><th>الرمز البريدي</th><th>الرقم الإضافي</th><th>الدوام</th><th>زاتكا</th><th></th></tr></thead><tbody>
+    <tr><td><b>فرع العليا</b><div class="num xs muted">0112345670</div></td><td class="small">طريق العليا العام، العليا، الرياض</td><td class="num">7421</td><td class="num">12241</td><td class="num">2208</td><td class="small">9:00–23:00</td><td><span class="pill ok">إنتاج</span></td><td class="end"><button class="btn ghost sm" data-open="m-branch" aria-label="تعديل"><i data-i="edit"></i></button></td></tr>
+    <tr><td><b>فرع التحلية</b><div class="num xs muted">0126543210</div></td><td class="small">شارع الأمير محمد بن عبدالعزيز، الأندلس، جدة</td><td class="num">3318</td><td class="num">23326</td><td class="num">7745</td><td class="small">10:00–23:30</td><td><span class="pill info">محاكاة</span></td><td class="end"><button class="btn ghost sm" data-open="m-branch" aria-label="تعديل"><i data-i="edit"></i></button></td></tr>
+    <tr><td><b>فرع الخبر</b><div class="num xs muted">0138765430</div></td><td class="small">طريق الملك فهد، الثقبة، الخبر</td><td><span class="pill danger">ناقص</span></td><td class="num">34623</td><td class="muted">—</td><td class="small">16:00–23:00</td><td><span class="pill">غير مربوط</span></td><td class="end"><button class="btn ghost sm" data-open="m-branch" aria-label="تعديل"><i data-i="edit"></i></button></td></tr>
+   </tbody></table></div></section>
+
+  <form class="card" data-panel="brand" hidden data-ok="حُفظت الهوية" action="#" data-dev="BrandingSettings"><div class="cb">
+   <div class="form-section"><div><h3>الشعار</h3><p>SVG أو PNG بخلفية شفافة، 512×512 على الأقل. يظهر في الفواتير والرسائل وشاشة الدخول.</p></div>
+    <div class="row"><div class="logo" style="width:64px;height:64px;font-size:1.6rem">ن</div><label class="btn"><i data-i="upload"></i> رفع شعار<input type="file" accept="image/png,image/svg+xml" hidden></label><button class="btn ghost danger" type="button" data-done="أُزيل الشعار" data-done-class="">إزالة</button></div></div>
+   <div class="form-section"><div><h3>اللون الرئيسي</h3><p>يُطبَّق على الأزرار والقائمة. النظام يتحقق من وضوح النص عليه.</p></div>
+    <div class="stack"><div class="chips"><button type="button" class="chip on"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#0E5E6F;vertical-align:middle"></span> بترولي</button><button type="button" class="chip"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#1F4E8C;vertical-align:middle"></span> أزرق</button><button type="button" class="chip"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#5B3A8C;vertical-align:middle"></span> بنفسجي</button><button type="button" class="chip"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#8A3B2E;vertical-align:middle"></span> عنّابي</button></div>
+     <div class="field" style="max-width:220px"><label for="b-hex">لون مخصص</label><input class="inp num" id="b-hex" value="#0E5E6F"></div></div></div>
+   <div class="form-section"><div><h3>رابط الحجز</h3><p>صفحة حجز مواعيد عامة للعملاء.</p></div>
+    <div class="inp-group" style="max-width:420px"><input class="inp num" value="alnukhba" aria-label="المعرّف"><span class="addon">.opticflow.sa</span></div></div>
+  </div><div class="cf"><span></span><button class="btn pri" type="submit">حفظ</button></div></form>
+
+  <form class="card" data-panel="sales" hidden data-ok="حُفظت إعدادات البيع" action="#"><div class="cb">
+   <div class="form-section"><div><h3>الضريبة</h3></div><div class="form-grid"><div class="field"><label>نسبة ضريبة القيمة المضافة</label><input class="inp num" value="15%" disabled><span class="help">تُدار مركزيًا من المنصة عند أي تغيير نظامي</span></div><div class="field"><label for="s-incl">الأسعار المعروضة</label><select class="inp" id="s-incl"><option>بدون ضريبة (تُضاف عند البيع)</option><option>شاملة الضريبة</option></select></div></div></div>
+   <div class="form-section"><div><h3>الخصومات والعربون</h3></div><div class="form-grid"><div class="field"><label for="s-d">أقصى خصم للكاشير</label><div class="inp-group"><input class="inp num" id="s-d" value="10"><span class="addon">%</span></div></div><div class="field"><label for="s-dep">العربون الافتراضي لطلب النظارة</label><div class="inp-group"><input class="inp num" id="s-dep" value="50"><span class="addon">%</span></div></div><div class="field"><label for="s-r">مهلة الاسترجاع للإطارات</label><div class="inp-group"><input class="inp num" id="s-r" value="7"><span class="addon">أيام</span></div></div><div class="field"><label for="s-rc">تذكير الفحص الدوري بعد</label><div class="inp-group"><input class="inp num" id="s-rc" value="365"><span class="addon">يوم</span></div></div></div></div>
+   <div class="form-section"><div><h3>الطباعة</h3></div><div class="stack"><label class="check"><input type="checkbox" checked> طباعة إيصال 80mm تلقائيًا بعد البيع</label><label class="check"><input type="checkbox" checked> طباعة بطاقة الطلب للمعمل مع الوصفة</label></div></div>
+  </div><div class="cf"><span></span><button class="btn pri" type="submit">حفظ</button></div></form>
+
+  <form class="card" data-panel="msgs" hidden data-ok="حُفظت القوالب" action="#"><div class="cb stack-lg">
+   <div class="note"><i data-i="info"></i><div>القوالب تُرسل عبر واتساب للأعمال، والرسائل النصية بديل عند فشله. المتغيرات بين { }.</div></div>
+   <div class="field"><label class="toggle" style="justify-content:space-between"><b>جاهزية النظارة</b><input type="checkbox" checked><span class="sw"></span></label><textarea class="inp" rows="3" aria-label="قالب جاهزية النظارة">مرحبًا {الاسم}، نظارتك جاهزة للاستلام في نظارات النخبة – {الفرع}. المتبقي {المبلغ} ر.س. رقم الطلب {رقم_الطلب}.</textarea></div>
+   <div class="field"><label class="toggle" style="justify-content:space-between"><b>تأكيد وتذكير الموعد</b><input type="checkbox" checked><span class="sw"></span></label><textarea class="inp" rows="2" aria-label="قالب الموعد">موعدك في {الفرع} يوم {التاريخ} الساعة {الوقت} مع {الأخصائي}. للإلغاء: {رابط}</textarea></div>
+   <div class="field"><label class="toggle" style="justify-content:space-between"><b>تذكير الفحص السنوي</b><input type="checkbox"><span class="sw"></span></label><textarea class="inp" rows="2" aria-label="قالب التذكير السنوي">مرحبًا {الاسم}، مضى عام على آخر فحص لنظرك. احجز موعدك: {رابط_الحجز}</textarea></div>
+  </div><div class="cf"><span class="small muted">رصيد الرسائل: 1,840 رسالة</span><button class="btn pri" type="submit">حفظ</button></div></form>
+
+  <section class="grid g2" data-panel="plan" hidden>
+   <section class="card"><div class="ch"><h2>الاشتراك</h2><span class="pill brand">احترافية</span></div><div class="cb stack">
+    <div class="sum"><span class="muted">299 ر.س × 3 فروع</span><span class="tnum">897.00 / شهر</span></div><div class="sum"><span class="muted">التجديد القادم</span><span>30 نوفمبر 2026</span></div><div class="sum"><span class="muted">طريقة الدفع</span><span>مدى •••• 4471</span></div>
+    <div class="row"><a class="btn" href="platform.html">مقارنة الباقات</a><button class="btn ghost danger" data-open="m-cancel">إلغاء الاشتراك</button></div></div></section>
+   <section class="card"><div class="ch"><h2>فواتير الاشتراك</h2></div><div class="list">
+    <div class="li"><span class="tag">SUB-2026-10</span><span class="grow small">أكتوبر 2026</span><span class="tnum">1,031.55</span><span class="pill ok">مدفوعة</span></div>
+    <div class="li"><span class="tag">SUB-2026-09</span><span class="grow small">سبتمبر 2026</span><span class="tnum">1,031.55</span><span class="pill ok">مدفوعة</span></div></div></section>
+  </section>
+ </div>
+</div></main></div>
+
+<div class="ov" id="m-branch" hidden><div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="br-t">
+ <div class="mh"><h2 id="br-t">بيانات الفرع</h2><button class="btn ghost sm" data-close aria-label="إغلاق"><i data-i="x"></i></button></div>
+ <form class="mb" data-ok="حُفظ الفرع" action="#">
+  <div class="form-grid g3">
+   <div class="field"><label for="bb-n">اسم الفرع <span class="req">*</span></label><input class="inp" id="bb-n" required value="فرع الخبر"></div>
+   <div class="field"><label for="bb-p">الهاتف</label><input class="inp num" id="bb-p" value="0138765430"></div>
+   <div class="field"><label for="bb-c">رمز الفرع</label><input class="inp num" id="bb-c" value="B3" disabled><span class="help">يُستخدم في ترقيم الفواتير ولا يتغير</span></div>
+  </div>
+  <h3>العنوان الوطني (إلزامي لزاتكا)</h3>
+  <div class="form-grid g3">
+   <div class="field"><label for="bb-b">رقم المبنى <span class="req">*</span></label><input class="inp num is-invalid" id="bb-b" required pattern="[0-9]{4}"><span class="help err">4 أرقام بالضبط</span></div>
+   <div class="field"><label for="bb-s">الشارع <span class="req">*</span></label><input class="inp" id="bb-s" required value="طريق الملك فهد"></div>
+   <div class="field"><label for="bb-d">الحي <span class="req">*</span></label><input class="inp" id="bb-d" required value="الثقبة"></div>
+   <div class="field"><label for="bb-ci">المدينة <span class="req">*</span></label><input class="inp" id="bb-ci" required value="الخبر"></div>
+   <div class="field"><label for="bb-z">الرمز البريدي <span class="req">*</span></label><input class="inp num" id="bb-z" required pattern="[0-9]{5}" value="34623"></div>
+   <div class="field"><label for="bb-a">الرقم الإضافي</label><input class="inp num" id="bb-a" pattern="[0-9]{4}"></div>
+  </div>
+  <div class="mf" style="padding:0;border:0"><button type="button" class="btn" data-close>إلغاء</button><button class="btn pri" type="submit">حفظ</button></div>
+ </form></div></div>
+
+<div class="ov" id="m-cancel" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="m-cancel-t"><div class="mh"><h2 id="m-cancel-t">إلغاء الاشتراك</h2><button class="btn ghost sm" data-close aria-label="إغلاق"><i data-i="x"></i></button></div><form class="mb" data-ok="سُجّل طلب الإلغاء. يبقى الحساب فعّالًا حتى 30 نوفمبر" action="#"><p>يبقى حسابك فعّالًا حتى نهاية الفترة المدفوعة (30 نوفمبر 2026)، ثم يصبح للقراءة فقط 90 يومًا لتصدير بياناتك وفواتيرك.</p><div class="field"><label for="cn-r">لماذا تلغي؟</label><select class="inp" id="cn-r"><option>السعر</option><option>ينقصه شيء أحتاجه</option><option>سأغلق المحل</option><option>أخرى</option></select></div><div class="mf" style="padding:0;border:0"><button type="button" class="btn" data-close>تراجع</button><button class="btn danger solid" type="submit">تأكيد الإلغاء</button></div></form></div></div>
+<aside class="devnotes" aria-label="ملاحظات المطوّر">
+ <h2><i data-i="code"></i> إعدادات المحل</h2>
+ <pre>GET /settings/{tab}                 → Inertia: Settings/Index
+PUT /api/settings/organization · /branding · /sales · /messages
+POST/PUT /api/branches
+POST /api/settings/logo  (multipart, يُحوّل لـ WebP + PNG للفواتير)</pre>
+ <h3>الصلاحية</h3><p><code>settings.manage</code> (المالك). الفروع: الحد من <code>plans.branch_limit</code>.</p>
+ <h3>Validation العنوان الوطني (زاتكا BR-KSA)</h3>
+ <pre>building_no    required|digits:4
+postal_code    required|digits:5
+additional_no  nullable|digits:4
+street, district, city  required|max:127</pre>
+ <h3>قواعد</h3>
+ <ul>
+  <li>تغيير الرقم الضريبي بعد ربط زاتكا يتطلب إعادة ربط كل الفروع (تحذير قبل الحفظ).</li>
+  <li>اللون: يُرفض لون تباينه مع الأبيض أقل من 4.5:1 (WCAG AA).</li>
+  <li>الإعدادات تُخزن في <code>tenant_settings</code> (key/value JSON) مع cache يُمسح عند الحفظ.</li>
+  <li>بيانات المنشأة تُنسخ (snapshot) داخل كل فاتورة عند إصدارها.</li>
+ </ul>
+</aside>
+<script src="assets/app.js"></script>
+</body>
+</html>

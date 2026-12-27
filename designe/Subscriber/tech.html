@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>المرجع التقني · OpticFlow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/i18n.js"></script>
+<style>.tech pre{font-family:var(--f-mono);font-size:.78rem;background:var(--surface-2);border-radius:var(--r-sm);padding:12px;overflow-x:auto;direction:ltr;text-align:left;margin:0;white-space:pre}
+.tech td code,.tech li code{font-family:var(--f-mono);font-size:.78rem;direction:ltr;unicode-bidi:isolate}
+.toc{display:flex;gap:6px;flex-wrap:wrap}</style>
+</head>
+<body data-page="tech">
+<div class="page tech" style="margin-inline:auto;max-width:1100px">
+ <nav class="crumbs"><a href="dev-index.html">فهرس الشاشات للمطوّر</a><span>/</span><span>المرجع التقني</span></nav>
+ <div class="head"><div class="grow"><div class="eyebrow">للمطوّرين · الإصدار 1.0 · 3 نوفمبر 2026</div><h1>المرجع التقني لـ OpticFlow</h1><p>التقنيات، وقاعدة البيانات، والحالات، والصلاحيات، وقواعد العمل المشتركة بين الشاشات.</p></div></div>
+ <div class="toc"><a class="chip" href="#stack">التقنيات</a><a class="chip" href="#conv">الاصطلاحات</a><a class="chip" href="#erd">قاعدة البيانات</a><a class="chip" href="#enums">الحالات</a><a class="chip" href="#perms">الصلاحيات</a><a class="chip" href="#money">المال والضريبة</a><a class="chip" href="#jobs">المهام الخلفية</a><a class="chip" href="#mvp">مراحل التسليم</a></div>
+
+ <section class="card" id="stack"><div class="ch"><h2>التقنيات</h2></div><div class="tbl-wrap"><table><tbody>
+  <tr><td style="width:180px" class="muted">الخلفية</td><td>Laravel 12، PHP 8.3، MySQL 8 (InnoDB، utf8mb4)، Redis للـ cache والـ queue</td></tr>
+  <tr><td class="muted">الواجهة</td><td>React 19 + Inertia.js 2 + TypeScript + Tailwind 4. المكوّنات تُبنى من <code>assets/app.css</code> (التوكنز نفسها كـ CSS variables)</td></tr>
+  <tr><td class="muted">الأيقونات</td><td><code>lucide-react</code> (الأسماء في الصفحات مثل <code>data-i="receipt"</code>)</td></tr>
+  <tr><td class="muted">الصلاحيات</td><td><code>spatie/laravel-permission</code> بوضع teams = tenant</td></tr>
+  <tr><td class="muted">Multi-tenant</td><td>قاعدة واحدة + <code>tenant_id</code> + Global Scope + دومين فرعي لكل محل</td></tr>
+  <tr><td class="muted">PDF</td><td>Browsershot (Chromium) لأفضل دعم للعربية RTL. البديل mPDF</td></tr>
+  <tr><td class="muted">الطوابير</td><td>Laravel Horizon. طابور <code>zatca</code> مستقل بأولوية عالية</td></tr>
+  <tr><td class="muted">التخزين</td><td>S3-compatible خاص (UpCloud Object Storage) للـ XML والشعارات وPDF</td></tr>
+  <tr><td class="muted">الرسائل</td><td>WhatsApp Business API عبر مزوّد، وSMS عبر Unifonic أو Taqnyat للـ OTP</td></tr>
+  <tr><td class="muted">الاختبارات</td><td>Pest. اختبارات إلزامية: عزل المحلات، وحساب الضريبة، والمخزون، وزاتكا مقابل SDK</td></tr>
+ </tbody></table></div></section>
+
+ <section class="card" id="conv"><div class="ch"><h2>الاصطلاحات</h2></div><div class="cb"><ul class="stack" style="margin:0;padding-inline-start:18px;gap:6px">
+  <li>كل صفحة HTML هنا = صفحة Inertia واحدة. اسم المكوّن مكتوب في «ملاحظات المطوّر» أسفل يمين كل صفحة، وفي <code>data-dev</code> على الأقسام.</li>
+  <li>المبالغ: <b>integer بالهللات</b> في قاعدة البيانات والـ API. التحويل للريال في الواجهة فقط. لا تستخدم float أبدًا.</li>
+  <li>قيم الوصفة: <code>decimal(5,2)</code>. AXIS: <code>smallint</code>.</li>
+  <li>التواريخ: UTC في قاعدة البيانات، وعرض بتوقيت <code>Asia/Riyadh</code> وبالتقويم الميلادي، والأرقام لاتينية (0–9) في كل الواجهة.</li>
+  <li>الجوال يُخزن بصيغة <code>05xxxxxxxx</code>.</li>
+  <li>الحذف: لا يوجد حذف فعلي للفواتير أو الحركات أو الوصفات. للأصناف والعملاء <code>archived_at</code>.</li>
+  <li>كل عملية مالية أو مخزنية داخل <code>DB::transaction</code> مع <code>lockForUpdate</code> على الصفوف المتأثرة، و<code>idempotency_key</code> في الطلب.</li>
+  <li>الأخطاء: 422 مع رسائل عربية لكل حقل (lang/ar/validation.php). 403 تعرض صفحة «ليس لديك صلاحية» وليست خطأ عامًا.</li>
+  <li>اللغة: عربي (افتراضي) وإنجليزي. <code>users.locale</code> = <code>ar|en</code> ويُحفظ من زر «EN / ع» في الشريط العلوي. السيرفر يضبط <code>&lt;html lang dir&gt;</code>، والنصوص من <code>lang/ar.json</code> و<code>lang/en.json</code> عبر مفاتيح (react-i18next أو useT). التخطيط كله بخصائص منطقية (<code>inline-start/end</code>) فيعمل في الاتجاهين. رسائل العميل (واتساب/SMS) والفاتورة بلغة العميل <code>customers.locale</code>، والفاتورة الضريبية ثنائية اللغة. ملف <code>assets/i18n.js</code> هنا للمعاينة فقط: يترجم النص المعروض في المتصفح، ولا يُنقل كما هو.</li>
+ </ul></div></section>
+
+ <section class="card" id="erd"><div class="ch"><h2>قاعدة البيانات</h2><span class="small muted">كل الجداول فيها id, tenant_id, created_at, updated_at ما لم يُذكر غير ذلك</span></div><div class="tbl-wrap"><table>
+  <thead><tr><th>الجدول</th><th>الأعمدة الأساسية</th><th>العلاقات</th></tr></thead><tbody>
+   <tr><td><b>tenants</b></td><td><code>name, name_en, slug, vat_number, cr_number, moh_license, brand_color, logo_path, status, trial_ends_at</code></td><td>root</td></tr>
+   <tr><td><b>plans / subscriptions</b></td><td><code>name, price, per_branch, branch_limit, user_limit, features JSON</code> / <code>plan_id, status, renews_at, payment_method_ref</code></td><td>tenant 1–1 subscription</td></tr>
+   <tr><td><b>branches</b></td><td><code>code, name, phone, building_no, street, district, city, postal_code, additional_no, opening_hours JSON</code></td><td>tenant 1–n</td></tr>
+   <tr><td><b>users</b> + <b>branch_user</b></td><td><code>name, phone, email, all_branches, is_active, last_login_at</code></td><td>roles (spatie)</td></tr>
+   <tr><td><b>customers</b></td><td><code>name, phone, national_id (encrypted), birth_date, gender, preferred_channel, is_business, vat_number, cr_number, address JSON, marketing_consent, health_data_consent, archived_at</code></td><td>unique (tenant_id, phone)</td></tr>
+   <tr><td><b>insurers</b> / <b>customer_insurances</b></td><td><code>name, nphies_payer_id</code> / <code>customer_id, insurer_id, policy_no, member_no, class, optical_cap, starts_at, expires_at</code></td><td>customer 1–n</td></tr>
+   <tr><td><b>prescriptions</b></td><td><code>customer_id, branch_id, examiner_id, appointment_id, type, od_*/os_* (sph, cyl, axis, add, prism, base, va), pd_far, pd_near, pd_od, pd_os, iop_*, cl_*, notes, status, examined_at</code></td><td>customer 1–n</td></tr>
+   <tr><td><b>appointments</b></td><td><code>branch_id, customer_id, examiner_id, type, starts_at, duration_min, status, order_id, reminder_sent_at</code></td><td></td></tr>
+   <tr><td><b>brands / products</b></td><td><code>sku, barcode, category, brand_id, name, attributes JSON, cost, price, vat_category, track_stock, made_to_order, min_stock, archived_at</code></td><td>unique (tenant_id, sku)</td></tr>
+   <tr><td><b>stock</b></td><td><code>branch_id, product_id, qty, avg_cost</code> (PK مركب، CHECK qty ≥ 0)</td><td></td></tr>
+   <tr><td><b>stock_movements</b></td><td><code>branch_id, product_id, qty, type, reference_type, reference_id, unit_cost, user_id</code></td><td>polymorphic ref</td></tr>
+   <tr><td><b>suppliers / stock_receipts (+items)</b></td><td><code>supplier_id, branch_id, supplier_invoice_no, received_by</code></td><td></td></tr>
+   <tr><td><b>transfers (+items)</b></td><td><code>number, from_branch_id, to_branch_id, status, sent_at, received_at</code></td><td></td></tr>
+   <tr><td><b>labs</b></td><td><code>name, phone, email, is_internal</code></td><td></td></tr>
+   <tr><td><b>orders</b> + <b>order_items</b> + <b>order_events</b></td><td><code>number, branch_id, customer_id, invoice_id, lab_id, lab_ref, prescription_snapshot JSON, seg_height, lab_note, stage, due_at, total, deposit, insurance_share, notified_at, delivered_at</code></td><td>invoice 1–1</td></tr>
+   <tr><td><b>invoices</b></td><td><code>number, uuid, branch_id, customer_id, order_id, type (sale|credit|debit), subtype (simplified|standard), original_invoice_id, return_reason, gross, discount, taxable, vat, total, insurance_share, paid, payment_status, seller_snapshot JSON, buyer_snapshot JSON, zatca_status, issued_at, cashier_id</code></td><td>immutable</td></tr>
+   <tr><td><b>invoice_lines</b></td><td><code>invoice_id, product_id, name, qty, unit_price, discount, taxable, vat_category, vat_rate, vat, total, returned_qty</code></td><td></td></tr>
+   <tr><td><b>payments</b></td><td><code>invoice_id, method (cash|mada|card|transfer|insurance), amount (+/-), reference, user_id</code></td><td>invoice 1–n</td></tr>
+   <tr><td><b>claims</b></td><td><code>number, invoice_id, customer_id, insurer_id, type, amount, approved_amount, status, gateway_ref, rejection_reason, response JSON</code></td><td></td></tr>
+   <tr><td><b>zatca_units</b></td><td><code>branch_id, environment, serial, invoice_types, private_key_enc, certificate, csid_token_enc, csid_secret_enc, cert_expires_at, last_icv, last_hash, status</code></td><td>branch 1–n</td></tr>
+   <tr><td><b>zatca_documents</b></td><td><code>invoice_id, unit_id, uuid, icv, pih, hash, qr, xml_path, status, attempts, last_error_code, warnings JSON, reported_at</code></td><td>invoice 1–1</td></tr>
+   <tr><td><b>sequences</b></td><td><code>branch_id, type, next_value</code> (قفل عند الحجز)</td><td></td></tr>
+   <tr><td><b>notifications_log</b></td><td><code>customer_id, channel, template, payload, status, provider_ref, sent_at</code></td><td></td></tr>
+   <tr><td><b>audit_logs</b></td><td><code>user_id, action, subject_type, subject_id, before JSON, after JSON, ip</code></td><td></td></tr>
+  </tbody></table></div></section>
+
+ <section class="card" id="enums"><div class="ch"><h2>الحالات (Enums)</h2></div><div class="tbl-wrap"><table><tbody>
+  <tr><td style="width:200px"><code>OrderStage</code></td><td><code>new → lab → qc → ready → delivered</code> · <code>cancelled</code></td></tr>
+  <tr><td><code>AppointmentStatus</code></td><td><code>booked · arrived · done · noshow · cancelled</code></td></tr>
+  <tr><td><code>InvoiceType / Subtype</code></td><td><code>sale (388) · credit (381) · debit (383)</code> / <code>simplified (02xxxxx) · standard (01xxxxx)</code></td></tr>
+  <tr><td><code>PaymentStatus</code></td><td><code>paid · partial · credit · refunded</code></td></tr>
+  <tr><td><code>ZatcaStatus</code></td><td><code>not_linked · queued · reported · reported_with_warnings · cleared · rejected · simulation</code></td></tr>
+  <tr><td><code>ClaimStatus</code></td><td><code>draft · submitted · approved · partially_approved · rejected · paid</code></td></tr>
+  <tr><td><code>StockMovementType</code></td><td><code>opening · sale · return · receipt · transfer_out · transfer_in · adjustment · count · write_off</code></td></tr>
+  <tr><td><code>TransferStatus</code></td><td><code>in_transit · received · discrepancy · cancelled</code></td></tr>
+  <tr><td><code>VatCategory</code></td><td><code>S (15%) · Z (0%) · E (معفى)</code></td></tr>
+ </tbody></table></div></section>
+
+ <section class="card" id="perms"><div class="ch"><h2>الصلاحيات</h2></div><div class="cb"><pre>dashboard.view
+sales.create          sales.discount_override     returns.create      invoices.view   invoices.view_all   invoices.debit_note
+orders.view           orders.update_stage
+appointments.view     appointments.manage
+customers.view        customers.manage            customers.view_pii
+prescriptions.view    prescriptions.create
+inventory.view        inventory.manage            inventory.view_cost   transfers.manage
+insurance.view        insurance.manage
+zatca.view            zatca.manage
+reports.view          reports.view_profit
+team.manage           settings.manage</pre></div></section>
+
+ <section class="card" id="money"><div class="ch"><h2>المال والضريبة</h2></div><div class="cb"><ul class="stack" style="margin:0;padding-inline-start:18px;gap:6px">
+  <li>الحساب في الخادم فقط (<code>App\Domain\Pricing\InvoiceCalculator</code>). الواجهة تعرض نسخة تقريبية وتأخذ الأرقام النهائية من الخادم.</li>
+  <li>الترتيب: إجمالي البنود ← توزيع الخصم على البنود بالتناسب (آخر بند يأخذ فرق التقريب) ← الضريبة لكل بند <code>round(taxable × rate)</code> ← المجاميع.</li>
+  <li>حصة التأمين ليست خصمًا: الفاتورة بكامل قيمتها، والحصة دفعة متوقعة من شركة التأمين.</li>
+  <li>العربون دفعة جزئية على نفس الفاتورة. التسليم يُضيف الدفعة المتبقية.</li>
+  <li>المرتجع بإشعار دائن يحسب من <code>taxable</code> البند (بعد الخصم) وليس من سعر الوحدة.</li>
+  <li>الإقرار الضريبي يُجمع من <code>invoice_lines</code> حسب <code>vat_category</code>.</li>
+ </ul></div></section>
+
+ <section class="card" id="jobs"><div class="ch"><h2>المهام الخلفية والجدولة</h2></div><div class="tbl-wrap"><table><tbody>
+  <tr><td style="width:240px"><code>ReportInvoiceToZatca</code></td><td>بعد كل فاتورة أو إشعار. queue: zatca. retries مع backoff 1، 5، 15، 60 دقيقة</td></tr>
+  <tr><td><code>OnboardEgsUnit</code></td><td>عند الربط. خطوات CSR ثم compliance ثم production</td></tr>
+  <tr><td><code>SendOrderReadyNotification</code></td><td>عند ready (إذا التفعيل التلقائي مفعّل)</td></tr>
+  <tr><td><code>schedule: appointments:remind</code></td><td>كل 15 دقيقة</td></tr>
+  <tr><td><code>schedule: zatca:deadline-check</code></td><td>كل ساعة: تنبيه لفواتير باقٍ على مهلتها أقل من 4 ساعات</td></tr>
+  <tr><td><code>schedule: zatca:cert-expiry</code></td><td>يوميًا: تنبيه عند 45 و14 و3 أيام قبل الانتهاء</td></tr>
+  <tr><td><code>schedule: customers:recall</code></td><td>أسبوعيًا: قائمة عملاء الفحص السنوي (إرسال يدوي أو تلقائي حسب الإعداد)</td></tr>
+  <tr><td><code>schedule: subscriptions:renew</code></td><td>يوميًا</td></tr>
+  <tr><td><code>schedule: backup</code></td><td>يوميًا 3:00 فجرًا: نسخة قاعدة البيانات خارج السيرفر، والاحتفاظ 30 يومًا</td></tr>
+ </tbody></table></div></section>
+
+ <section class="card" id="mvp"><div class="ch"><h2>مراحل التسليم المقترحة</h2></div><div class="tbl-wrap"><table>
+  <thead><tr><th>المرحلة</th><th>الشاشات</th><th>المدة</th></tr></thead><tbody>
+   <tr><td><b>1. الأساس</b></td><td>الدخول، والتسجيل، والإعدادات، والفروع، والفريق والصلاحيات، وعزل المحلات</td><td>2 أسبوع</td></tr>
+   <tr><td><b>2. البيع</b></td><td>الأصناف، والمخزون، والعملاء، ونقطة البيع، والفواتير، والطباعة</td><td>3 أسابيع</td></tr>
+   <tr><td><b>3. العيادة والمعمل</b></td><td>الفحص والوصفات، وطلبات النظارات، ومواعيد الفحص، وإشعارات واتساب</td><td>2 أسبوع</td></tr>
+   <tr><td><b>4. زاتكا والمرتجعات</b></td><td>الربط، والتوقيع، والطابور، والإشعارات الدائنة والمدينة</td><td>3 أسابيع</td></tr>
+   <tr><td><b>5. المالية والمنصة</b></td><td>التأمين، والتقارير، والتحويلات، ولوحة المنصة، والاشتراكات</td><td>2 أسبوع</td></tr>
+   <tr><td><b>6. الاختبار مع محل</b></td><td>تجربة حقيقية في فرع واحد على بيئة محاكاة زاتكا</td><td>2 أسبوع</td></tr>
+  </tbody></table></div><div class="cf"><span class="small muted">الإجمالي التقديري 14 أسبوعًا لمبرمجين اثنين (خلفية وواجهة)</span></div></section>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

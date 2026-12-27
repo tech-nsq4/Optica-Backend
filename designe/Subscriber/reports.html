@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>التقارير · OpticFlow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/i18n.js"></script>
+</head>
+<body data-page="reports">
+<div class="shell"><aside id="rail"></aside><main class="work"><header id="topbar"></header>
+<div class="page">
+ <div class="head"><div class="grow"><h1>التقارير</h1><p>كل الفروع · أكتوبر 2026</p></div>
+  <div class="seg"><button>اليوم</button><button>7 أيام</button><button class="on">الشهر</button><button>الربع</button><button>مخصص</button></div>
+  <button class="btn" data-toast="جارٍ تجهيز ملف Excel للمحاسب"><i data-i="download"></i> تصدير للمحاسب</button></div>
+
+ <div class="tabs" data-tabs="rep"><button class="on" data-tab="sales">المبيعات</button><button data-tab="vat">الإقرار الضريبي</button><button data-tab="staff">الموظفون</button><button data-tab="stock">المخزون</button></div>
+ <div data-tabset="rep">
+  <div class="stack-lg" data-panel="sales">
+   <div class="kpis"><div class="kpi"><span class="muted small">صافي المبيعات</span><span class="v">359,535</span><span class="d up">▲ 8% عن سبتمبر</span></div><div class="kpi"><span class="muted small">عدد الفواتير</span><span class="v">1,412</span><span class="d muted">38 إشعار دائن</span></div><div class="kpi"><span class="muted small">متوسط الفاتورة</span><span class="v">254.6</span></div><div class="kpi"><span class="muted small">نظارات طبية مُسلّمة</span><span class="v">318</span><span class="d muted">متوسط التنفيذ 2.6 يوم</span></div></div>
+   <div class="grid g2">
+    <section class="card" data-dev="SalesByCategory"><div class="ch"><h2>حسب الفئة</h2><span class="small muted">قبل الضريبة</span></div><div class="cb stack">
+     <div><div class="sum small"><span>عدسات طبية</span><b class="tnum">132,840 · 42%</b></div><div style="height:10px;background:var(--surface-2);border-radius:99px;margin-top:5px"><div style="width:100%;height:100%;background:var(--brand);border-radius:99px"></div></div></div>
+     <div><div class="sum small"><span>إطارات</span><b class="tnum">104,310 · 33%</b></div><div style="height:10px;background:var(--surface-2);border-radius:99px;margin-top:5px"><div style="width:79%;height:100%;background:var(--brand);border-radius:99px"></div></div></div>
+     <div><div class="sum small"><span>نظارات شمسية</span><b class="tnum">41,120 · 13%</b></div><div style="height:10px;background:var(--surface-2);border-radius:99px;margin-top:5px"><div style="width:31%;height:100%;background:var(--brand);border-radius:99px"></div></div></div>
+     <div><div class="sum small"><span>عدسات لاصقة</span><b class="tnum">28,460 · 9%</b></div><div style="height:10px;background:var(--surface-2);border-radius:99px;margin-top:5px"><div style="width:21%;height:100%;background:var(--brand);border-radius:99px"></div></div></div>
+     <div><div class="sum small"><span>إكسسوارات وخدمات</span><b class="tnum">6,909 · 3%</b></div><div style="height:10px;background:var(--surface-2);border-radius:99px;margin-top:5px"><div style="width:5%;height:100%;background:var(--brand);border-radius:99px"></div></div></div>
+    </div></section>
+    <section class="card"><div class="ch"><h2>الأكثر مبيعًا</h2></div><div class="tbl-wrap"><table><thead><tr><th>الصنف</th><th class="end">الكمية</th><th class="end">المبيعات</th><th class="end">هامش الربح</th></tr></thead><tbody>
+     <tr><td>Zeiss 1.67 BlueGuard</td><td class="end num">96</td><td class="end tnum">49,920</td><td class="end">50%</td></tr>
+     <tr><td>Essilor 1.56 مضادة للانعكاس</td><td class="end num">141</td><td class="end tnum">33,840</td><td class="end">54%</td></tr>
+     <tr><td>Varilux متعددة البؤر</td><td class="end num">21</td><td class="end tnum">30,450</td><td class="end">48%</td></tr>
+     <tr><td>Ray-Ban كلوب ماستر</td><td class="end num">38</td><td class="end tnum">26,220</td><td class="end">45%</td></tr>
+     <tr><td>Ray-Ban أفييتر</td><td class="end num">29</td><td class="end tnum">22,040</td><td class="end">41%</td></tr>
+    </tbody></table></div></section>
+   </div>
+  </div>
+
+  <div class="stack-lg" data-panel="vat" hidden>
+   <div class="note warn"><i data-i="alert"></i><div>هذا الملخص يغطي <b>المبيعات فقط</b>. ضريبة المشتريات (المدخلات) يضيفها المحاسب من فواتير الموردين.</div></div>
+   <section class="card" data-dev="VatReturnSummary"><div class="ch"><h2>ملخص ضريبة المخرجات · أكتوبر 2026</h2></div><div class="tbl-wrap"><table>
+    <thead><tr><th>البند (حسب نموذج الإقرار)</th><th class="end">المبلغ الخاضع</th><th class="end">التعديلات</th><th class="end">الضريبة</th></tr></thead><tbody>
+     <tr><td>1. المبيعات الخاضعة للنسبة الأساسية 15%</td><td class="end tnum">318,420.00</td><td class="end tnum">− 5,780.00</td><td class="end tnum">46,896.00</td></tr>
+     <tr><td>3. المبيعات المحلية الخاضعة للنسبة الصفرية</td><td class="end tnum">0.00</td><td class="end tnum">0.00</td><td class="end tnum">—</td></tr>
+     <tr><td>5. المبيعات المعفاة</td><td class="end tnum">0.00</td><td class="end tnum">0.00</td><td class="end tnum">—</td></tr>
+     <tr><td><b>6. إجمالي المبيعات</b></td><td class="end tnum"><b>318,420.00</b></td><td class="end tnum"><b>− 5,780.00</b></td><td class="end tnum"><b>46,896.00</b></td></tr>
+    </tbody></table></div></section>
+  </div>
+  <div data-panel="staff" hidden><section class="card"><div class="tbl-wrap"><table><thead><tr><th>الموظف</th><th>الفرع</th><th class="end">الفواتير</th><th class="end">المبيعات</th><th class="end">متوسط الخصم</th><th class="end">المرتجعات</th></tr></thead><tbody>
+   <tr><td>سلطان العمري</td><td>العليا</td><td class="end num">412</td><td class="end tnum">118,400</td><td class="end">4.1%</td><td class="end num">9</td></tr>
+   <tr><td>جود الفيفي</td><td>التحلية</td><td class="end num">355</td><td class="end tnum">96,210</td><td class="end">6.8%</td><td class="end num">12</td></tr>
+  </tbody></table></div></section></div>
+  <div data-panel="stock" hidden><div class="empty"><i data-i="box"></i><b>تقرير المخزون</b><span>الأصناف الراكدة، ودوران المخزون، وتقييمه في نهاية الفترة.</span></div></div>
+ </div>
+</div></main></div>
+
+<aside class="devnotes" aria-label="ملاحظات المطوّر">
+ <h2><i data-i="code"></i> التقارير</h2>
+ <pre>GET /reports/{tab}?from=&amp;to=&amp;branch=      → Inertia: Reports/Index
+GET /reports/export?type=accountant&amp;from=&amp;to=   (Excel: كل الفواتير والإشعارات بالبنود والضريبة)</pre>
+ <h3>الصلاحية</h3><p><code>reports.view</code>. الهامش والتكلفة <code>reports.view_profit</code>. تقرير الموظفين للمالك والمدير.</p>
+ <h3>قواعد</h3><ul>
+  <li>كل التجميعات من <code>invoice_lines</code> (وليس invoices) لتكون حسب الفئة والضريبة صحيحة.</li>
+  <li>الإشعارات الدائنة تُطرح في نفس الفترة التي صدرت فيها، وليس فترة الفاتورة الأصلية.</li>
+  <li>الإقرار: يعتمد <code>vat_category</code> لكل بند (S/Z/E). الأرقام تطابق ما أُبلغ لزاتكا.</li>
+  <li>للأداء: جدول ملخصات يومية <code>daily_sales_summary</code> يُحدَّث بـ Job عند كل فاتورة.</li>
+ </ul>
+</aside>
+<script src="assets/app.js"></script>
+</body>
+</html>

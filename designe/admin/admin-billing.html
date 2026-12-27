@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الاشتراكات والمدفوعات · OpticFlow Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="admin-billing" data-area="admin">
+<div class="shell"><aside id="rail"></aside><main class="work"><header id="topbar"></header>
+<div class="page">
+ <div class="head"><div class="grow"><h1>الاشتراكات والمدفوعات</h1><p>فواتير الاشتراك تصدرها المنصة باسم نسق وتُبلَّغ لزاتكا.</p></div><button class="btn" data-toast="جارٍ تجهيز ملف المحاسب"><i data-i="download"></i> تصدير للمحاسب</button></div>
+ <div class="kpis"><div class="kpi"><span class="muted small">محصّل نوفمبر</span><span class="v">4,584</span><span class="d muted">من 6,590 مستحق</span></div><div class="kpi"><span class="muted small">بانتظار التجديد</span><span class="v">1,719</span><span class="d muted">محلان · خلال 30 يومًا</span></div><div class="kpi"><span class="muted small">مدفوعات فاشلة</span><span class="v down">2</span></div><div class="kpi"><span class="muted small">أرصدة وخصومات ممنوحة</span><span class="v">150</span></div></div>
+ <div class="tabs" data-tabs="b"><button class="on" data-tab="inv">فواتير الاشتراك</button><button data-tab="fail">المدفوعات الفاشلة <span class="pill danger plain">2</span></button><button data-tab="cpn">الكوبونات</button></div>
+ <div data-tabset="b">
+  <section class="card" data-panel="inv"><div class="tbl-wrap"><table>
+   <thead><tr><th>الفاتورة</th><th>المحل</th><th>الفترة</th><th class="end">قبل الضريبة</th><th class="end">الإجمالي</th><th>الطريقة</th><th>الحالة</th></tr></thead><tbody>
+    <tr><td class="tag">SUB-2026-11-0001</td><td>عيون الخليج</td><td class="small">نوفمبر</td><td class="end tnum">2,790.00</td><td class="end tnum">3,208.50</td><td class="small">تحويل · عقد سنوي</td><td><span class="pill ok">مدفوعة</span></td></tr>
+    <tr><td class="tag">SUB-2026-11-0002</td><td>بصريات الأفق</td><td class="small">نوفمبر</td><td class="end tnum">1,196.00</td><td class="end tnum">1,375.40</td><td class="small">مدى •••• 9012</td><td><span class="pill ok">مدفوعة</span></td></tr>
+    <tr><td class="tag">SUB-2026-11-0005</td><td>لمسة نظر</td><td class="small">نوفمبر</td><td class="end tnum">249.00</td><td class="end tnum">286.35</td><td class="small">مدى •••• 3381</td><td data-st><span class="pill danger">فشل الخصم</span></td></tr>
+   </tbody></table></div></section>
+  <section class="card" data-panel="fail" hidden><div class="tbl-wrap"><table>
+   <thead><tr><th>المحل</th><th class="end">المبلغ</th><th>السبب</th><th>المحاولات</th><th>الحالة</th><th></th></tr></thead><tbody>
+    <tr><td><b>لمسة نظر</b></td><td class="end tnum">286.35</td><td class="small">رصيد غير كافٍ</td><td class="num">2 من 4</td><td data-st><span class="pill danger">متأخر 9 أيام</span></td><td class="end"><button class="btn sm" data-done="نجح الخصم" data-status="مدفوعة|ok" data-toast="نجحت إعادة محاولة الخصم">إعادة المحاولة</button> <button class="btn ghost sm" data-done="أُرسل الرابط" data-done-class="info" data-toast="أُرسل رابط دفع للمالك">رابط دفع</button></td></tr>
+    <tr><td><b>نظارات رؤية</b></td><td class="end tnum">687.70</td><td class="small">انتهت صلاحية البطاقة</td><td class="num">1 من 4</td><td data-st><span class="pill warn">بانتظار</span></td><td class="end"><button class="btn ghost sm" data-done="أُرسل الرابط" data-done-class="info" data-toast="طُلب من المالك تحديث البطاقة">طلب تحديث البطاقة</button></td></tr>
+   </tbody></table></div><div class="cf small muted">سياسة التحصيل: محاولة يوميًا 4 أيام، ثم تنبيه، ثم بعد 14 يومًا يصبح الحساب للقراءة فقط.</div></section>
+  <section class="card" data-panel="cpn" hidden><div class="ch"><h2>الكوبونات</h2><button class="btn sm pri" data-open="m-cpn"><i data-i="plus"></i> كوبون جديد</button></div><div class="tbl-wrap"><table><thead><tr><th>الرمز</th><th>الخصم</th><th>الصلاحية</th><th class="end">الاستخدام</th></tr></thead><tbody id="cpnRows">
+   <tr><td class="tag">OPTIC2026</td><td>20% أول 3 أشهر</td><td class="small">حتى 31 ديسمبر</td><td class="end num">4 / 50</td></tr>
+   <tr><td class="tag">EXPO-RIYADH</td><td>شهر مجاني</td><td class="small">حتى 15 نوفمبر</td><td class="end num">2 / 20</td></tr>
+  </tbody></table></div></section>
+ </div>
+</div></main></div>
+<div class="ov" id="m-cpn" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="cp-t"><div class="mh"><h2 id="cp-t">كوبون جديد</h2><button class="btn ghost sm" data-close aria-label="إغلاق"><i data-i="x"></i></button></div>
+ <form class="mb" data-ok="أُنشئ الكوبون" action="#"><div class="form-grid"><div class="field"><label for="cp-c">الرمز <span class="req">*</span></label><input class="inp num" id="cp-c" required value="NASAQ15"><span class="help err" hidden>الرمز مطلوب</span></div><div class="field"><label for="cp-v">الخصم</label><div class="inp-group"><input class="inp num" id="cp-v" value="15"><span class="addon">%</span></div></div><div class="field"><label for="cp-m">لمدة</label><select class="inp" id="cp-m"><option>أول شهر</option><option>أول 3 أشهر</option><option>دائم</option></select></div><div class="field"><label for="cp-l">حد الاستخدام</label><input class="inp num" id="cp-l" value="30"></div></div>
+  <div class="mf" style="padding:0;border:0"><button type="button" class="btn" data-close>إلغاء</button><button class="btn pri" type="submit">إنشاء</button></div></form></div></div>
+<aside class="devnotes" aria-label="ملاحظات المطوّر"><h2><i data-i="code"></i> الاشتراكات</h2><pre>GET  /admin/billing?tab=invoices|failed|coupons
+POST /admin/billing/{invoice}/retry · /payment-link
+POST /admin/coupons</pre><ul><li>بوابة الدفع: Moyasar أو Tap (مدى، وApple Pay، وتوكنة البطاقة للتجديد التلقائي).</li><li>فواتير الاشتراك فواتير ضريبية من نسق (البائع)، تُبلَّغ لزاتكا بنفس محرّك الفوترة.</li><li>Dunning: Job يومي <code>subscriptions:collect</code>.</li></ul></aside>
+<script src="assets/app.js"></script>
+</body>
+</html>

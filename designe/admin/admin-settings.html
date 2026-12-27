@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>إعدادات المنصة · OpticFlow Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="admin-settings" data-area="admin">
+<div class="shell"><aside id="rail"></aside><main class="work"><header id="topbar"></header>
+<div class="page">
+ <div class="head"><div class="grow"><h1>إعدادات المنصة</h1><p>تنطبق على كل المحلات. كل تعديل هنا يُسجَّل.</p></div></div>
+ <div class="tabs" data-tabs="s"><button class="on" data-tab="gen">عام</button><button data-tab="prov">مزوّدو الخدمة</button><button data-tab="ref">القوائم المرجعية</button><button data-tab="ann">إعلان للمحلات</button></div>
+ <div data-tabset="s">
+  <form class="card" data-panel="gen" data-ok="حُفظت الإعدادات العامة" action="#"><div class="cb">
+   <div class="form-section"><div><h3>الضريبة والعملة</h3><p>تغيير النسبة يسري على كل المحلات في التاريخ المحدد.</p></div><div class="form-grid g3"><div class="field"><label for="g-v">ضريبة القيمة المضافة</label><div class="inp-group"><input class="inp num" id="g-v" value="15"><span class="addon">%</span></div></div><div class="field"><label for="g-d">يسري من</label><input class="inp" type="date" id="g-d" value="2020-07-01"></div><div class="field"><label>العملة</label><input class="inp" value="ريال سعودي SAR" disabled></div></div></div>
+   <div class="form-section"><div><h3>بيانات نسق كبائع</h3><p>تظهر في فواتير الاشتراك.</p></div><div class="form-grid"><div class="field"><label for="g-n">الاسم</label><input class="inp" id="g-n" value="شركة نسق لتقنية المعلومات"></div><div class="field"><label for="g-t">الرقم الضريبي</label><input class="inp num" id="g-t" value="311000000000003"></div></div></div>
+   <div class="form-section"><div><h3>الأمان</h3></div><div class="stack"><label class="check"><input type="checkbox" checked> إلزام التحقق الثنائي لمالكي المحلات</label><label class="check"><input type="checkbox"> إلزام التحقق الثنائي لكل موظفي المحلات</label><div class="form-grid"><div class="field"><label for="g-pw">أقل طول لكلمة المرور</label><input class="inp num" id="g-pw" value="8"></div><div class="field"><label for="g-lk">قفل بعد محاولات خاطئة</label><input class="inp num" id="g-lk" value="5"></div></div></div></div>
+  </div><div class="cf"><span></span><button class="btn pri" type="submit">حفظ</button></div></form>
+
+  <form class="card" data-panel="prov" hidden data-ok="حُفظت إعدادات المزوّدين" action="#"><div class="cb">
+   <div class="form-section"><div><h3>الرسائل النصية</h3></div><div class="form-grid"><div class="field"><label for="p-s">المزوّد</label><select class="inp" id="p-s"><option>Unifonic</option><option>Taqnyat</option></select></div><div class="field"><label for="p-sk">مفتاح API</label><input class="inp num" id="p-sk" value="••••••••••••3f9a" disabled><span class="help">المفاتيح في ملف البيئة على السيرفر ولا تُعرض هنا</span></div><div class="field"><label for="p-sid">اسم المرسل</label><input class="inp num" id="p-sid" value="OpticFlow"></div></div></div>
+   <div class="form-section"><div><h3>واتساب للأعمال</h3></div><div class="form-grid"><div class="field"><label for="p-w">المزوّد</label><select class="inp" id="p-w"><option>360dialog</option><option>Twilio</option></select></div><div class="field"><label>الحالة</label><div><span class="pill ok">متصل</span></div></div></div></div>
+   <div class="form-section"><div><h3>الدفع</h3></div><div class="form-grid"><div class="field"><label for="p-p">بوابة الدفع</label><select class="inp" id="p-p"><option>Moyasar</option><option>Tap</option></select></div><div class="field"><label>الحالة</label><div><span class="pill ok">الإنتاج</span></div></div></div></div>
+   <div class="form-section"><div><h3>التأمين (نفيس)</h3><p>عبر مزوّد ربط معتمد لباقة المؤسسات.</p></div><div class="form-grid"><div class="field"><label for="p-n">المزوّد</label><select class="inp" id="p-n"><option>لم يُحدد بعد</option></select></div></div></div>
+  </div><div class="cf"><span></span><button class="btn pri" type="submit">حفظ</button></div></form>
+
+  <section class="grid g2" data-panel="ref" hidden>
+   <section class="card"><div class="ch"><h2>شركات التأمين</h2><button class="btn sm" data-open="m-ins"><i data-i="plus"></i> إضافة</button></div><div class="list" id="insList"><div class="li"><span class="grow">بوبا العربية</span><span class="tag">INS-BUPA</span></div><div class="li"><span class="grow">التعاونية</span><span class="tag">INS-TAWN</span></div><div class="li"><span class="grow">ميدغلف</span><span class="tag">INS-MDGF</span></div><div class="li"><span class="grow">الراجحي تكافل</span><span class="tag">INS-RJHT</span></div></div></section>
+   <section class="card"><div class="ch"><h2>الماركات والمعامل الشائعة</h2></div><div class="cb small muted">قائمة مقترحة تظهر للمحلات عند إضافة صنف أو معمل، ويستطيع كل محل إضافة ما يخصه. تضم 214 ماركة إطارات، و18 ماركة عدسات، و9 معامل.</div></section>
+  </section>
+
+  <form class="card" data-panel="ann" hidden data-ok="نُشر الإعلان لكل المحلات" action="#"><div class="cb stack">
+   <div class="field"><label for="a-t">نص الإعلان</label><textarea class="inp" id="a-t" rows="3" required>صيانة مجدولة ليلة الجمعة 7 نوفمبر من 2:00 إلى 3:00 فجرًا. البيع بدون إنترنت متاح خلالها.</textarea><span class="help err" hidden>النص مطلوب</span></div>
+   <div class="form-grid g3"><div class="field"><label for="a-k">النوع</label><select class="inp" id="a-k"><option>معلومة</option><option>تحذير</option><option>ميزة جديدة</option></select></div><div class="field"><label for="a-f">من</label><input class="inp" type="date" id="a-f" value="2026-11-04"></div><div class="field"><label for="a-u">إلى</label><input class="inp" type="date" id="a-u" value="2026-11-08"></div></div>
+   <div class="note"><i data-i="info"></i><div>يظهر كشريط أعلى لوحة التحكم لكل المحلات، ويمكن للمستخدم إخفاؤه.</div></div>
+  </div><div class="cf"><span></span><button class="btn pri" type="submit">نشر</button></div></form>
+ </div>
+</div></main></div>
+<div class="ov" id="m-ins" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="in-t"><div class="mh"><h2 id="in-t">شركة تأمين</h2><button class="btn ghost sm" data-close aria-label="إغلاق"><i data-i="x"></i></button></div>
+ <form class="mb" id="insForm" data-custom action="#"><div class="form-grid"><div class="field"><label for="in-n">الاسم</label><input class="inp" id="in-n" value="ولاء للتأمين"></div><div class="field"><label for="in-c">رمز نفيس</label><input class="inp num" id="in-c" value="INS-WALA"></div></div><div class="mf" style="padding:0;border:0"><button type="button" class="btn" data-close>إلغاء</button><button class="btn pri" type="submit">إضافة</button></div></form></div></div>
+<aside class="devnotes" aria-label="ملاحظات المطوّر"><h2><i data-i="code"></i> إعدادات المنصة</h2><pre>platform_settings (key/value JSON) · insurers · reference_brands · reference_labs · announcements</pre><ul><li>المفاتيح السرية في <code>.env</code> فقط، والواجهة تعرض آخر 4 أحرف.</li><li>نسبة الضريبة بجدول تاريخي (<code>vat_rates: rate, effective_from</code>) لتبقى الفواتير القديمة صحيحة.</li></ul></aside>
+<script src="assets/app.js"></script>
+<script>document.getElementById('insForm').addEventListener('submit',()=>{const n=document.getElementById('in-n').value.trim(),c=document.getElementById('in-c').value.trim();if(!n)return;document.getElementById('insList').insertAdjacentHTML('beforeend',`<div class="li"><span class="grow">${n}</span><span class="tag">${c}</span></div>`);document.getElementById('m-ins').hidden=true;toast('أُضيفت '+n+' وتظهر لكل المحلات')});</script>
+</body>
+</html>

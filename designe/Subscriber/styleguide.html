@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>دليل المكوّنات · OpticFlow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/i18n.js"></script>
+<style>.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.swatches div{border:1px solid var(--line);border-radius:var(--r-sm);overflow:hidden;background:var(--surface)}.swatches i{display:block;height:54px}.swatches span{display:block;padding:6px 8px;font-family:var(--f-mono);font-size:.72rem;direction:ltr;text-align:left}
+.demo{display:flex;gap:10px;flex-wrap:wrap;align-items:center}</style>
+</head>
+<body data-page="styleguide">
+<div class="page" style="margin-inline:auto;max-width:1100px">
+ <nav class="crumbs"><a href="dev-index.html">فهرس الشاشات للمطوّر</a><span>/</span><span>دليل المكوّنات</span></nav>
+ <div class="head"><div class="grow"><h1>دليل المكوّنات</h1><p>كل مكوّن هنا يصبح مكوّن React واحدًا. المصدر الوحيد للألوان والمقاسات هو <span class="tag">assets/app.css</span>. يدعم الوضع الداكن تلقائيًا.</p></div></div>
+
+ <section class="card"><div class="ch"><h2>الألوان (Tokens)</h2><span class="small muted">--brand يتغير لكل محل</span></div><div class="cb swatches">
+  <div><i style="background:var(--brand)"></i><span>--brand</span></div><div><i style="background:var(--bg)"></i><span>--bg</span></div><div><i style="background:var(--surface)"></i><span>--surface</span></div><div><i style="background:var(--surface-2)"></i><span>--surface-2</span></div><div><i style="background:var(--line)"></i><span>--line</span></div><div><i style="background:var(--fg)"></i><span>--fg</span></div><div><i style="background:var(--muted)"></i><span>--muted</span></div><div><i style="background:var(--ok)"></i><span>--ok</span></div><div><i style="background:var(--warn)"></i><span>--warn</span></div><div><i style="background:var(--danger)"></i><span>--danger</span></div><div><i style="background:var(--info)"></i><span>--info</span></div>
+ </div></section>
+
+ <section class="card"><div class="ch"><h2>الخطوط</h2></div><div class="cb stack">
+  <div class="demo"><h1>عنوان الصفحة 1.5rem</h1><span class="tag">Readex Pro 600</span></div>
+  <div class="demo"><h2>عنوان قسم 1.06rem</h2><span class="tag">Readex Pro 600</span></div>
+  <div class="demo"><p>نص أساسي 14px لقراءة مريحة في الجداول والنماذج.</p><span class="tag">IBM Plex Sans Arabic 400</span></div>
+  <div class="demo"><span class="num">INV-B1-000232 · −2.25 · 1,963.17</span><span class="tag">IBM Plex Mono · أرقام وأكواد · LTR دائمًا</span></div>
+ </div></section>
+
+ <section class="card"><div class="ch"><h2>الأزرار · Button</h2></div><div class="cb stack">
+  <div class="demo"><button class="btn pri" data-toast="مثال: هذا الزر يعمل">أساسي</button><button class="btn" data-toast="مثال: هذا الزر يعمل">ثانوي</button><button class="btn ghost" data-toast="مثال: هذا الزر يعمل">شفاف</button><button class="btn danger" data-toast="مثال: هذا الزر يعمل">خطِر</button><button class="btn danger solid" data-toast="مثال: هذا الزر يعمل">حذف نهائي</button><button class="btn" disabled>معطّل</button><button class="btn pri is-loading" data-toast="مثال: هذا الزر يعمل">جارٍ الحفظ</button></div>
+  <div class="demo"><button class="btn pri sm" data-toast="مثال: هذا الزر يعمل">صغير</button><button class="btn pri" data-toast="مثال: هذا الزر يعمل">عادي</button><button class="btn pri lg" data-toast="مثال: هذا الزر يعمل">كبير (الدفع)</button><button class="btn" data-toast="مثال: هذا الزر يعمل"><i data-i="plus"></i> مع أيقونة</button></div>
+  <p class="small muted">زر أساسي واحد لكل منطقة. نص الزر يقول ما سيحدث: «تحصيل وإصدار الفاتورة» وليس «موافق».</p>
+ </div></section>
+
+ <section class="card"><div class="ch"><h2>الحقول · Field</h2></div><div class="cb form-grid">
+  <div class="field"><label for="d1">عادي <span class="req">*</span></label><input class="inp" id="d1" placeholder="نص توضيحي"><span class="help">نص مساعد تحت الحقل</span></div>
+  <div class="field"><label for="d2">خطأ</label><input class="inp is-invalid" id="d2" value="0512"><span class="help err">يبدأ بـ 05 ويتكون من 10 أرقام</span></div>
+  <div class="field"><label for="d3">مع وحدة</label><div class="inp-group"><input class="inp num" id="d3" value="185"><span class="addon">ر.س</span></div></div>
+  <div class="field"><label for="d4">معطّل</label><input class="inp" id="d4" value="15%" disabled></div>
+  <div class="field"><label for="d5">قائمة</label><select class="inp" id="d5"><option>بوبا العربية</option></select></div>
+  <div class="field"><label>اختيار من خيارات</label><div class="seg"><button class="on">بعيد</button><button>قراءة</button><button>متعدد البؤر</button></div></div>
+  <div class="stack"><label class="check"><input type="checkbox" checked> مربع اختيار</label><label class="toggle"><input type="checkbox" checked><span class="sw"></span>مفتاح تشغيل</label></div>
+  <div class="chips"><button class="chip on">الكل</button><button class="chip">إطارات</button><button class="chip">عدسات</button></div>
+ </div></section>
+
+ <section class="card"><div class="ch"><h2>الحالات · Badge</h2></div><div class="cb demo">
+  <span class="pill ok">مُبلّغ</span><span class="pill warn">بانتظار</span><span class="pill danger">مرفوض</span><span class="pill info">محجوز</span><span class="pill brand">الأحدث</span><span class="pill">غير مربوط</span><span class="pill plain">بدون نقطة</span><span class="tag">INV-B1-000232</span><kbd>F9</kbd>
+  <p class="small muted" style="width:100%">اللون يعني الحالة دائمًا: أخضر = تم، كهرماني = ينتظر، أحمر = مشكلة، أزرق = معلومة. لون المحل لا يُستخدم للحالات.</p>
+ </div></section>
+
+ <section class="card"><div class="ch"><h2>الوصفة · RxCard</h2><span class="small muted">مكوّن خاص بالبصريات يتكرر في 6 شاشات</span></div><div class="cb grid g2">
+  <div class="rx"><div class="tbl-wrap"><table><thead><tr><th></th><th>SPH</th><th>CYL</th><th>AXIS</th><th>ADD</th><th>VA</th></tr></thead><tbody><tr><td>OD</td><td class="num">+1.50</td><td class="num">−0.50</td><td class="num">85°</td><td class="num">+2.00</td><td class="num">6/6</td></tr><tr><td>OS</td><td class="num">+1.75</td><td class="num">−0.75</td><td class="num">95°</td><td class="num">+2.00</td><td class="num">6/6</td></tr></tbody></table></div><div class="meta"><span>PD 66 mm</span><span>متعدد البؤر</span></div></div>
+  <ul class="small" style="margin:0;padding-inline-start:18px"><li>الإشارة صريحة دائمًا (+ أو −) ومنزلتان عشريتان.</li><li>OD = العين اليمنى، OS = اليسرى. يُكتبان بالإنجليزية كما في العيادات.</li><li>القيمة الفارغة تظهر «—» وليس 0.</li><li>variant: <code>compact</code> (بدون ADD وVA) في نقطة البيع.</li></ul>
+ </div></section>
+
+ <section class="card"><div class="ch"><h2>التنبيهات والحالات الفارغة</h2></div><div class="cb stack">
+  <div class="note"><i data-i="info"></i><div>معلومة: يُرسل الطلب لمزوّد الربط ويعود الرد خلال ثوانٍ.</div></div>
+  <div class="note warn"><i data-i="alert"></i><div>تحذير: شهادة الفرع تنتهي بعد 38 يومًا.</div></div>
+  <div class="note danger"><i data-i="alert"></i><div>خطأ: رفضت زاتكا الفاتورة. <a href="zatca.html">عرض السبب</a></div></div>
+  <div class="note ok"><i data-i="check"></i><div>نجاح: تم ربط الفرع.</div></div>
+  <div class="card"><div class="empty"><i data-i="receipt"></i><b>لا توجد فواتير بعد</b><span class="small">أول عملية بيع ستظهر هنا.</span><a class="btn pri sm" href="pos.html">فتح نقطة البيع</a></div></div>
+  <div class="card cb stack"><div class="sk" style="width:40%"></div><div class="sk"></div><div class="sk" style="width:70%"></div><span class="small muted">Skeleton أثناء التحميل</span></div>
+ </div></section>
+
+ <section class="card"><div class="ch"><h2>مراحل وسجل · Stepper / Timeline</h2></div><div class="cb grid g2">
+  <div class="stepper"><span class="done">طلب جديد</span><span class="done">في المعمل</span><span class="now">الجودة</span><span>جاهزة</span></div>
+  <div class="timeline"><div class="tl now"><span class="dot"></span><div><b class="small">الجودة والتركيب</b><div class="xs muted">اليوم 09:15</div></div></div><div class="tl done"><span class="dot">✓</span><div><b class="small">في المعمل</b><div class="xs muted">1 نوفمبر</div></div></div></div>
+ </div></section>
+
+ <section class="card"><div class="ch"><h2>نافذة · Modal</h2></div><div class="cb demo"><button class="btn" data-open="m-demo">فتح نافذة تجريبية</button><span class="small muted">تُغلق بـ Esc أو بالضغط خارجها. التركيز ينتقل لأول حقل.</span></div></section>
+</div>
+
+<div class="ov" id="m-demo" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="md-t"><div class="mh"><h2 id="md-t">عنوان النافذة</h2><button class="btn ghost sm" data-close aria-label="إغلاق"><i data-i="x"></i></button></div><div class="mb"><div class="field"><label for="md-i">حقل</label><input class="inp" id="md-i"></div></div><div class="mf"><button class="btn" data-close>إلغاء</button><button class="btn pri" data-close data-toast="تم">تأكيد</button></div></div></div>
+<script src="assets/app.js"></script>
+</body>
+</html>
