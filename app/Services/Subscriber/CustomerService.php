@@ -87,7 +87,18 @@ class CustomerService
     {
         $this->assertOwns($user, $customer);
 
-        return $customer->load(['currentInsurance.insurer', 'lastBranch', 'insurances.insurer']);
+        $customer->load(['currentInsurance.insurer', 'lastBranch', 'insurances.insurer']);
+        $customer->loadCount('prescriptions');
+
+        $lastExam = $customer->prescriptions()
+            ->orderByDesc('examined_at')
+            ->orderByDesc('id')
+            ->first();
+
+        $customer->setAttribute('last_exam_at', $lastExam?->examined_at);
+        $customer->setAttribute('visits_count', (int) $customer->prescriptions_count);
+
+        return $customer;
     }
 
     /**

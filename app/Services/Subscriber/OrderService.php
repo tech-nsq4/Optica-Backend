@@ -22,6 +22,7 @@ class OrderService
     public function __construct(
         private CustomerMessagingService $messagingService,
         private JournalPostingService $journalPostingService,
+        private AccountingPeriodGuard $accountingPeriodGuard,
     ) {}
 
     /**
@@ -60,12 +61,16 @@ class OrderService
             ->orderBy('id')
             ->get();
 
-        $delivered = (clone $base)
+        $deliveredQuery = (clone $base)
             ->where('stage', OrderStage::Delivered->value)
-            ->where('delivered_at', '>=', now()->subDays(7))
             ->orderByDesc('delivered_at')
-            ->orderByDesc('id')
-            ->get();
+            ->orderByDesc('id');
+
+        if (! filled($filters['customer_id'] ?? null)) {
+            $deliveredQuery->where('delivered_at', '>=', now()->subDays(7));
+        }
+
+        $delivered = $deliveredQuery->get();
 
         $columns = [];
         foreach (OrderStage::boardStages() as $stage) {
@@ -123,18 +128,19 @@ class OrderService
         $this->assertOwns($user, $order);
 
         $to = OrderStage::from((string) $data['stage']);
-        $from = $order->stage;
         $note = filled($data['note'] ?? null) ? (string) $data['note'] : null;
 
-        $this->assertTransitionAllowed($from, $to, $note);
-
-        if ($to === OrderStage::Delivered && $order->balanceDue() > 0) {
-            throw ValidationException::withMessages([
-                'stage' => ['Collect the remaining balance before marking the order as delivered.'],
-            ]);
-        }
-
         return DB::transaction(function () use ($user, $order, $to, $note, $data): Order {
+            $order = $this->lockOrder($order);
+
+            $this->assertTransitionAllowed($order->stage, $to, $note);
+
+            if ($to === OrderStage::Delivered && $order->balanceDue() > 0) {
+                throw ValidationException::withMessages([
+                    'stage' => ['Collect the remaining balance before marking the order as delivered.'],
+                ]);
+            }
+
             $order->stage = $to;
 
             if (array_key_exists('due_at', $data) && filled($data['due_at'])) {
@@ -163,25 +169,34 @@ class OrderService
         });
     }
 
-    public function notify(User $user, Order $order): Order
+    /**
+     * A written message goes out as is at any stage; without one the shop's "order ready" template is used.
+     */
+    public function notify(User $user, Order $order, ?string $message = null): Order
     {
         $this->assertOwns($user, $order);
 
-        if ($order->stage !== OrderStage::Ready) {
+        $hasMessage = filled($message);
+
+        if (! $hasMessage && $order->stage !== OrderStage::Ready) {
             throw ValidationException::withMessages([
                 'stage' => ['Only ready orders can notify the customer.'],
             ]);
         }
 
-        $result = $this->messagingService->notifyOrderReady($order);
+        $result = $hasMessage
+            ? $this->messagingService->sendOrderMessage($order, trim((string) $message))
+            : $this->messagingService->notifyOrderReady($order);
 
-        $order->forceFill(['notified_at' => now()])->save();
+        if ($order->stage === OrderStage::Ready) {
+            $order->forceFill(['notified_at' => now()])->save();
+        }
 
         OrderEvent::query()->create([
             'order_id' => $order->id,
-            'stage' => OrderStage::Ready,
+            'stage' => $order->stage,
             'user_id' => $user->id,
-            'note' => 'order_ready notified via '.$result['channel'],
+            'note' => ($hasMessage ? 'message sent via ' : 'order_ready notified via ').$result['channel'],
         ]);
 
         return $this->findForSubscriber($user, $order->fresh());
@@ -198,30 +213,37 @@ class OrderService
     {
         $this->assertOwns($user, $order);
 
-        if ($order->stage !== OrderStage::Ready) {
-            throw ValidationException::withMessages([
-                'stage' => ['Only ready orders can be delivered.'],
-            ]);
-        }
-
-        $balanceDue = $order->balanceDue();
         $paymentsInput = array_values($data['payments'] ?? []);
 
-        if ($balanceDue > 0 && $paymentsInput === []) {
-            throw ValidationException::withMessages([
-                'payments' => ['Payments are required to collect the remaining balance.'],
-            ]);
-        }
+        return DB::transaction(function () use ($user, $order, $data, $paymentsInput): Order {
+            $order = $this->lockOrder($order);
 
-        if ($balanceDue === 0 && $paymentsInput !== []) {
-            throw ValidationException::withMessages([
-                'payments' => ['No remaining balance to collect.'],
-            ]);
-        }
+            if ($order->stage !== OrderStage::Ready) {
+                throw ValidationException::withMessages([
+                    'stage' => ['Only ready orders can be delivered.'],
+                ]);
+            }
 
-        $captured = $this->assertDeliveryPayments($paymentsInput, $balanceDue);
+            $balanceDue = $order->balanceDue();
 
-        return DB::transaction(function () use ($user, $order, $data, $paymentsInput, $captured, $balanceDue): Order {
+            if ($balanceDue > 0 && $paymentsInput === []) {
+                throw ValidationException::withMessages([
+                    'payments' => ['Payments are required to collect the remaining balance.'],
+                ]);
+            }
+
+            if ($balanceDue === 0 && $paymentsInput !== []) {
+                throw ValidationException::withMessages([
+                    'payments' => ['No remaining balance to collect.'],
+                ]);
+            }
+
+            $captured = $this->assertDeliveryPayments($paymentsInput, $balanceDue);
+
+            if ($paymentsInput !== []) {
+                $this->accountingPeriodGuard->assertTodayOpen((int) $order->subscriber_id);
+            }
+
             $invoice = null;
 
             if ($order->invoice_id !== null) {
@@ -351,6 +373,13 @@ class OrderService
                 }
             }
 
+            if (in_array($method, [PaymentMethod::Tamara->value, PaymentMethod::Tabby->value], true)
+                && trim((string) ($payment['reference'] ?? '')) === '') {
+                throw ValidationException::withMessages([
+                    "payments.{$index}.reference" => ['The installment order number is required.'],
+                ]);
+            }
+
             $status = $payment['status'] ?? PaymentStatus::Captured->value;
             if ($status === PaymentStatus::Captured->value || $status === null) {
                 $total += $amount;
@@ -389,6 +418,10 @@ class OrderService
 
         if (filled($filters['branch_id'] ?? null)) {
             $query->where('branch_id', (int) $filters['branch_id']);
+        }
+
+        if (filled($filters['customer_id'] ?? null)) {
+            $query->where('customer_id', (int) $filters['customer_id']);
         }
 
         if (($filters['late'] ?? false) === true) {
@@ -442,6 +475,14 @@ class OrderService
         throw ValidationException::withMessages([
             'stage' => ['This stage transition is not allowed.'],
         ]);
+    }
+
+    /**
+     * Re-reads the order under a lock, so a second click waits and then sees the stage the first one left.
+     */
+    private function lockOrder(Order $order): Order
+    {
+        return Order::query()->whereKey($order->id)->lockForUpdate()->firstOrFail();
     }
 
     private function assertOwns(User $user, Order $order): void

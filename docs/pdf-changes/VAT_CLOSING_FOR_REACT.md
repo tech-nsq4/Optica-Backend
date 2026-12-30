@@ -125,7 +125,7 @@ Response `201`: `{ "vat_return": { ... } }`
 
 | الكود | الرسالة |
 |---|---|
-| 422 `errors.period_to` | `The VAT period has not ended yet.` (تاريخ في المستقبل) |
+| 422 `errors.period_to` | `The VAT period has not ended yet.` (النهارده أو تاريخ في المستقبل: آخر يوم في الفترة لازم يكون خلص بتوقيت الرياض) |
 | 422 `errors.period_to` | `VAT is already closed through 2026-12-31.` |
 | 422 `errors.period_to` | `There is no VAT balance to close.` |
 | 422 `errors.period_to` | `Accounting period is locked until ...` أو `Fiscal year 2026 is closed.` |

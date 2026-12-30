@@ -306,6 +306,34 @@ it('moves transfers through goods in transit and books the shortage', function (
     expectBalancedEntries();
 });
 
+it('values a transfer at the average cost of the sending branch without a phantom shortage', function (string $settle) {
+    $ctx = autoJournalContext();
+    Stock::query()->where('branch_id', $ctx['branch']->id)->where('product_id', $ctx['product']->id)->update(['avg_cost' => 24000]);
+
+    $transferId = $this->postJson('/api/v1/subscriber/transfers', [
+        'from_branch_id' => $ctx['branch']->id,
+        'to_branch_id' => $ctx['otherBranch']->id,
+        'items' => [['product_id' => $ctx['product']->id, 'qty' => 3]],
+    ])->assertCreated()->json('data.transfer.id');
+
+    expect(postedByCode('transfer', $transferId)['1160'])->toBe(-72000);
+
+    // A purchase that lands while the goods are on the road must not change what was sent.
+    Stock::query()->where('branch_id', $ctx['branch']->id)->where('product_id', $ctx['product']->id)->update(['avg_cost' => 30000]);
+    $ctx['product']->update(['cost' => 26000]);
+
+    $this->postJson('/api/v1/subscriber/transfers/'.$transferId.'/'.$settle, [
+        'items' => [['product_id' => $ctx['product']->id, 'received_qty' => 3]],
+    ])->assertOk();
+
+    expect(array_filter(postedByCode('transfer', $transferId)))->toBe([]);
+
+    if ($settle === 'receive') {
+        expect((int) Stock::query()->where('branch_id', $ctx['otherBranch']->id)->where('product_id', $ctx['product']->id)->value('avg_cost'))->toBe(24000);
+    }
+
+    expectBalancedEntries();
+})->with(['receive', 'cancel']);
 it('posts purchases, supplier payments and quick supply against capital', function () {
     $ctx = autoJournalContext();
     $supplier = Supplier::factory()->create(['subscriber_id' => $ctx['subscriber']->id]);

@@ -220,6 +220,31 @@ class SubscriberAuthService
         return $user->fresh(['subscriber', 'defaultBranch']) ?? $user;
     }
 
+    public function changePassword(User $user, string $currentPassword, string $password): User
+    {
+        if (! Hash::check($currentPassword, (string) $user->password)) {
+            throw ValidationException::withMessages([
+                'current_password' => ['The current password is incorrect.'],
+            ]);
+        }
+
+        $user->forceFill([
+            'password' => $password,
+            'must_change_password' => false,
+        ])->save();
+
+        $currentToken = $user->currentAccessToken();
+        $tokens = $user->tokens();
+
+        if ($currentToken !== null && isset($currentToken->id)) {
+            $tokens->where('id', '!=', $currentToken->id);
+        }
+
+        $tokens->delete();
+
+        return $user->fresh(['subscriber', 'defaultBranch', 'role.limits', 'permissionOverrides']) ?? $user;
+    }
+
     private function findUserForAuth(string $phone, ?string $slug): ?User
     {
         $query = User::query()

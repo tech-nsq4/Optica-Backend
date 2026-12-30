@@ -21,6 +21,7 @@ class StockReceiptService
         private SequenceService $sequenceService,
         private StockService $stockService,
         private JournalPostingService $journalPostingService,
+        private AccountingPeriodGuard $accountingPeriodGuard,
     ) {}
 
     /**
@@ -106,6 +107,7 @@ class StockReceiptService
         }
 
         $this->assertBranchOwned($subscriber, $branchId);
+        $this->accountingPeriodGuard->assertTodayOpen($subscriber->id);
 
         return DB::transaction(function () use ($user, $subscriber, $supplier, $branchId, $items, $data): StockReceipt {
             $number = $this->sequenceService->nextSubscriberNumber($subscriber->id, SequenceType::StockReceipt, $this->sequenceService->formatStockReceiptNumber(...), StockReceipt::class);

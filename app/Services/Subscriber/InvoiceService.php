@@ -2,6 +2,7 @@
 
 namespace App\Services\Subscriber;
 
+use App\Enums\Subscriber\InvoiceType;
 use App\Enums\Subscriber\ZatcaDocumentStatus;
 use App\Models\Subscriber\Invoice;
 use App\Models\Subscriber\Subscriber;
@@ -9,6 +10,7 @@ use App\Models\User;
 use App\Support\BusinessTime;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Validation\ValidationException;
 
 class InvoiceService
@@ -57,7 +59,9 @@ class InvoiceService
         if ($pageIds !== []) {
             $row = Invoice::query()
                 ->whereIn('id', $pageIds)
-                ->selectRaw('COALESCE(SUM(taxable), 0) as taxable_sum, COALESCE(SUM(vat), 0) as vat_sum, COALESCE(SUM(total), 0) as total_sum')
+                ->selectRaw('COALESCE(SUM(CASE WHEN type = ? THEN -taxable ELSE taxable END), 0) as taxable_sum', [InvoiceType::Credit->value])
+                ->selectRaw('COALESCE(SUM(CASE WHEN type = ? THEN -vat ELSE vat END), 0) as vat_sum', [InvoiceType::Credit->value])
+                ->selectRaw('COALESCE(SUM(CASE WHEN type = ? THEN -total ELSE total END), 0) as total_sum', [InvoiceType::Credit->value])
                 ->first();
 
             $totals = [
@@ -87,6 +91,20 @@ class InvoiceService
             'salesperson',
             'originalInvoice',
         ]);
+    }
+
+    /**
+     * @return Collection<int, Invoice>
+     */
+    public function creditNotes(User $user, Invoice $invoice): Collection
+    {
+        $this->assertOwns($user, $invoice);
+
+        return $invoice->creditNotes()
+            ->where('type', InvoiceType::Credit->value)
+            ->with(['customer', 'branch'])
+            ->orderByDesc('id')
+            ->get();
     }
 
     /**
@@ -140,6 +158,10 @@ class InvoiceService
 
         if (filled($filters['branch_id'] ?? null)) {
             $query->where('branch_id', (int) $filters['branch_id']);
+        }
+
+        if (filled($filters['customer_id'] ?? null)) {
+            $query->where('customer_id', (int) $filters['customer_id']);
         }
     }
 

@@ -16,6 +16,8 @@ class NotifyOrderRequest extends FormRequest
      */
     public function rules(): array
     {
-        return [];
+        return [
+            'message' => ['sometimes', 'nullable', 'string', 'max:1000'],
+        ];
     }
 }

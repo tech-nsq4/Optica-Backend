@@ -15,7 +15,10 @@ use Illuminate\Validation\ValidationException;
 
 class ExpenseService
 {
-    public function __construct(private JournalPostingService $journalPostingService) {}
+    public function __construct(
+        private JournalPostingService $journalPostingService,
+        private AccountingPeriodGuard $accountingPeriodGuard,
+    ) {}
 
     /**
      * @param  array{
@@ -98,6 +101,7 @@ class ExpenseService
         $subscriber = $this->subscriberOrFail($user);
         $branchId = (int) $data['branch_id'];
         $this->assertBranchOwned($subscriber, $branchId);
+        $this->accountingPeriodGuard->assertOpen($subscriber->id, (string) $data['expense_date'], 'expense_date');
 
         $amount = (int) $data['amount'];
         $tax = (int) ($data['tax'] ?? 0);
@@ -143,6 +147,11 @@ class ExpenseService
     {
         $subscriber = $this->subscriberOrFail($user);
         $this->assertOwns($user, $expense);
+        $this->accountingPeriodGuard->assertOpen($subscriber->id, $expense->expense_date->toDateString(), 'expense_date');
+
+        if (array_key_exists('expense_date', $data)) {
+            $this->accountingPeriodGuard->assertOpen($subscriber->id, (string) $data['expense_date'], 'expense_date');
+        }
 
         if (array_key_exists('branch_id', $data)) {
             $this->assertBranchOwned($subscriber, (int) $data['branch_id']);
@@ -194,6 +203,7 @@ class ExpenseService
     public function delete(User $user, Expense $expense): void
     {
         $this->assertOwns($user, $expense);
+        $this->accountingPeriodGuard->assertOpen((int) $expense->subscriber_id, $expense->expense_date->toDateString(), 'expense_date');
 
         DB::transaction(function () use ($user, $expense): void {
             $this->journalPostingService->reverse((int) $expense->subscriber_id, AutoJournalService::SOURCE_EXPENSE, (int) $expense->id, $user->id, 'حذف المصروف');
@@ -264,7 +274,7 @@ class ExpenseService
             ->all();
 
         return [
-            'locked_until' => '',
+            'locked_until' => $this->accountingPeriodGuard->lockedUntil($subscriber->id) ?? '',
             'total_net' => (int) ($totals->total_net ?? 0),
             'total_tax' => (int) ($totals->total_tax ?? 0),
             'total_gross' => (int) ($totals->total_gross ?? 0),

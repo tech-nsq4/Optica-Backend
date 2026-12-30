@@ -36,6 +36,15 @@ class DeliverOrderRequest extends FormRequest
 
     protected function prepareForValidation(): void
     {
+        if (is_array($this->input('payments'))) {
+            $this->merge([
+                'payments' => array_map(
+                    fn (mixed $payment): mixed => is_array($payment) ? PaymentMethod::withProviderMethod($payment) : $payment,
+                    $this->input('payments'),
+                ),
+            ]);
+        }
+
         if ($this->has('customer_checked')) {
             $this->merge([
                 'customer_checked' => filter_var(

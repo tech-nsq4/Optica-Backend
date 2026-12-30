@@ -58,6 +58,7 @@ class StoreSaleRequest extends FormRequest
             'lines.*.qty' => ['required', 'integer', 'min:1', 'max:1000'],
             'discount' => ['sometimes', 'integer', 'min:0'],
             'insurance_share' => ['sometimes', 'integer', 'min:0'],
+            'preauth_id' => ['sometimes', 'nullable', 'integer'],
             'order' => ['sometimes', 'nullable', 'array'],
             'order.lab_id' => [
                 'required_with:order',
@@ -98,5 +99,17 @@ class StoreSaleRequest extends FormRequest
             'payments.*.status' => ['sometimes', Rule::enum(PaymentStatus::class)],
             'payments.*.meta' => ['sometimes', 'nullable', 'array'],
         ];
+    }
+
+    protected function prepareForValidation(): void
+    {
+        if (is_array($this->input('payments'))) {
+            $this->merge([
+                'payments' => array_map(
+                    fn (mixed $payment): mixed => is_array($payment) ? PaymentMethod::withProviderMethod($payment) : $payment,
+                    $this->input('payments'),
+                ),
+            ]);
+        }
     }
 }

@@ -11,6 +11,7 @@ use App\Models\Subscriber\Product;
 use App\Models\Subscriber\StockMovement;
 use App\Models\Subscriber\Subscriber;
 use App\Models\User;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
@@ -20,7 +21,44 @@ class ProductService
         private StockService $stockService,
         private CategoryService $categoryService,
         private JournalPostingService $journalPostingService,
+        private AccountingPeriodGuard $accountingPeriodGuard,
     ) {}
+
+    /**
+     * @param  array<string, mixed>  $filters
+     * @return LengthAwarePaginator<int, Product>
+     */
+    public function list(User $user, array $filters): LengthAwarePaginator
+    {
+        $subscriber = $this->subscriberOrFail($user);
+
+        $query = Product::query()
+            ->with(['category', 'brand', 'stock'])
+            ->where('subscriber_id', $subscriber->id)
+            ->whereNull('archived_at')
+            ->where('is_active', true)
+            ->orderBy('name');
+
+        if (filled($filters['q'] ?? null)) {
+            $q = (string) $filters['q'];
+            $query->where(function ($builder) use ($q): void {
+                $builder->where('name', 'like', '%'.$q.'%')
+                    ->orWhere('sku', 'like', '%'.$q.'%')
+                    ->orWhere('barcode', 'like', '%'.$q.'%')
+                    ->orWhereHas('brand', fn ($brandQuery) => $brandQuery->where('name', 'like', '%'.$q.'%'));
+            });
+        }
+
+        if (filled($filters['category'] ?? null)) {
+            $query->where('category_id', (int) $filters['category']);
+        }
+
+        if (filled($filters['brand'] ?? null)) {
+            $query->where('brand_id', (int) $filters['brand']);
+        }
+
+        return $query->paginate(perPage: (int) ($filters['per_page'] ?? 100));
+    }
 
     public function show(User $user, Product $product): Product
     {
@@ -77,6 +115,7 @@ class ProductService
                     }
 
                     $this->assertBranchBelongs($subscriber, $branchId);
+                    $this->accountingPeriodGuard->assertTodayOpen($subscriber->id);
 
                     $this->stockService->move(
                         product: $product,
@@ -127,6 +166,7 @@ class ProductService
 
         $this->assertBranchBelongs($subscriber, $branchId, 'branch_id');
         $this->stockService->assertCostKnown($product, [$branchId], 'unit_cost');
+        $this->accountingPeriodGuard->assertTodayOpen($subscriber->id);
 
         DB::transaction(function () use ($user, $product, $branchId, $qty, $unitCost): void {
             $this->stockService->move(

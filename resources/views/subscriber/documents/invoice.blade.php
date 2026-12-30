@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="utf-8">
-    <title>فاتورة {{ $invoice->number }}</title>
+    <title>{{ $invoice->type->labelAr() }} {{ $invoice->number }}</title>
     <style>
         body { font-family: Tahoma, Arial, sans-serif; color: #111; margin: 24px; }
         h1 { font-size: 22px; margin: 0 0 4px; }
@@ -26,9 +26,9 @@
     </p>
 
     <p>
-        <strong>فاتورة:</strong> {{ $invoice->number }}<br>
-        <strong>النوع:</strong> {{ $invoice->type?->value ?? $invoice->type }}<br>
-        <strong>التاريخ:</strong> {{ optional($invoice->issued_at)->format('Y-m-d H:i') }}<br>
+        <strong>{{ $invoice->type->labelAr() }}:</strong> <bdi>{{ $invoice->number }}</bdi><br>
+        @if($invoice->originalInvoice) <strong>الفاتورة الأصلية:</strong> <bdi>{{ $invoice->originalInvoice->number }}</bdi><br> @endif
+        <strong>التاريخ:</strong> <bdi>{{ $issuedAt?->format('Y-m-d H:i') }}</bdi><br>
         <strong>العميل:</strong> {{ $customer?->name ?? '—' }}
         @if($customer?->phone) ({{ $customer->phone }}) @endif
     </p>
@@ -59,10 +59,19 @@
     </table>
 
     <table class="totals">
+        @if((int) $invoice->discount > 0)
+            <tr><td>الخصم</td><td>{{ number_format(((int) $invoice->discount) / 100, 2) }} ر.س</td></tr>
+        @endif
         <tr><td>الخاضع للضريبة</td><td>{{ number_format(((int) $invoice->taxable) / 100, 2) }} ر.س</td></tr>
         <tr><td>ضريبة القيمة المضافة</td><td>{{ number_format(((int) $invoice->vat) / 100, 2) }} ر.س</td></tr>
         <tr class="grand"><td>الإجمالي</td><td>{{ number_format(((int) $invoice->total) / 100, 2) }} ر.س</td></tr>
-        <tr><td>المدفوع</td><td>{{ number_format(((int) $invoice->paid) / 100, 2) }} ر.س</td></tr>
+        @if((int) $invoice->insurance_share > 0)
+            <tr><td>على التأمين</td><td>{{ number_format(((int) $invoice->insurance_share) / 100, 2) }} ر.س</td></tr>
+        @endif
+        <tr><td>{{ $isCredit ? 'المبلغ المردود' : 'المدفوع' }}</td><td>{{ number_format(((int) $invoice->paid) / 100, 2) }} ر.س</td></tr>
+        @if(! $isCredit && $invoice->balanceDue() > 0)
+            <tr><td>المتبقي</td><td>{{ number_format($invoice->balanceDue() / 100, 2) }} ر.س</td></tr>
+        @endif
     </table>
 </body>
 </html>

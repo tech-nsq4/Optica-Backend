@@ -22,4 +22,13 @@ class ResetPasswordRequest extends FormRequest
             'password' => ['required', 'string', 'confirmed', Password::min(8)->numbers()],
         ];
     }
+
+    protected function prepareForValidation(): void
+    {
+        if ($this->filled('reset_token') && ! $this->filled('token')) {
+            $this->merge([
+                'token' => $this->input('reset_token'),
+            ]);
+        }
+    }
 }

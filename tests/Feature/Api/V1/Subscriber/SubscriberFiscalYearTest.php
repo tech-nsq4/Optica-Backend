@@ -149,7 +149,7 @@ it('closes a fiscal year into retained earnings per branch and locks the year', 
         'category' => 'rent',
         'amount' => 1000,
         'method' => 'cash',
-    ])->assertStatus(422)->assertJsonValidationErrors('date');
+    ])->assertStatus(422)->assertJsonValidationErrors('expense_date');
     expect(Expense::query()->count())->toBe(0);
 
     $closingEntry = JournalEntry::query()->where('source_type', 'year_closing')->firstOrFail();

@@ -4,6 +4,7 @@ namespace App\Models\Subscriber;
 
 use App\Enums\Subscriber\TreasuryAccount;
 use App\Models\User;
+use App\Support\BusinessTime;
 use Database\Factories\Subscriber\PayrollRunFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -67,6 +68,16 @@ class PayrollRun extends Model
             $this->paid_at !== null => 'paid',
             default => 'accrued',
         };
+    }
+
+    /**
+     * Date of the accrual entry: the recording day when recorded before month end, otherwise the month end.
+     */
+    public function accrualDate(): string
+    {
+        return $this->commission_through !== null
+            ? $this->commission_through->copy()->timezone(BusinessTime::TIMEZONE)->toDateString()
+            : $this->period_to->toDateString();
     }
 
     /**

@@ -8,12 +8,14 @@ use App\Enums\Shared\SubscriptionStatus;
 use App\Models\Admin\Admin;
 use App\Models\Shared\Plan;
 use App\Models\Subscriber\Branch;
+use App\Models\Subscriber\NotificationLog;
 use App\Models\Subscriber\Subscriber;
 use App\Models\Subscriber\Subscription;
 use App\Models\User;
 use App\Services\Subscriber\LabService;
 use App\Services\Subscriber\LensOptionService;
 use App\Services\Subscriber\RoleService;
+use App\Services\Subscriber\SampleCatalogService;
 use App\Services\Subscriber\SettingsService;
 use App\Support\Admin\SubscriberLocationResolver;
 use Illuminate\Support\Carbon;
@@ -29,6 +31,7 @@ class CreateSubscriberAction
         private SettingsService $settingsService,
         private LabService $labService,
         private LensOptionService $lensOptionService,
+        private SampleCatalogService $sampleCatalogService,
     ) {}
 
     /**
@@ -114,7 +117,7 @@ class CreateSubscriberAction
                 ]);
             }
 
-            User::query()->create([
+            $owner = User::query()->create([
                 'subscriber_id' => $subscriber->id,
                 'name' => $data['owner_name'],
                 'phone' => $data['owner_phone'],
@@ -127,6 +130,24 @@ class CreateSubscriberAction
                 'must_change_password' => (bool) ($data['owner_must_change_password'] ?? true),
                 'is_active' => true,
             ]);
+
+            if ((bool) ($data['seed_sample_catalog'] ?? false)) {
+                $owner->setRelation('subscriber', $subscriber);
+                $this->sampleCatalogService->seed($owner, $branch);
+            }
+
+            if ((bool) ($data['send_welcome_message'] ?? false)) {
+                NotificationLog::query()->create([
+                    'subscriber_id' => $subscriber->id,
+                    'channel' => 'sms',
+                    'template' => 'owner_welcome',
+                    'payload' => [
+                        'phone' => $data['owner_phone'],
+                        'slug' => $slug,
+                    ],
+                    'status' => 'pending',
+                ]);
+            }
 
             return $subscriber->load(['subscription.plan', 'branches', 'users', 'cityLocation', 'area']);
         });
@@ -143,6 +164,7 @@ class CreateSubscriberAction
     private function resolveTrialEndsAt(string $startMode): ?Carbon
     {
         return match ($startMode) {
+            'trial_7' => now()->addDays(7),
             'trial_30' => now()->addDays(30),
             'paid' => null,
             default => now()->addDays(14),

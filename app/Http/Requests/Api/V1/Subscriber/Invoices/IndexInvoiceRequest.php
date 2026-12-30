@@ -26,6 +26,14 @@ class IndexInvoiceRequest extends FormRequest
             'zatca' => ['sometimes', 'nullable', 'string', Rule::in(['pending', 'reported', 'failed', 'issue'])],
             'from' => ['sometimes', 'nullable', 'date'],
             'to' => ['sometimes', 'nullable', 'date', 'after_or_equal:from'],
+            'customer_id' => [
+                'sometimes',
+                'nullable',
+                'integer',
+                Rule::exists('customers', 'id')->where(
+                    fn ($query) => $query->where('subscriber_id', $subscriberId)->whereNull('archived_at'),
+                ),
+            ],
             'branch_id' => [
                 'sometimes',
                 'nullable',

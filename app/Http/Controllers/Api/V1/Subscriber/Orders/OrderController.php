@@ -82,7 +82,7 @@ class OrderController extends Controller
         /** @var User $user */
         $user = $request->user();
 
-        $order = $this->orderService->notify($user, $order);
+        $order = $this->orderService->notify($user, $order, $request->validated('message'));
 
         return ApiResponse::success(
             'Customer notified successfully.',

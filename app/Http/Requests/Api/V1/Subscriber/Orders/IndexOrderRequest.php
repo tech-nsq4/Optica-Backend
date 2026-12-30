@@ -29,6 +29,14 @@ class IndexOrderRequest extends FormRequest
                     fn ($query) => $query->where('subscriber_id', $subscriberId)->whereNull('deleted_at'),
                 ),
             ],
+            'customer_id' => [
+                'sometimes',
+                'nullable',
+                'integer',
+                Rule::exists('customers', 'id')->where(
+                    fn ($query) => $query->where('subscriber_id', $subscriberId)->whereNull('archived_at'),
+                ),
+            ],
             'branch_id' => [
                 'sometimes',
                 'nullable',

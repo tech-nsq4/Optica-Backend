@@ -453,7 +453,7 @@ class JournalService
             ->get();
 
         $ops = $subscriber->auto_journal_started_at !== null
-            ? ['cash' => 0, 'bank' => 0, 'mada' => 0, 'card' => 0]
+            ? ['cash' => 0, 'bank' => 0, 'mada' => 0, 'card' => 0, 'providers' => 0]
             : $this->operationalClosings($user, $branchId, $asOf);
         $branchIds = $user->scopedBranchIds($branchId);
 
@@ -467,7 +467,7 @@ class JournalService
     }
 
     /**
-     * @param  array{cash: int, bank: int, mada: int, card: int}  $ops
+     * @param  array{cash: int, bank: int, mada: int, card: int, providers: int}  $ops
      */
     private function operationalForAccount(LedgerAccount $account, array $ops): int
     {
@@ -483,12 +483,15 @@ class JournalService
         if ($account->role === LedgerAccountRole::CardVisa) {
             return $ops['card'];
         }
+        if ($account->role === LedgerAccountRole::BnplReceivable) {
+            return $ops['providers'];
+        }
 
         return 0;
     }
 
     /**
-     * @return array{cash: int, bank: int, mada: int, card: int}
+     * @return array{cash: int, bank: int, mada: int, card: int, providers: int}
      */
     private function operationalClosings(User $user, ?int $branchId, string $asOf): array
     {
@@ -506,6 +509,7 @@ class JournalService
             'bank' => (int) ($summary['bank']['closing'] ?? 0),
             'mada' => array_sum(array_column($cards, 'mada')),
             'card' => array_sum(array_column($cards, 'card')),
+            'providers' => (int) ($summary['providers']['closing'] ?? 0),
         ];
     }
 

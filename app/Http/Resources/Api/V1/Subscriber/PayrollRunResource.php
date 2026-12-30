@@ -31,6 +31,7 @@ class PayrollRunResource extends JsonResource
             'month' => $this->month,
             'period_from' => $this->period_from?->toDateString(),
             'period_to' => $this->period_to?->toDateString(),
+            'accrual_date' => $this->accrualDate(),
             'commission_through' => $this->commission_through?->toIso8601String(),
             'status' => $this->status(),
             'total_salary' => (int) $this->total_salary,

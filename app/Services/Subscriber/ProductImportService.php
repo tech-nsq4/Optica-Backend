@@ -22,6 +22,7 @@ class ProductImportService
         private StockService $stockService,
         private CategoryService $categoryService,
         private JournalPostingService $journalPostingService,
+        private AccountingPeriodGuard $accountingPeriodGuard,
     ) {}
 
     /**
@@ -197,6 +198,8 @@ class ProductImportService
                         ->where('subscriber_id', $subscriber->id)
                         ->where('code', (string) $data['branch_code'])
                         ->firstOrFail();
+
+                    $this->accountingPeriodGuard->assertTodayOpen($subscriber->id);
 
                     if ((int) $data['cost'] > 0) {
                         $this->stockService->assertCostKnown($product, [(int) $branch->id], 'import');

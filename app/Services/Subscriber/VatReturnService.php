@@ -184,6 +184,11 @@ class VatReturnService
                 'paid_at' => ['The payment date must be on or after the end of the VAT period.'],
             ]);
         }
+        if ($paidAt > Carbon::now(self::TIMEZONE)->toDateString()) {
+            throw ValidationException::withMessages([
+                'paid_at' => ['The date cannot be in the future.'],
+            ]);
+        }
         $this->assertPostable($subscriber->id, $paidAt, 'paid_at');
 
         $account = TreasuryAccount::from($data['account']);
@@ -317,9 +322,12 @@ class VatReturnService
         return $balances;
     }
 
+    /**
+     * The last day must be over: anything posted later that day would fall into the next return.
+     */
     private function assertClosable(int $subscriberId, string $periodTo): void
     {
-        if ($periodTo > Carbon::now(self::TIMEZONE)->toDateString()) {
+        if ($periodTo >= Carbon::now(self::TIMEZONE)->toDateString()) {
             throw ValidationException::withMessages([
                 'period_to' => ['The VAT period has not ended yet.'],
             ]);

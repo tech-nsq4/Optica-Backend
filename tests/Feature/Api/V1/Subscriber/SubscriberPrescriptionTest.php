@@ -74,6 +74,10 @@ it('lists prescriptions with filters and kpis', function () {
         ->assertJsonCount(1, 'data.prescriptions')
         ->assertJsonPath('data.prescriptions.0.customer.name', 'سارة العتيبي')
         ->assertJsonPath('data.prescriptions.0.od.summary', '−2.25 / −0.75 × 180');
+
+    $this->getJson('/api/v1/subscriber/prescriptions?customer_id='.$ctx['customer']->id)
+        ->assertOk()
+        ->assertJsonCount(2, 'data.prescriptions');
 });
 
 it('returns create context with previous prescription', function () {

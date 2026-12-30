@@ -3,6 +3,7 @@
 use App\Models\Admin\Admin;
 use App\Models\Subscriber\Subscriber;
 use App\Models\User;
+use App\Services\Subscriber\RoleService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\RateLimiter;
@@ -152,7 +153,7 @@ it('returns the authenticated subscriber profile with role and permissions', fun
         'title' => 'Owner',
     ]);
 
-    app(\App\Services\Subscriber\RoleService::class)->ensureUserAccess($user);
+    app(RoleService::class)->ensureUserAccess($user);
     $user->refresh();
 
     Sanctum::actingAs($user, ['subscriber']);

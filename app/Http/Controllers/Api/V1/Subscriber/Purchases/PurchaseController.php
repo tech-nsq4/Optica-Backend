@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\V1\Subscriber\Purchases\IndexPurchaseRequest;
 use App\Http\Requests\Api\V1\Subscriber\Purchases\PayPurchaseRequest;
 use App\Http\Requests\Api\V1\Subscriber\Purchases\StorePurchaseRequest;
+use App\Http\Requests\Api\V1\Subscriber\Purchases\UpdatePurchaseRequest;
 use App\Http\Resources\Api\V1\Subscriber\PurchaseInvoiceResource;
 use App\Models\Subscriber\PurchaseInvoice;
 use App\Models\User;
@@ -65,6 +66,29 @@ class PurchaseController extends Controller
             'Purchase invoice retrieved successfully.',
             ['purchase' => (new PurchaseInvoiceResource($purchase))->resolve()],
         );
+    }
+
+    public function update(UpdatePurchaseRequest $request, PurchaseInvoice $purchase): JsonResponse
+    {
+        /** @var User $user */
+        $user = $request->user();
+
+        $purchase = $this->purchaseService->update($user, $purchase, $request->validated());
+
+        return ApiResponse::success(
+            'Purchase invoice updated successfully.',
+            ['purchase' => (new PurchaseInvoiceResource($purchase))->resolve()],
+        );
+    }
+
+    public function destroy(PurchaseInvoice $purchase): JsonResponse
+    {
+        /** @var User $user */
+        $user = request()->user();
+
+        $this->purchaseService->delete($user, $purchase);
+
+        return ApiResponse::success('Purchase invoice deleted successfully.');
     }
 
     public function post(PurchaseInvoice $purchase): JsonResponse

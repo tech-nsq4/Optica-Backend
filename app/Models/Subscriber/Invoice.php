@@ -81,6 +81,11 @@ class Invoice extends Model
         return InvoiceFactory::new();
     }
 
+    public function balanceDue(): int
+    {
+        return max(0, (int) $this->total - (int) $this->insurance_share - (int) $this->paid);
+    }
+
     /**
      * @return BelongsTo<Subscriber, $this>
      */

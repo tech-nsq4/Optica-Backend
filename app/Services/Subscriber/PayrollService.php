@@ -60,7 +60,7 @@ class PayrollService
     }
 
     /**
-     * @return array{branch_id: int, month: string, period_from: string, period_to: string, lines: list<array<string, mixed>>, totals: array{salary: int, commission: int, advance_deduction: int, net: int}}
+     * @return array{branch_id: int, month: string, period_from: string, period_to: string, accrual_date: string, commission_from: string, commission_through: string|null, lines: list<array<string, mixed>>, totals: array{salary: int, commission: int, advance_deduction: int, net: int}}
      */
     public function preview(User $user, int $branchId, string $month): array
     {
@@ -69,13 +69,17 @@ class PayrollService
         [$from, $to] = $this->monthBounds($month);
         $this->assertCanRecord($subscriber->id, $branchId, $month, $to);
 
-        $lines = $this->draftLines($subscriber->id, $branchId, $this->commissionWindow($subscriber->id, $branchId, $from, $to), []);
+        $window = $this->commissionWindow($subscriber->id, $branchId, $from, $to);
+        $lines = $this->draftLines($subscriber->id, $branchId, $window, []);
 
         return [
             'branch_id' => $branchId,
             'month' => $month,
             'period_from' => $from->toDateString(),
             'period_to' => $to->toDateString(),
+            'accrual_date' => $this->accrualDateFor($to),
+            'commission_from' => $window[0]->copy()->timezone(self::TIMEZONE)->toDateString(),
+            'commission_through' => $window[2]?->toIso8601String(),
             'lines' => $lines,
             'totals' => $this->totals($lines),
         ];
@@ -138,7 +142,7 @@ class PayrollService
             $this->autoJournalService->post(
                 subscriberId: $subscriber->id,
                 branchId: $branchId,
-                date: $to->toDateString(),
+                date: $run->accrualDate(),
                 sourceType: AutoJournalService::SOURCE_PAYROLL,
                 sourceId: (int) $run->id,
                 notes: 'استحقاق رواتب وعمولات شهر '.$month,
@@ -230,7 +234,8 @@ class PayrollService
             ]);
         }
 
-        $this->assertPostable($subscriber->id, $run->period_to->toDateString(), 'payroll');
+        $this->assertCommissionsNotCarried($run);
+        $this->assertPostable($subscriber->id, $run->accrualDate(), 'payroll');
         if ($run->paid_at !== null) {
             $this->assertPostable($subscriber->id, $run->paid_at->toDateString(), 'payroll');
         }
@@ -625,7 +630,42 @@ class PayrollService
             ]);
         }
 
-        $this->assertPostable($subscriberId, $to->toDateString(), 'month');
+        $this->assertPostable($subscriberId, $this->accrualDateFor($to), 'month');
+    }
+
+    /**
+     * Payroll recorded before month end is accrued today, so its payment never precedes the liability.
+     */
+    private function accrualDateFor(Carbon $to): string
+    {
+        return $this->isRecordedEarly($to)
+            ? Carbon::now(self::TIMEZONE)->toDateString()
+            : $to->toDateString();
+    }
+
+    /**
+     * The next payroll already includes the commissions earned after this run's early cut-off, so recording
+     * this month again would pay them twice.
+     */
+    private function assertCommissionsNotCarried(PayrollRun $run): void
+    {
+        if ($run->commission_through === null) {
+            return;
+        }
+
+        $nextMonth = $run->period_from->copy()->addMonthNoOverflow()->format('Y-m');
+        $isCarried = PayrollRun::query()
+            ->where('subscriber_id', $run->subscriber_id)
+            ->where('branch_id', $run->branch_id)
+            ->where('month', $nextMonth)
+            ->whereNull('cancelled_at')
+            ->exists();
+
+        if ($isCarried) {
+            throw ValidationException::withMessages([
+                'payroll' => ['Cancel the payroll of '.$nextMonth.' first; it includes commissions carried over from this month.'],
+            ]);
+        }
     }
 
     /**

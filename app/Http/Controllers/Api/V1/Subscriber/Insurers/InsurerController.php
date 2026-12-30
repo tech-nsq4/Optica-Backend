@@ -24,5 +24,3 @@ class InsurerController extends Controller
         );
     }
 }
-
-

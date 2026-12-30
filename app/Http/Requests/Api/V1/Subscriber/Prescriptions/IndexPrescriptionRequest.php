@@ -23,6 +23,7 @@ class IndexPrescriptionRequest extends FormRequest
             'q' => ['sometimes', 'nullable', 'string', 'max:120'],
             'period' => ['sometimes', 'nullable', 'string', Rule::in(['all', 'today', 'week', 'month'])],
             'examiner_id' => ['sometimes', 'nullable', 'integer'],
+            'customer_id' => ['sometimes', 'nullable', 'integer'],
             'type' => ['sometimes', 'nullable', 'string', Rule::enum(PrescriptionType::class)],
             'status' => ['sometimes', 'nullable', 'string', Rule::enum(PrescriptionStatus::class)],
             'branch_id' => ['sometimes', 'nullable', 'integer'],

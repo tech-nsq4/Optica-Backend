@@ -2,6 +2,7 @@
 
 use App\Enums\Subscriber\VatCategory;
 use App\Models\Subscriber\Branch;
+use App\Models\Subscriber\JournalEntry;
 use App\Models\Subscriber\JournalLine;
 use App\Models\Subscriber\PayrollRun;
 use App\Models\Subscriber\Product;
@@ -348,6 +349,98 @@ it('records the current month from day 25 and carries later commissions into the
         ->assertOk()
         ->assertJsonPath('data.lines.0.user_id', $ctx['ali']->id)
         ->assertJsonPath('data.lines.0.commission', 1000);
+    $this->travelBack();
+});
+
+it('accrues an early payroll on the recording day so paying it never leaves a negative liability', function () {
+    $ctx = payrollContext();
+    $url = '/api/v1/subscriber/payroll';
+    $month = Carbon::createFromFormat('!Y-m', $ctx['month'], 'Asia/Riyadh');
+    $recordedOn = $month->copy()->day(26)->toDateString();
+    $entryDate = fn (string $source, int $runId): string => Carbon::parse(
+        JournalEntry::query()->where('source_type', $source)->where('source_id', $runId)->value('entry_date'),
+    )->toDateString();
+
+    $this->travelTo($month->copy()->day(26)->setTime(23, 30));
+    $this->getJson($url.'/preview?branch_id='.$ctx['branch']->id.'&month='.$ctx['month'])
+        ->assertOk()
+        ->assertJsonPath('data.accrual_date', $recordedOn)
+        ->assertJsonPath('data.commission_from', $month->toDateString());
+
+    $runId = $this->postJson($url, ['branch_id' => $ctx['branch']->id, 'month' => $ctx['month']])
+        ->assertCreated()
+        ->assertJsonPath('data.payroll.accrual_date', $recordedOn)
+        ->json('data.payroll.id');
+    $this->postJson($url.'/'.$runId.'/pay', ['account' => 'bank', 'paid_at' => $recordedOn])->assertOk();
+
+    expect($entryDate('payroll', $runId))->toBe($recordedOn)
+        ->and($entryDate('payroll_payment', $runId))->toBe($recordedOn);
+
+    $this->travelTo($month->copy()->day(27)->setTime(12, 0));
+    $this->postJson('/api/v1/subscriber/treasury/period-lock', ['date' => $recordedOn])->assertOk();
+    $this->postJson($url.'/'.$runId.'/cancel')
+        ->assertStatus(422)
+        ->assertJsonPath('errors.payroll.0', 'Accounting period is locked until '.$recordedOn.'.');
+    $this->travelBack();
+});
+
+it('accrues a payroll recorded after month end on the last day of the month', function () {
+    $ctx = payrollContext();
+    $monthEnd = Carbon::createFromFormat('!Y-m', $ctx['month'], 'Asia/Riyadh')->endOfMonth()->toDateString();
+
+    $runId = $this->postJson('/api/v1/subscriber/payroll', ['branch_id' => $ctx['branch']->id, 'month' => $ctx['month']])
+        ->assertCreated()
+        ->assertJsonPath('data.payroll.accrual_date', $monthEnd)
+        ->assertJsonPath('data.payroll.commission_through', null)
+        ->json('data.payroll.id');
+
+    $entry = JournalEntry::query()->where('source_type', 'payroll')->where('source_id', $runId)->firstOrFail();
+    expect(Carbon::parse($entry->entry_date)->toDateString())->toBe($monthEnd);
+});
+
+it('keeps an early payroll while the next one includes its carried commissions', function () {
+    $ctx = payrollContext();
+    $url = '/api/v1/subscriber/payroll';
+    $month = Carbon::createFromFormat('!Y-m', $ctx['month'], 'Asia/Riyadh');
+    $nextMonth = $month->copy()->addMonthNoOverflow();
+    $record = fn (string $month): int => $this->postJson($url, ['branch_id' => $ctx['branch']->id, 'month' => $month])
+        ->assertCreated()
+        ->json('data.payroll.id');
+
+    $this->travelTo($month->copy()->day(26)->setTime(10, 0));
+    $earlyId = $record($ctx['month']);
+
+    $this->travelTo($nextMonth->copy()->day(26)->setTime(10, 0));
+    $this->getJson($url.'/preview?branch_id='.$ctx['branch']->id.'&month='.$nextMonth->format('Y-m'))
+        ->assertOk()
+        ->assertJsonPath('data.commission_from', $month->copy()->day(26)->toDateString());
+    $nextId = $record($nextMonth->format('Y-m'));
+
+    $this->postJson($url.'/'.$earlyId.'/cancel')
+        ->assertStatus(422)
+        ->assertJsonPath('errors.payroll.0', 'Cancel the payroll of '.$nextMonth->format('Y-m').' first; it includes commissions carried over from this month.');
+
+    $this->postJson($url.'/'.$nextId.'/cancel')->assertOk();
+    $this->postJson($url.'/'.$earlyId.'/cancel')->assertOk();
+    $this->travelBack();
+});
+
+it('reverses an accrual dated later in the month on its own date', function () {
+    $ctx = payrollContext();
+    $month = Carbon::createFromFormat('!Y-m', $ctx['month'], 'Asia/Riyadh');
+    $monthEnd = $month->copy()->endOfMonth()->toDateString();
+
+    $this->travelTo($month->copy()->day(26)->setTime(10, 0));
+    $runId = $this->postJson('/api/v1/subscriber/payroll', ['branch_id' => $ctx['branch']->id, 'month' => $ctx['month']])
+        ->assertCreated()
+        ->json('data.payroll.id');
+    $accrual = JournalEntry::query()->where('source_type', 'payroll')->where('source_id', $runId)->firstOrFail();
+    $accrual->forceFill(['entry_date' => $monthEnd])->save();
+
+    $this->postJson('/api/v1/subscriber/payroll/'.$runId.'/cancel')->assertOk();
+
+    $reversal = JournalEntry::query()->where('reverses_entry_id', $accrual->id)->firstOrFail();
+    expect(Carbon::parse($reversal->entry_date)->toDateString())->toBe($monthEnd);
     $this->travelBack();
 });
 

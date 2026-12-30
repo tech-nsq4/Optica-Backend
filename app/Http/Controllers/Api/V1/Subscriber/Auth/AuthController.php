@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api\V1\Subscriber\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Api\V1\Subscriber\Auth\ChangePasswordRequest;
 use App\Http\Requests\Api\V1\Subscriber\Auth\LoginSubscriberRequest;
 use App\Http\Requests\Api\V1\Subscriber\Auth\RequestPasswordOtpRequest;
 use App\Http\Requests\Api\V1\Subscriber\Auth\ResetPasswordRequest;
@@ -120,6 +121,23 @@ class AuthController extends Controller
         );
 
         return ApiResponse::success('Password updated successfully.', [
+            'user' => (new UserResource($user))->resolve(),
+        ]);
+    }
+
+    public function changePassword(ChangePasswordRequest $request): JsonResponse
+    {
+        /** @var User $user */
+        $user = $request->user();
+
+        $user = $this->subscriberAuthService->changePassword(
+            user: $user,
+            currentPassword: $request->validated('current_password'),
+            password: $request->validated('password'),
+        );
+
+        return ApiResponse::success('Password updated successfully.', [
+            'must_change_password' => false,
             'user' => (new UserResource($user))->resolve(),
         ]);
     }

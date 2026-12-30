@@ -385,6 +385,10 @@ class PrescriptionService
             $query->where('examiner_id', (int) $filters['examiner_id']);
         }
 
+        if (filled($filters['customer_id'] ?? null)) {
+            $query->where('customer_id', (int) $filters['customer_id']);
+        }
+
         if (filled($filters['type'] ?? null)) {
             $query->where('type', (string) $filters['type']);
         }

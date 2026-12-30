@@ -94,6 +94,7 @@ class TreasuryService
             'closing_total' => $closingTotal,
             'entries' => $entries,
             'provider_settlements' => $settlements,
+            'provider_balances' => $this->providerBalanceRows($subscriber, $branchIds),
             'card_settlements' => $cardSettlements,
             'locked_until' => $this->lockedUntil($subscriber) ?? '',
         ];
@@ -277,7 +278,15 @@ class TreasuryService
     {
         $subscriber = $this->subscriberOrFail($user);
         $this->assertBranchOwned($subscriber, (int) $data['branch_id']);
-        $this->assertNotLocked($subscriber, (string) $data['settle_date']);
+        $this->assertBranchVisible($user, (int) $data['branch_id']);
+        $settleDate = Carbon::parse((string) $data['settle_date'], self::TIMEZONE)->toDateString();
+        $this->assertNotLocked($subscriber, $settleDate);
+
+        if ($settleDate > Carbon::now(self::TIMEZONE)->toDateString()) {
+            throw ValidationException::withMessages([
+                'settle_date' => ['The settlement date cannot be in the future.'],
+            ]);
+        }
 
         $provider = BnplProvider::tryFromLabel((string) $data['provider']);
         if ($provider === null) {
@@ -296,12 +305,23 @@ class TreasuryService
             ]);
         }
 
-        $settlement = DB::transaction(function () use ($user, $subscriber, $data, $provider, $gross, $fee, $feeTax): ProviderSettlement {
+        $settlement = DB::transaction(function () use ($user, $subscriber, $data, $provider, $settleDate, $gross, $fee, $feeTax): ProviderSettlement {
+            // Serializes settlements of the shop, so two of them cannot clear the same sales.
+            Subscriber::query()->whereKey($subscriber->id)->lockForUpdate()->first();
+
+            $branchId = (int) $data['branch_id'];
+            $available = $this->providerBalances($subscriber->id, [$branchId], $settleDate)[$branchId][$provider->value] ?? 0;
+            if ($gross > $available) {
+                throw ValidationException::withMessages([
+                    'gross' => ['The settlement exceeds the branch '.$provider->value.' balance of '.number_format(max(0, $available) / 100, 2, '.', '').' SAR.'],
+                ]);
+            }
+
             $settlement = ProviderSettlement::query()->create([
                 'subscriber_id' => $subscriber->id,
                 'branch_id' => (int) $data['branch_id'],
                 'provider' => $provider,
-                'settle_date' => $data['settle_date'],
+                'settle_date' => $settleDate,
                 'gross' => $gross,
                 'fee' => $fee,
                 'fee_tax' => $feeTax,
@@ -321,6 +341,7 @@ class TreasuryService
     {
         $subscriber = $this->subscriberOrFail($user);
         $this->assertOwnsSettlement($user, $settlement);
+        $this->assertBranchVisible($user, (int) $settlement->branch_id);
         $this->assertNotLocked($subscriber, $settlement->settle_date?->toDateString() ?? '');
 
         if ($settlement->isVoided()) {
@@ -651,6 +672,73 @@ class TreasuryService
         return $balances;
     }
 
+    /**
+     * Tamara / Tabby sales the provider still owes per branch: captured payments up to $asOf minus every live settlement.
+     *
+     * @param  list<int>|null  $branchIds
+     * @return array<int, array{tamara: int, tabby: int}>
+     */
+    public function providerBalances(int $subscriberId, ?array $branchIds, string $asOf): array
+    {
+        $empty = [BnplProvider::Tamara->value => 0, BnplProvider::Tabby->value => 0];
+        $balances = [];
+
+        $payments = DB::table('payments as p')
+            ->join('invoices as i', 'i.id', '=', 'p.invoice_id')
+            ->where('p.subscriber_id', $subscriberId)
+            ->where('p.status', PaymentStatus::Captured->value)
+            ->whereIn('p.method', array_keys($empty))
+            ->whereIn('i.type', [InvoiceType::Sale->value, InvoiceType::Credit->value])
+            ->when($branchIds !== null, fn ($q) => $q->whereIn('i.branch_id', $branchIds))
+            ->where('p.created_at', '<=', BusinessTime::dayEnd($asOf))
+            ->groupBy('i.branch_id', 'p.method', 'i.type')
+            ->selectRaw('i.branch_id, p.method, i.type, COALESCE(SUM(p.amount), 0) as amount')
+            ->get();
+
+        foreach ($payments as $row) {
+            $balances[(int) $row->branch_id] ??= $empty;
+            $balances[(int) $row->branch_id][$row->method] += $row->type === InvoiceType::Sale->value ? (int) $row->amount : -(int) $row->amount;
+        }
+
+        $settled = DB::table('provider_settlements')
+            ->where('subscriber_id', $subscriberId)
+            ->whereNull('voided_at')
+            ->when($branchIds !== null, fn ($q) => $q->whereIn('branch_id', $branchIds))
+            ->groupBy('branch_id', 'provider')
+            ->selectRaw('branch_id, provider, COALESCE(SUM(gross), 0) as gross')
+            ->get();
+
+        foreach ($settled as $row) {
+            $balances[(int) $row->branch_id] ??= $empty;
+            $balances[(int) $row->branch_id][$row->provider] -= (int) $row->gross;
+        }
+
+        return $balances;
+    }
+
+    /**
+     * @param  list<int>|null  $branchIds
+     * @return list<array{branch_id: int, name: string, tamara: int, tabby: int}>
+     */
+    private function providerBalanceRows(Subscriber $subscriber, ?array $branchIds): array
+    {
+        $balances = $this->providerBalances($subscriber->id, $branchIds, Carbon::now(self::TIMEZONE)->toDateString());
+
+        return Branch::query()
+            ->where('subscriber_id', $subscriber->id)
+            ->when($branchIds !== null, fn ($query) => $query->whereIn('id', $branchIds))
+            ->orderBy('id')
+            ->get(['id', 'name'])
+            ->map(fn (Branch $branch): array => [
+                'branch_id' => (int) $branch->id,
+                'name' => (string) $branch->name,
+                'tamara' => $balances[$branch->id]['tamara'] ?? 0,
+                'tabby' => $balances[$branch->id]['tabby'] ?? 0,
+            ])
+            ->values()
+            ->all();
+    }
+
     private function insurerReceipts(int $subscriberId, ?array $branchIds, ?string $from, ?string $to): int
     {
         $fromPayments = (int) DB::table('payments as p')
@@ -691,6 +779,7 @@ class TreasuryService
             PaymentMethod::Cash->value => 'cash',
             PaymentMethod::Transfer->value => 'bank',
             PaymentMethod::Mada->value, PaymentMethod::Card->value => 'cards',
+            PaymentMethod::Tamara->value, PaymentMethod::Tabby->value => 'providers',
             PaymentMethod::Insurance->value => null,
             default => null,
         };
@@ -788,6 +877,15 @@ class TreasuryService
         if (! $exists) {
             throw ValidationException::withMessages([
                 'branch_id' => ['The selected branch is invalid.'],
+            ]);
+        }
+    }
+
+    private function assertBranchVisible(User $user, int $branchId): void
+    {
+        if (! $user->canSeeBranch($branchId)) {
+            throw ValidationException::withMessages([
+                'branch_id' => ['You do not have access to this branch.'],
             ]);
         }
     }

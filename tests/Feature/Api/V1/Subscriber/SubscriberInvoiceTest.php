@@ -101,8 +101,14 @@ it('lists invoices with filters and page totals', function () {
     $this->getJson('/api/v1/subscriber/invoices')
         ->assertOk()
         ->assertJsonCount(3, 'data.invoices')
-        ->assertJsonPath('data.page_totals.total', 40250)
+        ->assertJsonPath('data.page_totals.taxable', 25000)
+        ->assertJsonPath('data.page_totals.vat', 3750)
+        ->assertJsonPath('data.page_totals.total', 28750)
         ->assertJsonPath('meta.total', 3);
+
+    $this->getJson('/api/v1/subscriber/invoices?type=credit')
+        ->assertOk()
+        ->assertJsonPath('data.page_totals.total', -5750);
 
     $this->getJson('/api/v1/subscriber/invoices?type=sale')
         ->assertOk()

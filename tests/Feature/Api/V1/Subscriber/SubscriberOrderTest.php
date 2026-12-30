@@ -12,7 +12,9 @@ use App\Models\Subscriber\OrderItem;
 use App\Models\Subscriber\Payment;
 use App\Models\Subscriber\Subscriber;
 use App\Models\User;
+use App\Services\Subscriber\OrderService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Validation\ValidationException;
 use Laravel\Sanctum\Sanctum;
 
 uses(RefreshDatabase::class);
@@ -262,6 +264,36 @@ it('delivers a ready order and collects the remaining balance on the invoice', f
         ->and((int) $order->fresh()->deposit)->toBe(272500);
 });
 
+it('records the delivery balance under the real installment provider', function () {
+    $ctx = orderContext();
+    $invoice = Invoice::factory()->create([
+        'subscriber_id' => $ctx['user']->subscriber_id,
+        'branch_id' => $ctx['branch']->id,
+        'customer_id' => $ctx['customer']->id,
+        'total' => 100000,
+        'insurance_share' => 0,
+        'paid' => 40000,
+        'payment_status' => InvoicePaymentStatus::Partial,
+        'cashier_id' => $ctx['user']->id,
+    ]);
+    $order = makeOrder($ctx, ['stage' => OrderStage::Ready, 'invoice_id' => $invoice->id, 'total' => 100000, 'deposit' => 40000]);
+    $url = '/api/v1/subscriber/orders/'.$order->id.'/deliver';
+
+    $this->postJson($url, ['payments' => [['method' => 'tamara', 'amount' => 60000]], 'customer_checked' => true])
+        ->assertStatus(422)
+        ->assertJsonPath('errors', ['payments.0.reference' => ['The installment order number is required.']]);
+
+    $this->postJson($url, [
+        'payments' => [
+            ['method' => 'tamara', 'amount' => 20000, 'reference' => 'TAM-1'],
+            ['method' => 'transfer', 'amount' => 40000, 'reference' => 'TAB-1', 'meta' => ['provider' => 'tabby']],
+        ],
+        'customer_checked' => true,
+    ])->assertOk();
+
+    expect(Payment::query()->where('invoice_id', $invoice->id)->orderBy('id')->get()->map(fn (Payment $payment): string => $payment->method->value)->all())
+        ->toBe(['tamara', 'tabby']);
+});
 it('delivers a fully paid ready order without payments', function () {
     $ctx = orderContext();
     $order = makeOrder($ctx, [
@@ -279,6 +311,44 @@ it('delivers a fully paid ready order without payments', function () {
         ->assertOk()
         ->assertJsonPath('data.order.stage', 'delivered')
         ->assertJsonPath('data.order.balance_due', 0);
+});
+
+it('collects the balance once when two deliveries read the order at the same time', function () {
+    $ctx = orderContext();
+    $invoice = Invoice::factory()->create([
+        'subscriber_id' => $ctx['user']->subscriber_id,
+        'branch_id' => $ctx['branch']->id,
+        'customer_id' => $ctx['customer']->id,
+        'total' => 100000,
+        'insurance_share' => 0,
+        'paid' => 40000,
+        'payment_status' => InvoicePaymentStatus::Partial,
+        'cashier_id' => $ctx['user']->id,
+    ]);
+    $first = makeOrder($ctx, ['stage' => OrderStage::Ready, 'invoice_id' => $invoice->id, 'total' => 100000, 'deposit' => 40000]);
+    $second = Order::query()->findOrFail($first->id);
+    $data = ['payments' => [['method' => 'cash', 'amount' => 60000]]];
+
+    app(OrderService::class)->deliver($ctx['user'], $first, $data);
+
+    expect(fn () => app(OrderService::class)->deliver($ctx['user'], $second, $data))
+        ->toThrow(ValidationException::class, 'Only ready orders can be delivered.')
+        ->and((int) $invoice->fresh()->paid)->toBe(100000)
+        ->and(Payment::query()->where('invoice_id', $invoice->id)->count())->toBe(1)
+        ->and(OrderEvent::query()->where('order_id', $first->id)->where('stage', OrderStage::Delivered)->count())->toBe(1);
+});
+
+it('does not move an order from a stage it has already left', function () {
+    $ctx = orderContext();
+    $first = makeOrder($ctx, ['stage' => OrderStage::Ready, 'total' => 90000, 'deposit' => 90000]);
+    $second = Order::query()->findOrFail($first->id);
+    $data = ['stage' => OrderStage::Delivered->value];
+
+    app(OrderService::class)->updateStage($ctx['user'], $first, $data);
+
+    expect(fn () => app(OrderService::class)->updateStage($ctx['user'], $second, $data))
+        ->toThrow(ValidationException::class)
+        ->and(OrderEvent::query()->where('order_id', $first->id)->where('stage', OrderStage::Delivered)->count())->toBe(1);
 });
 
 it('hides orders from other shops', function () {

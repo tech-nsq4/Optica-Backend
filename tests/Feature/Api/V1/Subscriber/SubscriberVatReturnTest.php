@@ -84,7 +84,10 @@ function vatReturnContext(): array
         'method' => 'cash',
     ])->assertCreated();
 
-    return compact('subscriber', 'branch', 'otherBranch', 'owner', 'today');
+    $periodEnd = $today;
+    test()->travel(1)->days();
+
+    return compact('subscriber', 'branch', 'otherBranch', 'owner', 'periodEnd');
 }
 
 /**
@@ -122,17 +125,17 @@ function vatAccountBalances(): array
 
 it('closes vat into one payable per branch, records the payment and cancels it', function () {
     $ctx = vatReturnContext();
-    $today = $ctx['today'];
+    $periodEnd = $ctx['periodEnd'];
 
-    $this->getJson('/api/v1/subscriber/journal/vat-returns/preview?period_to='.$today)
+    $this->getJson('/api/v1/subscriber/journal/vat-returns/preview?period_to='.$periodEnd)
         ->assertOk()
-        ->assertJsonPath('data.period_from', $today)
+        ->assertJsonPath('data.period_from', $periodEnd)
         ->assertJsonPath('data.output_vat', 7500)
         ->assertJsonPath('data.input_vat', 4500)
         ->assertJsonPath('data.net_vat', 3000)
         ->assertJsonCount(2, 'data.branches');
 
-    $vatReturnId = $this->postJson('/api/v1/subscriber/journal/vat-returns', ['period_to' => $today])
+    $vatReturnId = $this->postJson('/api/v1/subscriber/journal/vat-returns', ['period_to' => $periodEnd])
         ->assertCreated()
         ->assertJsonPath('data.vat_return.status', 'closed')
         ->assertJsonPath('data.vat_return.net_vat', 3000)
@@ -144,20 +147,25 @@ it('closes vat into one payable per branch, records the payment and cancels it',
     expect(vatNetByCode('vat_closing', $vatReturnId))->toEqual(['2130' => 7500, '1150202' => -4500, '2135' => -3000])
         ->and(vatAccountBalances())->toEqual(['2130' => 0, '1150202' => 0, '2135' => 3000]);
 
-    $this->postJson('/api/v1/subscriber/journal/vat-returns', ['period_to' => $today])
+    $this->postJson('/api/v1/subscriber/journal/vat-returns', ['period_to' => $periodEnd])
         ->assertStatus(422)
-        ->assertJsonPath('errors.period_to.0', 'VAT is already closed through '.$today.'.');
+        ->assertJsonPath('errors.period_to.0', 'VAT is already closed through '.$periodEnd.'.');
 
     $this->postJson('/api/v1/subscriber/journal/vat-returns/'.$vatReturnId.'/pay', [
         'account' => 'bank',
-        'paid_at' => now('Asia/Riyadh')->subDay()->toDateString(),
+        'paid_at' => now('Asia/Riyadh')->subDays(2)->toDateString(),
     ])->assertStatus(422)->assertJsonValidationErrors('paid_at');
+
+    $this->postJson('/api/v1/subscriber/journal/vat-returns/'.$vatReturnId.'/pay', [
+        'account' => 'bank',
+        'paid_at' => now('Asia/Riyadh')->addDay()->toDateString(),
+    ])->assertStatus(422)->assertJsonPath('errors.paid_at.0', 'The date cannot be in the future.');
 
     $bankOutBefore = $this->getJson('/api/v1/subscriber/treasury')->assertOk()->json('data.bank.out');
 
     $this->postJson('/api/v1/subscriber/journal/vat-returns/'.$vatReturnId.'/pay', [
         'account' => 'bank',
-        'paid_at' => $today,
+        'paid_at' => $periodEnd,
         'reference' => 'SADAD-1001',
     ])
         ->assertOk()
@@ -174,7 +182,7 @@ it('closes vat into one payable per branch, records the payment and cancels it',
         ->assertOk()
         ->assertJsonPath('data.bank.in', 3000);
 
-    $this->postJson('/api/v1/subscriber/journal/vat-returns/'.$vatReturnId.'/pay', ['account' => 'bank', 'paid_at' => $today])
+    $this->postJson('/api/v1/subscriber/journal/vat-returns/'.$vatReturnId.'/pay', ['account' => 'bank', 'paid_at' => $periodEnd])
         ->assertStatus(422)
         ->assertJsonValidationErrors('vat_return');
 
@@ -194,12 +202,12 @@ it('closes vat into one payable per branch, records the payment and cancels it',
         ->assertJsonPath('data.closed_through', null)
         ->assertJsonPath('data.returns.0.status', 'cancelled');
 
-    $this->postJson('/api/v1/subscriber/journal/vat-returns', ['period_to' => $today])->assertCreated();
+    $this->postJson('/api/v1/subscriber/journal/vat-returns', ['period_to' => $periodEnd])->assertCreated();
 });
 
 it('carries later postings into the next return and only cancels the latest one', function () {
     $ctx = vatReturnContext();
-    $yesterday = now('Asia/Riyadh')->subDay()->toDateString();
+    $dayBefore = now('Asia/Riyadh')->subDays(2)->toDateString();
     $outputAccountId = (int) LedgerAccount::query()->where('subscriber_id', $ctx['subscriber']->id)->where('code', '2130')->value('id');
     $cashAccountId = (int) LedgerAccount::query()->where('subscriber_id', $ctx['subscriber']->id)->where('code', '1110')->value('id');
 
@@ -212,7 +220,7 @@ it('carries later postings into the next return and only cancels the latest one'
         ],
     ])->assertCreated();
 
-    $firstId = $this->postJson('/api/v1/subscriber/journal/vat-returns', ['period_to' => $yesterday])
+    $firstId = $this->postJson('/api/v1/subscriber/journal/vat-returns', ['period_to' => $dayBefore])
         ->assertCreated()
         ->assertJsonPath('data.vat_return.period_from', now('Asia/Riyadh')->subDays(5)->toDateString())
         ->assertJsonPath('data.vat_return.net_vat', 1000)
@@ -220,12 +228,12 @@ it('carries later postings into the next return and only cancels the latest one'
 
     $this->getJson('/api/v1/subscriber/journal/vat-returns')
         ->assertOk()
-        ->assertJsonPath('data.closed_through', $yesterday)
-        ->assertJsonPath('data.next_period_from', $ctx['today']);
+        ->assertJsonPath('data.closed_through', $dayBefore)
+        ->assertJsonPath('data.next_period_from', $ctx['periodEnd']);
 
-    $this->postJson('/api/v1/subscriber/journal/vat-returns', ['period_to' => $ctx['today']])
+    $this->postJson('/api/v1/subscriber/journal/vat-returns', ['period_to' => $ctx['periodEnd']])
         ->assertCreated()
-        ->assertJsonPath('data.vat_return.period_from', $ctx['today'])
+        ->assertJsonPath('data.vat_return.period_from', $ctx['periodEnd'])
         ->assertJsonPath('data.vat_return.net_vat', 3000);
 
     $this->postJson('/api/v1/subscriber/journal/vat-returns/'.$firstId.'/cancel')
@@ -236,18 +244,23 @@ it('carries later postings into the next return and only cancels the latest one'
 it('guards vat closing by branch access, balance and locks', function () {
     $ctx = vatReturnContext();
 
-    $this->postJson('/api/v1/subscriber/journal/vat-returns', ['period_to' => now('Asia/Riyadh')->addDay()->toDateString()])
-        ->assertStatus(422)
-        ->assertJsonPath('errors.period_to.0', 'The VAT period has not ended yet.');
+    foreach ([now('Asia/Riyadh'), now('Asia/Riyadh')->addDay()] as $unfinishedDay) {
+        $this->postJson('/api/v1/subscriber/journal/vat-returns', ['period_to' => $unfinishedDay->toDateString()])
+            ->assertStatus(422)
+            ->assertJsonPath('errors.period_to.0', 'The VAT period has not ended yet.');
+        $this->getJson('/api/v1/subscriber/journal/vat-returns/preview?period_to='.$unfinishedDay->toDateString())
+            ->assertStatus(422)
+            ->assertJsonValidationErrors('period_to');
+    }
 
     $this->postJson('/api/v1/subscriber/journal/vat-returns', ['period_to' => now('Asia/Riyadh')->subDays(10)->toDateString()])
         ->assertStatus(422)
         ->assertJsonPath('errors.period_to.0', 'There is no VAT balance to close.');
 
-    $this->postJson('/api/v1/subscriber/treasury/period-lock', ['date' => $ctx['today']])->assertOk();
-    $this->postJson('/api/v1/subscriber/journal/vat-returns', ['period_to' => $ctx['today']])
+    $this->postJson('/api/v1/subscriber/treasury/period-lock', ['date' => $ctx['periodEnd']])->assertOk();
+    $this->postJson('/api/v1/subscriber/journal/vat-returns', ['period_to' => $ctx['periodEnd']])
         ->assertStatus(422)
-        ->assertJsonPath('errors.period_to.0', 'Accounting period is locked until '.$ctx['today'].'.');
+        ->assertJsonPath('errors.period_to.0', 'Accounting period is locked until '.$ctx['periodEnd'].'.');
 
     $accountant = Role::query()->create([
         'subscriber_id' => $ctx['subscriber']->id,
@@ -262,5 +275,5 @@ it('guards vat closing by branch access, balance and locks', function () {
         'role_id' => $accountant->id,
     ]), ['subscriber']);
 
-    $this->postJson('/api/v1/subscriber/journal/vat-returns', ['period_to' => $ctx['today']])->assertForbidden();
+    $this->postJson('/api/v1/subscriber/journal/vat-returns', ['period_to' => $ctx['periodEnd']])->assertForbidden();
 });

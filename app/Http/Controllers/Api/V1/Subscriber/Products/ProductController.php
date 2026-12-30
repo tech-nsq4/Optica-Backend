@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api\V1\Subscriber\Products;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Api\V1\Subscriber\Products\IndexProductRequest;
 use App\Http\Requests\Api\V1\Subscriber\Products\StoreProductRequest;
 use App\Http\Requests\Api\V1\Subscriber\Products\UpdateProductRequest;
 use App\Http\Resources\Api\V1\Subscriber\ProductResource;
@@ -16,6 +17,27 @@ use Illuminate\Http\Request;
 class ProductController extends Controller
 {
     public function __construct(private ProductService $productService) {}
+
+    public function index(IndexProductRequest $request): JsonResponse
+    {
+        /** @var User $user */
+        $user = $request->user();
+
+        $paginator = $this->productService->list($user, $request->validated());
+
+        return ApiResponse::success(
+            'Products retrieved successfully.',
+            [
+                'products' => ProductResource::collection($paginator->getCollection())->resolve(),
+            ],
+            [
+                'current_page' => $paginator->currentPage(),
+                'per_page' => $paginator->perPage(),
+                'total' => $paginator->total(),
+                'last_page' => $paginator->lastPage(),
+            ],
+        );
+    }
 
     public function store(StoreProductRequest $request): JsonResponse
     {

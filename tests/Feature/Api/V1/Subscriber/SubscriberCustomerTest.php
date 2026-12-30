@@ -190,6 +190,19 @@ it('archives a customer instead of hard delete', function () {
     $this->getJson('/api/v1/subscriber/customers/'.$customer->id)->assertNotFound();
 });
 
+it('returns visit count and last exam fields on the customer file', function () {
+    $user = customerUser();
+    $customer = Customer::factory()->forSubscriber($user->subscriber)->create(['phone' => '551234871']);
+
+    Sanctum::actingAs($user, ['subscriber']);
+
+    $this->getJson('/api/v1/subscriber/customers/'.$customer->id)
+        ->assertOk()
+        ->assertJsonPath('data.customer.visits_count', 0)
+        ->assertJsonPath('data.customer.last_exam_at', null)
+        ->assertJsonPath('data.customer.last_exam_date', null);
+});
+
 it('hides another shop customer', function () {
     $user = customerUser();
     $foreign = Customer::factory()->create();

@@ -148,7 +148,7 @@ class AutoJournalService
     }
 
     /**
-     * Mirrors every live entry of a source with a reversing entry dated today.
+     * Mirrors every live entry of a source with a reversing entry dated today, or on the entry's own date if that is later.
      */
     public function reverse(int $subscriberId, string $sourceType, int $sourceId, ?int $userId = null, ?string $reason = null): void
     {
@@ -167,6 +167,8 @@ class AutoJournalService
             ->orderBy('id')
             ->get();
 
+        $today = Carbon::now(self::TIMEZONE)->toDateString();
+
         foreach ($entries as $entry) {
             $lines = $entry->lines
                 ->map(fn (JournalLine $line): array => [
@@ -181,7 +183,7 @@ class AutoJournalService
             $this->createEntry(
                 subscriberId: $subscriberId,
                 branchId: (int) $entry->branch_id,
-                entryDate: Carbon::now(self::TIMEZONE)->toDateString(),
+                entryDate: max($today, Carbon::parse($entry->entry_date)->toDateString()),
                 sourceType: $sourceType,
                 sourceId: $sourceId,
                 notes: trim('عكس قيد '.$entry->number.($reason !== null && $reason !== '' ? ' - '.$reason : '')),
@@ -282,6 +284,7 @@ class AutoJournalService
             PaymentMethod::Card => LedgerAccountRole::CardVisa,
             PaymentMethod::Transfer => TreasuryAccount::Bank,
             PaymentMethod::Insurance => LedgerAccountRole::InsuranceReceivable,
+            PaymentMethod::Tamara, PaymentMethod::Tabby => LedgerAccountRole::BnplReceivable,
         };
     }
 

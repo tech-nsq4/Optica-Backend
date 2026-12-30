@@ -191,3 +191,37 @@ it('rejects receiving more than sent and insufficient source stock', function ()
         ],
     ])->assertUnprocessable();
 });
+
+it('reads incoming and outgoing relative to the requested branch', function () {
+    $ctx = transferContext();
+    $this->postJson('/api/v1/subscriber/transfers', [
+        'from_branch_id' => $ctx['from']->id,
+        'to_branch_id' => $ctx['to']->id,
+        'items' => [['product_id' => $ctx['product']->id, 'qty' => 1]],
+    ])->assertCreated();
+
+    $this->getJson('/api/v1/subscriber/transfers?box=incoming&branch_id='.$ctx['to']->id)
+        ->assertOk()
+        ->assertJsonCount(1, 'data.transfers')
+        ->assertJsonPath('data.counts', ['all' => 1, 'incoming' => 1, 'outgoing' => 0]);
+
+    $this->getJson('/api/v1/subscriber/transfers?box=incoming&branch_id='.$ctx['from']->id)
+        ->assertOk()
+        ->assertJsonCount(0, 'data.transfers')
+        ->assertJsonPath('data.counts', ['all' => 1, 'incoming' => 0, 'outgoing' => 1]);
+});
+
+it('lists only the active branches of the shop as destinations and rejects inactive ones', function () {
+    $ctx = transferContext();
+    $inactive = Branch::factory()->create(['subscriber_id' => $ctx['user']->subscriber_id, 'code' => 'B3', 'is_active' => false]);
+    Branch::factory()->create();
+
+    $ids = $this->getJson('/api/v1/subscriber/transfers/branches')->assertOk()->json('data.branches.*.id');
+    expect($ids)->toBe([$ctx['from']->id, $ctx['to']->id]);
+
+    $this->postJson('/api/v1/subscriber/transfers', [
+        'from_branch_id' => $ctx['from']->id,
+        'to_branch_id' => $inactive->id,
+        'items' => [['product_id' => $ctx['product']->id, 'qty' => 1]],
+    ])->assertUnprocessable()->assertJsonValidationErrors('to_branch_id');
+});

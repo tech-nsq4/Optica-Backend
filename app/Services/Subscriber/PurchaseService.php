@@ -26,6 +26,8 @@ class PurchaseService
         private SequenceService $sequenceService,
         private StockService $stockService,
         private JournalPostingService $journalPostingService,
+        private AccountingPeriodGuard $accountingPeriodGuard,
+        private AuditLogger $auditLogger,
     ) {}
 
     /**
@@ -183,6 +185,82 @@ class PurchaseService
         });
     }
 
+    /**
+     * Replaces the data and lines of a draft. Totals are recalculated; stock and accounts are untouched until posting.
+     *
+     * @param  array{
+     *     supplier_id: int,
+     *     branch_id: int,
+     *     supplier_invoice_no?: string|null,
+     *     invoice_date: string,
+     *     due_date?: string|null,
+     *     tax_rate?: float|int|string|null,
+     *     price_mode?: string|null,
+     *     discount?: int|null,
+     *     note?: string|null,
+     *     lines: list<array{product_id: int, qty: int, unit_cost: int}>
+     * }  $data
+     */
+    public function update(User $user, PurchaseInvoice $purchase, array $data): PurchaseInvoice
+    {
+        $this->assertOwns($user, $purchase);
+        $subscriber = $this->subscriberOrFail($user);
+
+        return DB::transaction(function () use ($user, $subscriber, $purchase, $data): PurchaseInvoice {
+            $draft = $this->lockDraft($purchase, 'edited');
+            $supplier = $this->supplierOrFail($subscriber, (int) $data['supplier_id']);
+            $branchId = (int) $data['branch_id'];
+            $this->assertBranchOwned($subscriber, $branchId);
+
+            $supplierInvoiceNo = filled($data['supplier_invoice_no'] ?? null)
+                ? trim((string) $data['supplier_invoice_no'])
+                : null;
+
+            if ($supplierInvoiceNo !== null) {
+                $this->assertUniqueSupplierInvoice($subscriber->id, $supplier->id, $supplierInvoiceNo, (int) $draft->id);
+            }
+
+            $priceMode = isset($data['price_mode'])
+                ? PurchasePriceMode::from((string) $data['price_mode'])
+                : $draft->price_mode;
+            $taxRate = round((float) ($data['tax_rate'] ?? $draft->tax_rate), 2);
+
+            $draft->forceFill([
+                'supplier_id' => $supplier->id,
+                'branch_id' => $branchId,
+                'supplier_invoice_no' => $supplierInvoiceNo,
+                'invoice_date' => $data['invoice_date'],
+                'due_date' => $data['due_date'] ?? null,
+                'price_mode' => $priceMode,
+                'tax_rate' => $taxRate,
+                'note' => $data['note'] ?? null,
+            ])->save();
+
+            $draft->lines()->delete();
+            $this->syncLines($draft, $subscriber, array_values($data['lines']), $priceMode, $taxRate, max(0, (int) ($data['discount'] ?? 0)));
+
+            return $this->find($user, $draft->fresh() ?? $draft);
+        });
+    }
+
+    public function delete(User $user, PurchaseInvoice $purchase): void
+    {
+        $this->assertOwns($user, $purchase);
+
+        DB::transaction(function () use ($user, $purchase): void {
+            $draft = $this->lockDraft($purchase, 'deleted');
+
+            $this->auditLogger->record($user, 'purchase.draft_deleted', $draft, [
+                'number' => $draft->number,
+                'supplier_id' => (int) $draft->supplier_id,
+                'supplier_invoice_no' => $draft->supplier_invoice_no,
+                'total' => (int) $draft->total,
+            ]);
+
+            $draft->delete();
+        });
+    }
+
     public function post(User $user, PurchaseInvoice $purchase): PurchaseInvoice
     {
         $this->assertOwns($user, $purchase);
@@ -224,6 +302,8 @@ class PurchaseService
                 ]);
             }
 
+            $this->accountingPeriodGuard->assertTodayOpen((int) $locked->subscriber_id);
+
             $payment = SupplierPayment::query()->create([
                 'subscriber_id' => $locked->subscriber_id,
                 'purchase_invoice_id' => $locked->id,
@@ -244,6 +324,19 @@ class PurchaseService
         });
     }
 
+    private function lockDraft(PurchaseInvoice $purchase, string $action): PurchaseInvoice
+    {
+        $locked = PurchaseInvoice::query()->whereKey($purchase->id)->lockForUpdate()->firstOrFail();
+
+        if (! $locked->status->isEditable()) {
+            throw ValidationException::withMessages([
+                'purchase' => ["Only draft purchase invoices can be {$action}."],
+            ]);
+        }
+
+        return $locked;
+    }
+
     private function postDraft(User $user, PurchaseInvoice $purchase): PurchaseInvoice
     {
         if ($purchase->status !== PurchaseInvoiceStatus::Draft) {
@@ -251,6 +344,8 @@ class PurchaseService
                 'purchase' => ['Only draft purchase invoices can be posted.'],
             ]);
         }
+
+        $this->accountingPeriodGuard->assertOpen((int) $purchase->subscriber_id, $purchase->invoice_date->toDateString(), 'invoice_date');
 
         $purchase->loadMissing('lines.product');
 
@@ -461,7 +556,7 @@ class PurchaseService
             ->get(['id', 'supplier_id', 'due_date', 'total', 'returned', 'paid']);
 
         $dueToSuppliers = (int) $dueRows->sum(fn (PurchaseInvoice $p): int => $p->remaining());
-        $nearest = $dueRows->first();
+        $nearest = $dueRows->first(fn (PurchaseInvoice $purchase): bool => $purchase->due_date !== null);
 
         return [
             'month_subtotal' => $monthSubtotal,
@@ -492,13 +587,14 @@ class PurchaseService
         };
     }
 
-    private function assertUniqueSupplierInvoice(int $subscriberId, int $supplierId, string $supplierInvoiceNo): void
+    private function assertUniqueSupplierInvoice(int $subscriberId, int $supplierId, string $supplierInvoiceNo, ?int $exceptId = null): void
     {
         $exists = PurchaseInvoice::query()
             ->where('subscriber_id', $subscriberId)
             ->where('supplier_id', $supplierId)
             ->where('supplier_invoice_no', $supplierInvoiceNo)
             ->where('status', '!=', PurchaseInvoiceStatus::Void)
+            ->when($exceptId !== null, fn ($query) => $query->whereKeyNot($exceptId))
             ->exists();
 
         if ($exists) {
@@ -529,7 +625,7 @@ class PurchaseService
     {
         $subscriber = $this->subscriberOrFail($user);
 
-        if ((int) $purchase->subscriber_id !== (int) $subscriber->id) {
+        if ((int) $purchase->subscriber_id !== (int) $subscriber->id || ! $user->canSeeBranch((int) $purchase->branch_id)) {
             abort(404);
         }
     }

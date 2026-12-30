@@ -3,13 +3,16 @@
 namespace App\Services\Subscriber;
 
 use App\Contracts\Messaging\MessageGateway;
+use App\Enums\Subscriber\InvoiceType;
 use App\Enums\Subscriber\PreferredChannel;
 use App\Models\Subscriber\Appointment;
 use App\Models\Subscriber\Customer;
+use App\Models\Subscriber\Invoice;
 use App\Models\Subscriber\NotificationLog;
 use App\Models\Subscriber\Order;
 use App\Models\Subscriber\Subscriber;
 use App\Models\Subscriber\SubscriberSetting;
+use App\Support\BusinessTime;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
 
@@ -154,7 +157,7 @@ class CustomerMessagingService
             'order_number' => $order->number,
         ]);
 
-        return $this->dispatch(
+        return $this->assertSent($this->dispatch(
             $subscriber,
             $customer,
             $channel,
@@ -164,7 +167,80 @@ class CustomerMessagingService
                 'order_id' => $order->id,
                 'order_number' => $order->number,
             ],
-        );
+        ));
+    }
+
+    /**
+     * @return array{channel: string, template: string, log: NotificationLog}
+     */
+    public function sendOrderMessage(Order $order, string $message): array
+    {
+        $order->loadMissing(['customer', 'subscriber']);
+
+        if ($order->customer === null || $order->subscriber === null) {
+            throw ValidationException::withMessages([
+                'order' => ['Order customer is required to send a notification.'],
+            ]);
+        }
+
+        return $this->assertSent($this->dispatch(
+            $order->subscriber,
+            $order->customer,
+            $this->resolveChannel($order->customer),
+            'order_custom',
+            $message,
+            [
+                'order_id' => $order->id,
+                'order_number' => $order->number,
+            ],
+        ));
+    }
+
+    /**
+     * @return array{channel: string, template: string, log: NotificationLog}
+     */
+    public function sendInvoice(Invoice $invoice): array
+    {
+        $invoice->loadMissing(['customer', 'subscriber']);
+
+        $customer = $invoice->customer;
+        $subscriber = $invoice->subscriber;
+
+        if ($customer === null || $subscriber === null) {
+            throw ValidationException::withMessages([
+                'invoice' => ['Invoice customer is required to send it.'],
+            ]);
+        }
+
+        $lines = [
+            'مرحبًا '.$customer->name.'، '.$invoice->type->labelAr().' رقم '.$invoice->number.' من '.$subscriber->name.' بتاريخ '
+                .($invoice->issued_at?->copy()->timezone(BusinessTime::TIMEZONE)->format('Y-m-d') ?? '').'.',
+            'الإجمالي شامل الضريبة: '.$this->formatSar((int) $invoice->total).'.',
+        ];
+
+        if ($invoice->type !== InvoiceType::Credit) {
+            if ((int) $invoice->insurance_share > 0) {
+                $lines[] = 'على التأمين: '.$this->formatSar((int) $invoice->insurance_share).'.';
+            }
+
+            $lines[] = 'المدفوع: '.$this->formatSar((int) $invoice->paid).'.';
+
+            if ($invoice->balanceDue() > 0) {
+                $lines[] = 'المتبقي: '.$this->formatSar($invoice->balanceDue()).'.';
+            }
+        }
+
+        return $this->assertSent($this->dispatch(
+            $subscriber,
+            $customer,
+            $this->resolveChannel($customer),
+            'invoice',
+            implode("\n", $lines),
+            [
+                'invoice_id' => $invoice->id,
+                'invoice_number' => $invoice->number,
+            ],
+        ));
     }
 
     /**
@@ -238,6 +314,28 @@ class CustomerMessagingService
             'template' => $template,
             'log' => $log->fresh(),
         ];
+    }
+
+    /**
+     * The attempt stays in the notification log, but the sender must not be told it went out.
+     *
+     * @param  array{channel: string, template: string, log: NotificationLog}  $result
+     * @return array{channel: string, template: string, log: NotificationLog}
+     */
+    private function assertSent(array $result): array
+    {
+        if ($result['log']->status === 'failed') {
+            throw ValidationException::withMessages([
+                'message' => ['The message could not be delivered.'],
+            ]);
+        }
+
+        return $result;
+    }
+
+    private function formatSar(int $halalas): string
+    {
+        return number_format($halalas / 100, 2).' ر.س';
     }
 
     /**

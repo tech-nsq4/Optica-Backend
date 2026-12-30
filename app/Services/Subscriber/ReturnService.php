@@ -30,6 +30,7 @@ class ReturnService
         private AuditLogger $auditLogger,
         private SalesCommissionService $salesCommissionService,
         private JournalPostingService $journalPostingService,
+        private AccountingPeriodGuard $accountingPeriodGuard,
     ) {}
 
     /**
@@ -81,7 +82,7 @@ class ReturnService
             'already_refunded' => $alreadyRefunded,
             'paid' => (int) $invoice->paid,
             'insurance_share' => (int) $invoice->insurance_share,
-            'requires_approval_above' => self::MANAGER_APPROVAL_HALALAS,
+            'requires_approval_above' => $this->returnApprovalThreshold($user),
         ];
     }
 
@@ -98,6 +99,7 @@ class ReturnService
     {
         $invoice = $this->invoiceService->findForSubscriber($user, $invoice);
         $this->assertSaleInvoice($invoice);
+        $this->accountingPeriodGuard->assertTodayOpen((int) $invoice->subscriber_id);
 
         $reason = ReturnReason::from((string) $data['reason']);
         $refundMethod = (string) $data['refund_method'];
@@ -182,6 +184,11 @@ class ReturnService
             $alreadyRefunded = $this->alreadyRefundedToCustomer($locked);
             $customerRefundable = max(0, (int) $locked->paid - $alreadyRefunded);
             $customerRefund = min(max(0, $total - $insurancePart), $customerRefundable);
+            $refundsByMethod = $this->refundsByMethod($locked, $customerRefund, $refundMethod);
+
+            if (isset($refundsByMethod[PaymentMethod::Cash->value])) {
+                $this->assertCashRefundAllowed($user);
+            }
 
             $subscriber = $user->subscriber;
             if ($subscriber === null) {
@@ -273,12 +280,12 @@ class ReturnService
                 }
             }
 
-            if ($customerRefund > 0) {
+            foreach ($refundsByMethod as $method => $amount) {
                 Payment::query()->create([
                     'subscriber_id' => $subscriber->id,
                     'invoice_id' => $credit->id,
-                    'method' => $this->refundPaymentMethod($refundMethod),
-                    'amount' => $customerRefund,
+                    'method' => PaymentMethod::from($method),
+                    'amount' => $amount,
                     'reference' => null,
                     'status' => PaymentStatus::Captured,
                     'meta' => [
@@ -314,10 +321,8 @@ class ReturnService
      */
     private function assertReturnAllowed(User $user, int $total, string $refundMethod, array $data): void
     {
-        if ($refundMethod === 'cash' && $user->role_id !== null && ! $user->hasPermission('returns.cash_refund')) {
-            throw ValidationException::withMessages([
-                'refund_method' => ['You do not have permission for cash refunds.'],
-            ]);
+        if ($refundMethod === 'cash') {
+            $this->assertCashRefundAllowed($user);
         }
 
         $threshold = $this->returnApprovalThreshold($user);
@@ -339,6 +344,15 @@ class ReturnService
         if (blank($data['approval_pin'] ?? null)) {
             throw ValidationException::withMessages([
                 'approval_pin' => ['Manager approval PIN is required for returns above 1000 SAR.'],
+            ]);
+        }
+    }
+
+    private function assertCashRefundAllowed(User $user): void
+    {
+        if ($user->role_id !== null && ! $user->hasPermission('returns.cash_refund')) {
+            throw ValidationException::withMessages([
+                'refund_method' => ['You do not have permission for cash refunds.'],
             ]);
         }
     }
@@ -372,6 +386,7 @@ class ReturnService
     {
         $invoice = $this->invoiceService->findForSubscriber($user, $invoice);
         $this->assertSaleInvoice($invoice);
+        $this->accountingPeriodGuard->assertTodayOpen((int) $invoice->subscriber_id);
 
         $linesInput = array_values($data['lines']);
         if ($linesInput === []) {
@@ -505,12 +520,51 @@ class ReturnService
         });
     }
 
-    private function refundPaymentMethod(string $refundMethod): PaymentMethod
+    /**
+     * Splits the refund over the payment methods it leaves from. "original" pays back what each method
+     * collected and has not refunded yet; anything the recorded payments do not cover leaves from cash.
+     *
+     * @return array<string, int>
+     */
+    private function refundsByMethod(Invoice $sale, int $amount, string $refundMethod): array
     {
-        return match ($refundMethod) {
-            'cash', 'store_credit' => PaymentMethod::Cash,
-            default => PaymentMethod::Cash,
-        };
+        $refunds = [];
+
+        if ($refundMethod === 'original' && $amount > 0) {
+            $refunded = Payment::query()
+                ->whereHas('invoice', function ($query) use ($sale): void {
+                    $query->where('original_invoice_id', $sale->id)
+                        ->where('type', InvoiceType::Credit->value);
+                })
+                ->where('status', PaymentStatus::Captured->value)
+                ->get()
+                ->groupBy(fn (Payment $payment): string => $payment->method->value)
+                ->map(fn ($payments): int => (int) $payments->sum('amount'));
+
+            $collected = $sale->payments()
+                ->where('status', PaymentStatus::Captured->value)
+                ->where('method', '!=', PaymentMethod::Insurance->value)
+                ->orderBy('id')
+                ->get()
+                ->groupBy(fn (Payment $payment): string => $payment->method->value)
+                ->map(fn ($payments): int => (int) $payments->sum('amount'));
+
+            foreach ($collected as $method => $total) {
+                $share = min($amount, max(0, $total - (int) $refunded->get($method, 0)));
+
+                if ($share > 0) {
+                    $refunds[$method] = $share;
+                    $amount -= $share;
+                }
+            }
+        }
+
+        if ($amount > 0) {
+            $cash = PaymentMethod::Cash->value;
+            $refunds[$cash] = ($refunds[$cash] ?? 0) + $amount;
+        }
+
+        return $refunds;
     }
 
     private function returnedQtyForLine(int $invoiceLineId): int

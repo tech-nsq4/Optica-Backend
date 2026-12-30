@@ -55,6 +55,16 @@ class ClaimResource extends JsonResource
                 'code' => $this->branch->code,
                 'name' => $this->branch->name,
             ]),
+            'prescription_id' => $this->prescription_id,
+            'preauth' => $this->whenLoaded('preauth', fn (): ?array => $this->preauth === null ? null : [
+                'id' => $this->preauth->id,
+                'number' => $this->preauth->number,
+                'approved_amount' => (int) $this->preauth->approved_amount,
+            ]),
+            'used_by_invoice' => $this->whenLoaded('usedByClaim', fn (): ?array => $this->usedByClaim?->invoice === null ? null : [
+                'id' => $this->usedByClaim->invoice->id,
+                'number' => $this->usedByClaim->invoice->number,
+            ]),
             'created_at' => $this->created_at?->toIso8601String(),
             'updated_at' => $this->updated_at?->toIso8601String(),
         ];

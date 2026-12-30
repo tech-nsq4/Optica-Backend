@@ -3,6 +3,7 @@
 use App\Enums\Subscriber\VatCategory;
 use App\Models\Subscriber\Branch;
 use App\Models\Subscriber\JournalLine;
+use App\Models\Subscriber\Payment;
 use App\Models\Subscriber\Product;
 use App\Models\Subscriber\Role;
 use App\Models\Subscriber\Stock;
@@ -12,6 +13,7 @@ use App\Services\Subscriber\CategoryService;
 use App\Services\Subscriber\RoleService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
+use Illuminate\Testing\TestResponse;
 use Laravel\Sanctum\Sanctum;
 
 uses(RefreshDatabase::class);
@@ -256,4 +258,122 @@ it('opens mada and card balances on their own accounts when auto journal starts'
 
     expect(cardSettlementNetByCode('opening', $ctx['branch']->id))
         ->toMatchArray(['1120201' => 37500, '1120202' => 57500]);
+});
+
+/**
+ * @param  array{subscriber: Subscriber, branch: Branch}  $ctx
+ * @param  array<string, mixed>  $payment
+ */
+function sellFrameWith(array $ctx, array $payment): TestResponse
+{
+    return test()->postJson('/api/v1/subscriber/sales', [
+        'idempotency_key' => (string) Str::uuid(),
+        'branch_id' => $ctx['branch']->id,
+        'lines' => [['product_id' => Product::query()->where('subscriber_id', $ctx['subscriber']->id)->value('id'), 'qty' => 1]],
+        'payments' => [['amount' => 57500, ...$payment]],
+    ]);
+}
+
+it('posts each payment method to its own account, including payloads of older screens', function (array $payment, string $method, string $account) {
+    $ctx = cardSettlementContext();
+
+    sellFrameWith($ctx, $payment)->assertCreated();
+
+    $saved = Payment::query()->latest('id')->firstOrFail();
+
+    expect($saved->method->value)->toBe($method)
+        ->and(cardSettlementNetByCode('invoice', $saved->invoice_id)[$account] ?? 0)->toBe(57500)
+        ->and(cardSettlementNetByCode('invoice', $saved->invoice_id))->when(
+            $account !== '1120204',
+            fn ($totals) => $totals->not->toHaveKey('1120204'),
+        );
+})->with([
+    'mada' => [['method' => 'mada', 'reference' => '418273'], 'mada', '1120201'],
+    'visa' => [['method' => 'card', 'reference' => '418273'], 'card', '1120202'],
+    'transfer' => [['method' => 'transfer', 'reference' => 'TRX-1'], 'transfer', '1120204'],
+    'tamara' => [['method' => 'tamara', 'reference' => 'TAM-1'], 'tamara', '1176'],
+    'tabby' => [['method' => 'tabby', 'reference' => 'TAB-1'], 'tabby', '1176'],
+    'old mada' => [['method' => 'card', 'reference' => '418273', 'meta' => ['provider' => 'mada']], 'mada', '1120201'],
+    'old tamara' => [['method' => 'transfer', 'reference' => 'TAM-2', 'meta' => ['provider' => 'tamara']], 'tamara', '1176'],
+    'old tabby' => [['method' => 'card', 'reference' => 'TAB-222', 'meta' => ['provider' => 'tabby']], 'tabby', '1176'],
+]);
+
+it('requires the installment order number', function (string $method) {
+    $ctx = cardSettlementContext();
+
+    sellFrameWith($ctx, ['method' => $method])
+        ->assertStatus(422)
+        ->assertJsonPath('errors', ['payments.0.reference' => ['The installment order number is required.']]);
+})->with(['tamara', 'tabby']);
+
+it('settles an installment provider up to what it owes the branch and gives it back on void', function () {
+    $ctx = cardSettlementContext();
+    sellFrameWith($ctx, ['method' => 'tamara', 'reference' => 'TAM-1'])->assertCreated();
+    $settle = fn (array $data = []) => $this->postJson('/api/v1/subscriber/treasury/provider-settlements', [
+        'branch_id' => $ctx['branch']->id,
+        'provider' => 'tamara',
+        'settle_date' => $ctx['today'],
+        'gross' => 57500,
+        ...$data,
+    ]);
+
+    $before = $this->getJson('/api/v1/subscriber/treasury')
+        ->assertOk()
+        ->assertJsonPath('data.providers.in', 57500)
+        ->assertJsonPath('data.provider_balances.0', ['branch_id' => $ctx['branch']->id, 'name' => $ctx['branch']->name, 'tamara' => 57500, 'tabby' => 0])
+        ->assertJsonPath('data.provider_balances.1.tamara', 0)
+        ->json('data');
+
+    $settle(['gross' => 57501])
+        ->assertStatus(422)
+        ->assertJsonPath('errors.gross.0', 'The settlement exceeds the branch tamara balance of 575.00 SAR.');
+    $settle(['provider' => 'tabby', 'gross' => 100])
+        ->assertStatus(422)
+        ->assertJsonPath('errors.gross.0', 'The settlement exceeds the branch tabby balance of 0.00 SAR.');
+    $settle(['branch_id' => $ctx['otherBranch']->id])->assertStatus(422)->assertJsonValidationErrors('gross');
+    $settle(['settle_date' => now('Asia/Riyadh')->subDay()->toDateString()])->assertStatus(422)->assertJsonValidationErrors('gross');
+    $settle(['settle_date' => now('Asia/Riyadh')->addDay()->toDateString()])
+        ->assertStatus(422)
+        ->assertJsonPath('errors.settle_date.0', 'The settlement date cannot be in the future.');
+
+    $id = $settle(['fee' => 3000, 'fee_tax' => 450])->assertCreated()->json('data.settlement.id');
+
+    expect(cardSettlementNetByCode('provider_settlement', $id))
+        ->toMatchArray(['1120204' => 54050, '1176' => -57500]);
+    $settle(['gross' => 1])->assertStatus(422);
+    $this->getJson('/api/v1/subscriber/treasury')
+        ->assertOk()
+        ->assertJsonPath('data.providers.closing', 0)
+        ->assertJsonPath('data.bank.in', $before['bank']['in'] + 54050)
+        ->assertJsonPath('data.provider_balances.0.tamara', 0);
+
+    $this->postJson('/api/v1/subscriber/treasury/provider-settlements/'.$id.'/void', ['reason' => 'خطأ'])->assertOk();
+    $this->getJson('/api/v1/subscriber/treasury')->assertOk()->assertJsonPath('data.provider_balances.0.tamara', 57500);
+});
+
+it('returns an installment sale to the provider and not to the bank', function () {
+    $ctx = cardSettlementContext();
+    sellFrameWith($ctx, ['method' => 'tabby', 'reference' => 'TAB-1'])->assertCreated();
+    $sale = Payment::query()->latest('id')->firstOrFail()->invoice;
+
+    $creditId = $this->postJson('/api/v1/subscriber/invoices/'.$sale->id.'/credit-notes', [
+        'reason' => 'changed_mind',
+        'refund_method' => 'original',
+        'lines' => [['invoice_line_id' => $sale->lines()->value('id'), 'qty' => 1]],
+    ])->assertCreated()->json('data.invoice.id');
+
+    expect(cardSettlementNetByCode('invoice', $creditId)['1176'])->toBe(-57500);
+    $this->getJson('/api/v1/subscriber/treasury')->assertOk()->assertJsonPath('data.provider_balances.0.tabby', 0);
+});
+
+it('opens the installment balance on its own account when auto journal starts', function () {
+    $ctx = cardSettlementContext(autoJournal: false);
+    sellFrameWith($ctx, ['method' => 'tabby', 'reference' => 'TAB-1'])->assertCreated();
+
+    $accounts = collect($this->getJson('/api/v1/subscriber/journal/accounts')->assertOk()->json('data.accounts'))->keyBy('code');
+    expect($accounts['1176']['operational'])->toBe(57500);
+
+    $this->postJson('/api/v1/subscriber/journal/auto/start')->assertOk();
+
+    expect(cardSettlementNetByCode('opening', $ctx['branch']->id))->toMatchArray(['1176' => 57500, '1120201' => 57500]);
 });

@@ -43,6 +43,7 @@ class TreasuryController extends Controller
                 'locked_until' => $summary['locked_until'],
                 'entries' => TreasuryEntryResource::collection($summary['entries'])->resolve(),
                 'provider_settlements' => ProviderSettlementResource::collection($summary['provider_settlements'])->resolve(),
+                'provider_balances' => $summary['provider_balances'],
                 'card_settlements' => CardSettlementResource::collection($summary['card_settlements'])->resolve(),
             ],
         );

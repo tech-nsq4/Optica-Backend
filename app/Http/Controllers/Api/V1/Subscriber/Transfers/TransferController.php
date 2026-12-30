@@ -7,11 +7,13 @@ use App\Http\Requests\Api\V1\Subscriber\Transfers\IndexTransferRequest;
 use App\Http\Requests\Api\V1\Subscriber\Transfers\ReceiveTransferRequest;
 use App\Http\Requests\Api\V1\Subscriber\Transfers\StoreTransferRequest;
 use App\Http\Resources\Api\V1\Subscriber\TransferResource;
+use App\Models\Subscriber\Branch;
 use App\Models\Subscriber\Transfer;
 use App\Models\User;
 use App\Services\Subscriber\TransferService;
 use App\Support\Api\ApiResponse;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 
 class TransferController extends Controller
 {
@@ -37,6 +39,21 @@ class TransferController extends Controller
                 'total' => $paginator->total(),
                 'last_page' => $paginator->lastPage(),
             ],
+        );
+    }
+
+    public function branches(Request $request): JsonResponse
+    {
+        /** @var User $user */
+        $user = $request->user();
+
+        return ApiResponse::success(
+            'Transfer branches retrieved successfully.',
+            ['branches' => $this->transferService->branches($user)->map(fn (Branch $branch): array => [
+                'id' => $branch->id,
+                'code' => $branch->code,
+                'name' => $branch->name,
+            ])->all()],
         );
     }
 

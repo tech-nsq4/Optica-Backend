@@ -54,7 +54,7 @@ it('lists team members with usage and creates an employee', function () {
 
     $this->postJson('/api/v1/subscriber/team', [
         'name' => 'سلطان العمري',
-        'phone' => '533310987',
+        'phone' => '0533310987',
         'password' => 'Secret12',
         'password_confirmation' => 'Secret12',
         'role_id' => $ctx['cashierRole']->id,

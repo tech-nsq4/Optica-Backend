@@ -18,6 +18,10 @@ class DocumentController extends Controller
         /** @var User $user */
         $user = request()->user();
 
+        if (request()->query('format') === 'html') {
+            return $this->documentPdfService->invoiceHtmlResponse($user, $invoice);
+        }
+
         return $this->documentPdfService->invoicePdfResponse($user, $invoice);
     }
 
@@ -25,6 +29,10 @@ class DocumentController extends Controller
     {
         /** @var User $user */
         $user = request()->user();
+
+        if (request()->query('format') === 'html') {
+            return $this->documentPdfService->prescriptionHtmlResponse($user, $prescription);
+        }
 
         return $this->documentPdfService->prescriptionPdfResponse($user, $prescription);
     }

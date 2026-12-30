@@ -40,7 +40,7 @@ class StoreSubscriberRequest extends FormRequest
             'owner_must_change_password' => ['sometimes', 'boolean'],
             'plan_id' => ['required', 'integer', Rule::exists('plans', 'id')->whereNull('deleted_at')],
             'branch_count' => ['nullable', 'integer', 'min:1', 'max:100'],
-            'start_mode' => ['nullable', Rule::in(['trial_14', 'trial_30', 'paid'])],
+            'start_mode' => ['nullable', Rule::in(['trial_7', 'trial_14', 'trial_30', 'paid'])],
             'discount_pct' => ['nullable', 'numeric', 'min:0', 'max:100'],
             'billing_period' => ['nullable', Rule::in(['monthly', 'yearly'])],
             'create_default_roles' => ['sometimes', 'boolean'],
@@ -55,6 +55,29 @@ class StoreSubscriberRequest extends FormRequest
             $this->merge([
                 'owner_phone' => PhoneNormalizer::saudiMobile((string) $this->input('owner_phone')),
             ]);
+        }
+
+        if (! $this->filled('start_mode') && $this->has('trial_days')) {
+            $this->merge([
+                'start_mode' => match ((int) $this->input('trial_days')) {
+                    7 => 'trial_7',
+                    30 => 'trial_30',
+                    0 => 'paid',
+                    default => 'trial_14',
+                },
+            ]);
+        }
+
+        if ($this->has('setup_roles') && ! $this->has('create_default_roles')) {
+            $this->merge(['create_default_roles' => $this->boolean('setup_roles')]);
+        }
+
+        if ($this->has('setup_products') && ! $this->has('seed_sample_catalog')) {
+            $this->merge(['seed_sample_catalog' => $this->boolean('setup_products')]);
+        }
+
+        if ($this->has('send_welcome') && ! $this->has('send_welcome_message')) {
+            $this->merge(['send_welcome_message' => $this->boolean('send_welcome')]);
         }
     }
 }

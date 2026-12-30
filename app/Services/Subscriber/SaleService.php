@@ -39,9 +39,11 @@ class SaleService
         private AuditLogger $auditLogger,
         private FollowUpService $followUpService,
         private InsuranceClaimService $insuranceClaimService,
+        private InsurancePreauthorizationService $insurancePreauthorizationService,
         private SalesCommissionService $salesCommissionService,
         private LensOptionService $lensOptionService,
         private JournalPostingService $journalPostingService,
+        private AccountingPeriodGuard $accountingPeriodGuard,
     ) {}
 
     /**
@@ -61,6 +63,8 @@ class SaleService
         if ($existing !== null) {
             return $existing->load(['lines', 'payments', 'customer', 'branch', 'order.items', 'order.lab', 'salesperson']);
         }
+
+        $this->accountingPeriodGuard->assertTodayOpen($subscriber->id);
 
         $branch = $this->branchForSubscriber($subscriber, (int) $data['branch_id']);
         $customer = $this->resolveCustomer($subscriber, $data['customer_id'] ?? null);
@@ -236,6 +240,24 @@ class SaleService
                 return $again->load(['lines', 'payments', 'customer', 'branch', 'order.items', 'order.lab', 'salesperson']);
             }
 
+            $prescriptionId = array_key_exists('prescription_id', $data) && $data['prescription_id'] !== null
+                ? (int) $data['prescription_id']
+                : (
+                    is_array($orderInput) && array_key_exists('prescription_id', $orderInput) && $orderInput['prescription_id'] !== null
+                        ? (int) $orderInput['prescription_id']
+                        : null
+                );
+
+            $preauth = $insuranceShare > 0
+                ? $this->insurancePreauthorizationService->lockForSale(
+                    $customer,
+                    $branch->id,
+                    $prescriptionId,
+                    isset($data['preauth_id']) ? (int) $data['preauth_id'] : null,
+                    $insuranceShare,
+                )
+                : null;
+
             $seq = $this->sequenceService->next($subscriber->id, $branch->id, SequenceType::Invoice);
             $number = $this->sequenceService->formatInvoiceNumber($branch->id, (string) $branch->code, $seq);
 
@@ -387,20 +409,12 @@ class SaleService
                 );
             }
 
-            $prescriptionId = array_key_exists('prescription_id', $data) && $data['prescription_id'] !== null
-                ? (int) $data['prescription_id']
-                : (
-                    is_array($orderInput) && array_key_exists('prescription_id', $orderInput) && $orderInput['prescription_id'] !== null
-                        ? (int) $orderInput['prescription_id']
-                        : null
-                );
-
             if ($prescriptionId !== null) {
                 $this->followUpService->markSoldForPrescription($user, $prescriptionId, $invoice);
             }
 
             if ($insuranceShare > 0) {
-                $this->insuranceClaimService->createDraftFromInvoice($user, $invoice);
+                $this->insuranceClaimService->createDraftFromInvoice($user, $invoice, $preauth);
             }
 
             $this->journalPostingService->postSale($invoice, $user->id);
@@ -648,6 +662,13 @@ class SaleService
                         "payments.{$index}.reference" => ['Transfer reference is required.'],
                     ]);
                 }
+            }
+
+            if (in_array($method, [PaymentMethod::Tamara->value, PaymentMethod::Tabby->value], true)
+                && trim((string) ($payment['reference'] ?? '')) === '') {
+                throw ValidationException::withMessages([
+                    "payments.{$index}.reference" => ['The installment order number is required.'],
+                ]);
             }
 
             if ($method === PaymentMethod::Insurance->value) {

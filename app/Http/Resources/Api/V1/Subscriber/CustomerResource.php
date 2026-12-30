@@ -41,6 +41,7 @@ class CustomerResource extends JsonResource
                 'name' => $this->lastBranch->name,
             ]),
             'total_purchases' => (int) $this->total_purchases,
+            'visits_count' => (int) ($this->visits_count ?? $this->prescriptions_count ?? 0),
             'currency' => 'SAR',
             'insurance' => $this->whenLoaded(
                 'currentInsurance',
@@ -48,7 +49,8 @@ class CustomerResource extends JsonResource
                     ? null
                     : (new CustomerInsuranceResource($this->currentInsurance))->resolve(),
             ),
-            'last_exam_at' => null,
+            'last_exam_at' => $this->last_exam_at?->toIso8601String(),
+            'last_exam_date' => $this->last_exam_at?->toDateString(),
             'next_exam_at' => null,
             'archived_at' => $this->archived_at?->toIso8601String(),
             'created_at' => $this->created_at?->toIso8601String(),

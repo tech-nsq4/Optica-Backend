@@ -178,6 +178,39 @@ it('creates a subscriber with trial subscription and main branch', function () {
     ]);
 });
 
+it('accepts the super admin store form aliases and seeds the sample catalog', function () {
+    $admin = Admin::factory()->create();
+    $plan = Plan::factory()->create();
+    $city = City::factory()->create();
+
+    Sanctum::actingAs($admin, ['admin']);
+
+    $this->postJson('/api/v1/admin/subscribers', [
+        'name' => 'محل الكتالوج',
+        'slug' => 'catalog-shop',
+        'city_id' => $city->id,
+        'owner_name' => 'مالك الكتالوج',
+        'owner_phone' => '509990001',
+        'owner_password' => 'Secret123',
+        'owner_password_confirmation' => 'Secret123',
+        'plan_id' => $plan->id,
+        'trial_days' => 7,
+        'setup_products' => true,
+        'send_welcome' => true,
+    ])
+        ->assertCreated()
+        ->assertJsonPath('data.subscriber.slug', 'catalog-shop')
+        ->assertJsonPath('data.subscriber.status', 'trial');
+
+    $this->assertDatabaseHas('products', [
+        'sku' => 'FR-SAMPLE-1',
+    ]);
+    $this->assertDatabaseHas('notifications_log', [
+        'template' => 'owner_welcome',
+        'status' => 'pending',
+    ]);
+});
+
 it('creates a subscriber owner who can log in with the admin-provided password', function () {
     $admin = Admin::factory()->create();
     $plan = Plan::factory()->create(['slug' => 'starter']);

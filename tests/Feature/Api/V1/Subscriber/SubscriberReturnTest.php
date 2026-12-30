@@ -2,6 +2,7 @@
 
 use App\Enums\Subscriber\InvoicePaymentStatus;
 use App\Enums\Subscriber\InvoiceType;
+use App\Enums\Subscriber\PaymentStatus;
 use App\Enums\Subscriber\StockMovementType;
 use App\Enums\Subscriber\VatCategory;
 use App\Models\Subscriber\Branch;
@@ -9,7 +10,9 @@ use App\Models\Subscriber\Brand;
 use App\Models\Subscriber\Customer;
 use App\Models\Subscriber\Invoice;
 use App\Models\Subscriber\InvoiceLine;
+use App\Models\Subscriber\Payment;
 use App\Models\Subscriber\Product;
+use App\Models\Subscriber\Role;
 use App\Models\Subscriber\Stock;
 use App\Models\Subscriber\StockMovement;
 use App\Models\Subscriber\Subscriber;
@@ -139,6 +142,190 @@ function returnContext(): array
 
     return compact('user', 'branch', 'customer', 'product', 'lens', 'invoice', 'frameLine', 'lensLine');
 }
+
+/**
+ * Turns the context invoice into a fully paid two-frame sale (2 x 115.00) collected by the given payments.
+ *
+ * @param  array{user: User, invoice: Invoice, frameLine: InvoiceLine, lensLine: InvoiceLine}  $ctx
+ * @param  array<string, int>  $payments
+ */
+function payReturnInvoice(array $ctx, array $payments): void
+{
+    $ctx['lensLine']->delete();
+    $ctx['frameLine']->update([
+        'qty' => 2,
+        'unit_price' => 10000,
+        'taxable' => 20000,
+        'vat' => 3000,
+        'total' => 23000,
+    ]);
+    $ctx['invoice']->update([
+        'gross' => 20000,
+        'taxable' => 20000,
+        'vat' => 3000,
+        'total' => 23000,
+        'insurance_share' => 0,
+        'paid' => array_sum($payments),
+        'payment_status' => InvoicePaymentStatus::Paid,
+    ]);
+
+    foreach ($payments as $method => $amount) {
+        Payment::query()->create([
+            'subscriber_id' => $ctx['invoice']->subscriber_id,
+            'invoice_id' => $ctx['invoice']->id,
+            'method' => $method,
+            'amount' => $amount,
+            'status' => PaymentStatus::Captured,
+            'user_id' => $ctx['user']->id,
+        ]);
+    }
+}
+
+/**
+ * @param  array{invoice: Invoice, frameLine: InvoiceLine}  $ctx
+ * @return array<string, mixed>
+ */
+function frameReturnPayload(array $ctx, int $qty, string $refundMethod): array
+{
+    return [
+        'lines' => [['invoice_line_id' => $ctx['frameLine']->id, 'qty' => $qty, 'restock' => true]],
+        'reason' => 'changed_mind',
+        'refund_method' => $refundMethod,
+    ];
+}
+
+/**
+ * @param  list<string>  $permissions
+ */
+function returnClerk(Subscriber $subscriber, array $permissions, int $maxReturnAmount = 0): User
+{
+    $role = Role::query()->create([
+        'subscriber_id' => $subscriber->id,
+        'key' => 'return_clerk',
+        'name' => 'موظف مرتجعات',
+        'is_system' => false,
+        'permissions' => $permissions,
+    ]);
+    $role->limits()->create([
+        'max_discount_pct' => 0,
+        'max_return_amount' => $maxReturnAmount,
+        'invoice_days' => 0,
+    ]);
+
+    return User::factory()->forSubscriber($subscriber)->create([
+        'all_branches' => true,
+        'role_id' => $role->id,
+    ]);
+}
+
+/**
+ * @return array<string, int>
+ */
+function refundedByMethod(int $creditNoteId): array
+{
+    return Payment::query()
+        ->where('invoice_id', $creditNoteId)
+        ->orderBy('id')
+        ->get()
+        ->mapWithKeys(fn (Payment $payment): array => [$payment->method->value => (int) $payment->amount])
+        ->all();
+}
+
+it('refunds a card sale to the card when the original method is chosen', function () {
+    $ctx = returnContext();
+    payReturnInvoice($ctx, ['card' => 23000]);
+
+    $creditId = $this->postJson(
+        '/api/v1/subscriber/invoices/'.$ctx['invoice']->id.'/credit-notes',
+        frameReturnPayload($ctx, 1, 'original'),
+    )->assertCreated()->json('data.invoice.id');
+
+    expect(refundedByMethod($creditId))->toBe(['card' => 11500]);
+});
+
+it('refunds cash from the drawer for a card sale when cash is chosen', function () {
+    $ctx = returnContext();
+    payReturnInvoice($ctx, ['card' => 23000]);
+
+    $creditId = $this->postJson(
+        '/api/v1/subscriber/invoices/'.$ctx['invoice']->id.'/credit-notes',
+        frameReturnPayload($ctx, 1, 'cash'),
+    )->assertCreated()->json('data.invoice.id');
+
+    expect(refundedByMethod($creditId))->toBe(['cash' => 11500]);
+});
+
+it('never refunds a method more than it collected across partial returns', function () {
+    $ctx = returnContext();
+    payReturnInvoice($ctx, ['mada' => 15000, 'cash' => 8000]);
+    $url = '/api/v1/subscriber/invoices/'.$ctx['invoice']->id.'/credit-notes';
+
+    $firstId = $this->postJson($url, frameReturnPayload($ctx, 1, 'original'))->assertCreated()->json('data.invoice.id');
+    $secondId = $this->postJson($url, frameReturnPayload($ctx, 1, 'original'))->assertCreated()->json('data.invoice.id');
+
+    expect(refundedByMethod($firstId))->toBe(['mada' => 11500])
+        ->and(refundedByMethod($secondId))->toBe(['mada' => 3500, 'cash' => 8000])
+        ->and($ctx['invoice']->fresh()->payment_status)->toBe(InvoicePaymentStatus::Refunded);
+
+    $this->postJson($url, frameReturnPayload($ctx, 1, 'original'))
+        ->assertUnprocessable()
+        ->assertJsonValidationErrors(['lines.0.qty']);
+});
+
+it('refunds from cash when the sale has no recorded payments', function () {
+    $ctx = returnContext();
+    payReturnInvoice($ctx, []);
+    $ctx['invoice']->update(['paid' => 23000]);
+
+    $creditId = $this->postJson(
+        '/api/v1/subscriber/invoices/'.$ctx['invoice']->id.'/credit-notes',
+        frameReturnPayload($ctx, 1, 'original'),
+    )->assertCreated()->json('data.invoice.id');
+
+    expect(refundedByMethod($creditId))->toBe(['cash' => 11500]);
+});
+
+it('requires the cash refund permission when the original method is cash', function () {
+    $ctx = returnContext();
+    payReturnInvoice($ctx, ['cash' => 23000]);
+    Sanctum::actingAs(returnClerk($ctx['user']->subscriber, ['returns.create', 'invoices.view']), ['subscriber']);
+
+    $this->postJson(
+        '/api/v1/subscriber/invoices/'.$ctx['invoice']->id.'/credit-notes',
+        frameReturnPayload($ctx, 1, 'original'),
+    )->assertUnprocessable()->assertJsonValidationErrors(['refund_method']);
+
+    expect(Invoice::query()->where('type', InvoiceType::Credit->value)->count())->toBe(0);
+});
+
+it('returns the approval limit of the current role', function () {
+    $ctx = returnContext();
+    Sanctum::actingAs(returnClerk($ctx['user']->subscriber, ['returns.create'], 30000), ['subscriber']);
+
+    $this->getJson('/api/v1/subscriber/invoices/'.$ctx['invoice']->id.'/return')
+        ->assertOk()
+        ->assertJsonPath('data.requires_approval_above', 30000);
+});
+
+it('lists the credit notes of an invoice for its shop only', function () {
+    $ctx = returnContext();
+    payReturnInvoice($ctx, ['cash' => 23000]);
+    $url = '/api/v1/subscriber/invoices/'.$ctx['invoice']->id.'/credit-notes';
+
+    $this->getJson($url)->assertOk()->assertJsonCount(0, 'data.invoices');
+
+    $this->postJson($url, frameReturnPayload($ctx, 1, 'cash'))->assertCreated();
+
+    $this->getJson($url)
+        ->assertOk()
+        ->assertJsonCount(1, 'data.invoices')
+        ->assertJsonPath('data.invoices.0.number', 'CN-B1-000001')
+        ->assertJsonPath('data.invoices.0.type', 'credit');
+
+    $foreign = Invoice::factory()->create(['number' => 'INV-FOREIGN']);
+
+    $this->getJson('/api/v1/subscriber/invoices/'.$foreign->id.'/credit-notes')->assertNotFound();
+});
 
 it('returns return context with remaining quantities', function () {
     $ctx = returnContext();

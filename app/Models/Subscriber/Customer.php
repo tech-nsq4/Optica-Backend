@@ -116,6 +116,22 @@ class Customer extends Model
     }
 
     /**
+     * @return HasMany<Prescription, $this>
+     */
+    public function prescriptions(): HasMany
+    {
+        return $this->hasMany(Prescription::class);
+    }
+
+    /**
+     * @return HasMany<Order, $this>
+     */
+    public function orders(): HasMany
+    {
+        return $this->hasMany(Order::class);
+    }
+
+    /**
      * Sum of insurance_share on sale invoices issued in the given calendar year (halalas).
      */
     public function usedInsuranceThisYear(?int $year = null): int

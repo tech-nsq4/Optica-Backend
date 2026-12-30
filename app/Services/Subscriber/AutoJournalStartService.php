@@ -76,7 +76,7 @@ class AutoJournalStartService
             $subscriber->forceFill(['auto_journal_started_at' => now()])->save();
 
             foreach ($balances as $branchId => $balance) {
-                $assets = $balance['cash'] + $balance['bank'] + $balance['mada'] + $balance['card'] + $balance['inventory']
+                $assets = $balance['cash'] + $balance['bank'] + $balance['mada'] + $balance['card'] + $balance['providers'] + $balance['inventory']
                     + $balance['customers'] + $balance['insurance'] + $balance['fixed_assets'] - $balance['accumulated_depreciation'];
 
                 $this->autoJournalService->post(
@@ -91,6 +91,7 @@ class AutoJournalStartService
                         ['account' => TreasuryAccount::Bank, 'debit' => $balance['bank'], 'description' => 'رصيد البنك'],
                         ['account' => LedgerAccountRole::CardMada, 'debit' => $balance['mada'], 'description' => 'رصيد مدى تحت التسوية'],
                         ['account' => LedgerAccountRole::CardVisa, 'debit' => $balance['card'], 'description' => 'رصيد فيزا وماستركارد تحت التسوية'],
+                        ['account' => LedgerAccountRole::BnplReceivable, 'debit' => $balance['providers'], 'description' => 'مستحقات تمارا وتابي'],
                         ['account' => LedgerAccountRole::Inventory, 'debit' => $balance['inventory'], 'description' => 'قيمة المخزون بمتوسط التكلفة'],
                         ['account' => LedgerAccountRole::CustomerReceivable, 'debit' => $balance['customers'], 'description' => 'المتبقي على العملاء'],
                         ['account' => LedgerAccountRole::InsuranceReceivable, 'debit' => $balance['insurance'], 'description' => 'مستحقات شركات التأمين'],
@@ -108,7 +109,7 @@ class AutoJournalStartService
     }
 
     /**
-     * @return array{cash: int, bank: int, mada: int, card: int, inventory: int, customers: int, insurance: int, suppliers: int}
+     * @return array{cash: int, bank: int, mada: int, card: int, providers: int, inventory: int, customers: int, insurance: int, suppliers: int}
      */
     private function openingBalances(User $user, int $subscriberId, int $branchId, string $today): array
     {
@@ -162,6 +163,7 @@ class AutoJournalStartService
             'bank' => (int) ($treasury['bank']['closing'] ?? 0),
             'mada' => $cards['mada'],
             'card' => $cards['card'],
+            'providers' => (int) ($treasury['providers']['closing'] ?? 0),
             'inventory' => $inventory,
             'customers' => max(0, $customers),
             'insurance' => $insurance,

@@ -123,6 +123,22 @@ it('creates provider settlement and moves net to bank', function () {
     $ctx = treasuryContext();
     $today = now('Asia/Riyadh')->toDateString();
 
+    $sale = Invoice::factory()->create([
+        'subscriber_id' => $ctx['subscriber']->id,
+        'branch_id' => $ctx['branch']->id,
+        'type' => InvoiceType::Sale,
+        'issued_at' => now(),
+        'total' => 100000,
+    ]);
+    Payment::factory()->create([
+        'subscriber_id' => $ctx['subscriber']->id,
+        'invoice_id' => $sale->id,
+        'method' => PaymentMethod::Tamara,
+        'amount' => 100000,
+        'status' => PaymentStatus::Captured,
+        'created_at' => now(),
+    ]);
+
     $create = $this->postJson('/api/v1/subscriber/treasury/provider-settlements', [
         'branch_id' => $ctx['branch']->id,
         'provider' => 'تمارا',

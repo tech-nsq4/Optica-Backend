@@ -8,12 +8,14 @@ use App\Enums\Subscriber\TransferStatus;
 use App\Models\Subscriber\Branch;
 use App\Models\Subscriber\Product;
 use App\Models\Subscriber\Stock;
+use App\Models\Subscriber\StockMovement;
 use App\Models\Subscriber\Subscriber;
 use App\Models\Subscriber\Transfer;
 use App\Models\Subscriber\TransferItem;
 use App\Models\User;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
@@ -23,6 +25,7 @@ class TransferService
         private SequenceService $sequenceService,
         private StockService $stockService,
         private JournalPostingService $journalPostingService,
+        private AccountingPeriodGuard $accountingPeriodGuard,
     ) {}
 
     /**
@@ -48,7 +51,8 @@ class TransferService
             ->orderByDesc('id');
 
         $this->applyVisibility($query, $user);
-        $this->applyBoxFilter($query, $user, $filters['box'] ?? null);
+        $branchId = filled($filters['branch_id'] ?? null) ? (int) $filters['branch_id'] : null;
+        $this->applyBoxFilter($query, $user, $filters['box'] ?? null, $branchId);
         $this->applyFilters($query, $filters);
 
         /** @var LengthAwarePaginator<int, Transfer> $paginator */
@@ -56,8 +60,22 @@ class TransferService
 
         return [
             'paginator' => $paginator,
-            'counts' => $this->boxCounts($subscriber, $user),
+            'counts' => $this->boxCounts($subscriber, $user, $branchId),
         ];
+    }
+
+    /**
+     * Every active branch of the shop, since goods may be sent to a branch the sender cannot see.
+     *
+     * @return Collection<int, Branch>
+     */
+    public function branches(User $user): Collection
+    {
+        return Branch::query()
+            ->where('subscriber_id', $this->subscriberOrFail($user)->id)
+            ->where('is_active', true)
+            ->orderBy('id')
+            ->get(['id', 'code', 'name']);
     }
 
     /**
@@ -86,9 +104,10 @@ class TransferService
             ]);
         }
 
-        $this->assertBranchOwned($subscriber, $fromBranchId);
-        $this->assertBranchOwned($subscriber, $toBranchId);
+        $this->assertBranchUsable($subscriber, $fromBranchId, 'from_branch_id');
+        $this->assertBranchUsable($subscriber, $toBranchId, 'to_branch_id');
         $this->assertCanSendFrom($user, $fromBranchId);
+        $this->accountingPeriodGuard->assertTodayOpen($subscriber->id);
 
         $items = array_values($data['items']);
         if ($items === []) {
@@ -150,7 +169,7 @@ class TransferService
                     qtyDelta: -$qty,
                     type: StockMovementType::TransferOut,
                     userId: $user->id,
-                    unitCost: $product->cost,
+                    unitCost: $this->branchUnitCost($product, $fromBranchId),
                     referenceType: 'transfer',
                     referenceId: $transfer->id,
                 );
@@ -175,6 +194,8 @@ class TransferService
                 'transfer' => ['Only in-transit transfers can be received.'],
             ]);
         }
+
+        $this->accountingPeriodGuard->assertTodayOpen((int) $transfer->subscriber_id);
 
         $receivedMap = [];
         foreach ($data['items'] as $index => $row) {
@@ -224,10 +245,6 @@ class TransferService
                 if ($receivedQty > 0) {
                     /** @var Product $product */
                     $product = $item->product;
-                    $unitCost = (int) (Stock::query()
-                        ->where('branch_id', $locked->from_branch_id)
-                        ->where('product_id', $product->id)
-                        ->value('avg_cost') ?? $product->cost);
 
                     $this->stockService->move(
                         product: $product,
@@ -235,7 +252,7 @@ class TransferService
                         qtyDelta: $receivedQty,
                         type: StockMovementType::TransferIn,
                         userId: $user->id,
-                        unitCost: $unitCost,
+                        unitCost: $this->sentUnitCost($locked, $product),
                         referenceType: 'transfer',
                         referenceId: $locked->id,
                     );
@@ -265,6 +282,7 @@ class TransferService
         }
 
         $this->assertCanSendFrom($user, (int) $transfer->from_branch_id);
+        $this->accountingPeriodGuard->assertTodayOpen((int) $transfer->subscriber_id);
 
         return DB::transaction(function () use ($user, $transfer): Transfer {
             /** @var Transfer $locked */
@@ -286,7 +304,7 @@ class TransferService
                     qtyDelta: (int) $item->qty,
                     type: StockMovementType::TransferIn,
                     userId: $user->id,
-                    unitCost: $product->cost,
+                    unitCost: $this->sentUnitCost($locked, $product),
                     referenceType: 'transfer',
                     referenceId: $locked->id,
                 );
@@ -312,19 +330,20 @@ class TransferService
     /**
      * @return array{all: int, incoming: int, outgoing: int}
      */
-    private function boxCounts(Subscriber $subscriber, User $user): array
+    private function boxCounts(Subscriber $subscriber, User $user, ?int $branchId): array
     {
         $base = Transfer::query()->where('subscriber_id', $subscriber->id);
         $this->applyVisibility($base, $user);
+        $this->applyFilters($base, ['branch_id' => $branchId]);
 
         $all = (clone $base)->count();
 
-        $incoming = (clone $base)->where(function (Builder $query) use ($user): void {
-            $this->applyIncomingScope($query, $user);
+        $incoming = (clone $base)->where(function (Builder $query) use ($user, $branchId): void {
+            $this->applyIncomingScope($query, $user, $branchId);
         })->where('status', TransferStatus::InTransit->value)->count();
 
-        $outgoing = (clone $base)->where(function (Builder $query) use ($user): void {
-            $this->applyOutgoingScope($query, $user);
+        $outgoing = (clone $base)->where(function (Builder $query) use ($user, $branchId): void {
+            $this->applyOutgoingScope($query, $user, $branchId);
         })->count();
 
         return [
@@ -354,26 +373,32 @@ class TransferService
     /**
      * @param  Builder<Transfer>  $query
      */
-    private function applyBoxFilter(Builder $query, User $user, mixed $box): void
+    private function applyBoxFilter(Builder $query, User $user, mixed $box, ?int $branchId): void
     {
         $box = filled($box) ? (string) $box : null;
 
         if ($box === 'incoming') {
-            $this->applyIncomingScope($query, $user);
+            $this->applyIncomingScope($query, $user, $branchId);
 
             return;
         }
 
         if ($box === 'outgoing') {
-            $this->applyOutgoingScope($query, $user);
+            $this->applyOutgoingScope($query, $user, $branchId);
         }
     }
 
     /**
      * @param  Builder<Transfer>  $query
      */
-    private function applyIncomingScope(Builder $query, User $user): void
+    private function applyIncomingScope(Builder $query, User $user, ?int $branchId): void
     {
+        if ($branchId !== null) {
+            $query->where('to_branch_id', $branchId);
+
+            return;
+        }
+
         $branchIds = $user->visibleBranchIds();
 
         if ($branchIds === null) {
@@ -390,8 +415,14 @@ class TransferService
     /**
      * @param  Builder<Transfer>  $query
      */
-    private function applyOutgoingScope(Builder $query, User $user): void
+    private function applyOutgoingScope(Builder $query, User $user, ?int $branchId): void
     {
+        if ($branchId !== null) {
+            $query->where('from_branch_id', $branchId);
+
+            return;
+        }
+
         $branchIds = $user->visibleBranchIds();
 
         if ($branchIds === null) {
@@ -455,16 +486,46 @@ class TransferService
         }
     }
 
-    private function assertBranchOwned(Subscriber $subscriber, int $branchId): void
+    /**
+     * Average cost of the product in the sending branch, which is what leaves its inventory.
+     */
+    private function branchUnitCost(Product $product, int $branchId): ?int
+    {
+        $avgCost = (int) Stock::query()
+            ->where('branch_id', $branchId)
+            ->where('product_id', $product->id)
+            ->lockForUpdate()
+            ->value('avg_cost');
+
+        return $avgCost > 0 ? $avgCost : $product->cost;
+    }
+
+    /**
+     * The cost recorded when the goods left, so goods in transit always clear at the value they were sent with.
+     */
+    private function sentUnitCost(Transfer $transfer, Product $product): ?int
+    {
+        $unitCost = StockMovement::query()
+            ->where('reference_type', 'transfer')
+            ->where('reference_id', $transfer->id)
+            ->where('product_id', $product->id)
+            ->where('type', StockMovementType::TransferOut->value)
+            ->value('unit_cost');
+
+        return $unitCost !== null ? (int) $unitCost : $product->cost;
+    }
+
+    private function assertBranchUsable(Subscriber $subscriber, int $branchId, string $errorKey): void
     {
         $exists = Branch::query()
             ->where('subscriber_id', $subscriber->id)
+            ->where('is_active', true)
             ->whereKey($branchId)
             ->exists();
 
         if (! $exists) {
             throw ValidationException::withMessages([
-                'branch_id' => ['Branch not found.'],
+                $errorKey => ['The selected branch is invalid.'],
             ]);
         }
     }

@@ -17,7 +17,7 @@ class InvoiceResource extends JsonResource
     public function toArray(Request $request): array
     {
         $amountDue = (int) $this->total - (int) $this->insurance_share;
-        $balanceDue = max(0, $amountDue - (int) $this->paid);
+        $balanceDue = $this->balanceDue();
 
         return [
             'id' => $this->id,

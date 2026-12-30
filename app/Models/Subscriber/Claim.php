@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 #[Fillable([
     'uuid',
@@ -121,6 +122,16 @@ class Claim extends Model
     public function preauth(): BelongsTo
     {
         return $this->belongsTo(self::class, 'preauth_id');
+    }
+
+    /**
+     * The claim that consumed this prior approval. One approval covers one invoice.
+     *
+     * @return HasOne<Claim, $this>
+     */
+    public function usedByClaim(): HasOne
+    {
+        return $this->hasOne(self::class, 'preauth_id');
     }
 
     /**

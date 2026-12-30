@@ -15,6 +15,7 @@ use App\Http\Controllers\Api\V1\Subscriber\FixedAssets\FixedAssetController;
 use App\Http\Controllers\Api\V1\Subscriber\FollowUps\FollowUpController;
 use App\Http\Controllers\Api\V1\Subscriber\Insurance\ClaimController as InsuranceClaimController;
 use App\Http\Controllers\Api\V1\Subscriber\Insurance\EligibilityController as InsuranceEligibilityController;
+use App\Http\Controllers\Api\V1\Subscriber\Insurance\PreauthorizationController as InsurancePreauthorizationController;
 use App\Http\Controllers\Api\V1\Subscriber\Insurance\ReceivableController as InsuranceReceivableController;
 use App\Http\Controllers\Api\V1\Subscriber\Insurers\InsurerController;
 use App\Http\Controllers\Api\V1\Subscriber\Inventory\InventoryController;
@@ -85,6 +86,7 @@ Route::prefix('subscriber')
 
             Route::middleware(['auth:sanctum', 'subscriber'])->group(function (): void {
                 Route::post('logout', [AuthController::class, 'logout'])->name('logout');
+                Route::post('password/change', [AuthController::class, 'changePassword'])->name('password.change');
                 Route::get('me', [AuthController::class, 'me'])->name('me');
                 Route::get('branch', [AuthController::class, 'workingBranch'])->name('branch.show');
                 Route::post('branch', [AuthController::class, 'selectWorkingBranch'])->name('branch.select');
@@ -267,6 +269,15 @@ Route::prefix('subscriber')
             Route::post('insurance/claims/{claim}/write-off', [InsuranceClaimController::class, 'writeOff'])
                 ->middleware('subscriber.permission:insurance.payment')
                 ->name('insurance.claims.write-off');
+            Route::get('insurance/preauthorizations', [InsurancePreauthorizationController::class, 'index'])
+                ->middleware('subscriber.permission:prescriptions.view')
+                ->name('insurance.preauthorizations.index');
+            Route::post('insurance/preauthorizations', [InsurancePreauthorizationController::class, 'store'])
+                ->middleware('subscriber.permission:prescriptions.view')
+                ->name('insurance.preauthorizations.store');
+            Route::post('insurance/preauthorizations/{claim}/response', [InsurancePreauthorizationController::class, 'respond'])
+                ->middleware('subscriber.permission:insurance.submit')
+                ->name('insurance.preauthorizations.respond');
             Route::post('insurance/eligibility', [InsuranceEligibilityController::class, 'store'])
                 ->middleware('subscriber.permission:insurance.eligibility')
                 ->name('insurance.eligibility');
@@ -341,6 +352,12 @@ Route::prefix('subscriber')
             Route::get('purchases/{purchase}', [PurchaseController::class, 'show'])
                 ->middleware('subscriber.permission:purchases.view')
                 ->name('purchases.show');
+            Route::put('purchases/{purchase}', [PurchaseController::class, 'update'])
+                ->middleware('subscriber.permission:purchases.manage')
+                ->name('purchases.update');
+            Route::delete('purchases/{purchase}', [PurchaseController::class, 'destroy'])
+                ->middleware('subscriber.permission:purchases.manage')
+                ->name('purchases.destroy');
             Route::post('purchases/{purchase}/post', [PurchaseController::class, 'post'])
                 ->middleware('subscriber.permission:purchases.manage')
                 ->name('purchases.post');
@@ -566,6 +583,9 @@ Route::prefix('subscriber')
             Route::post('transfers', [TransferController::class, 'store'])
                 ->middleware('subscriber.permission:transfers.create')
                 ->name('transfers.store');
+            Route::get('transfers/branches', [TransferController::class, 'branches'])
+                ->middleware('subscriber.permission:transfers.create')
+                ->name('transfers.branches');
             Route::get('transfers/{transfer}', [TransferController::class, 'show'])
                 ->middleware('subscriber.permission:inventory.view')
                 ->name('transfers.show');
@@ -583,6 +603,9 @@ Route::prefix('subscriber')
                 Route::post('products/{product}/cost-assignments', [ProductCostController::class, 'store'])->name('products.cost-assignments.store');
             });
 
+            Route::get('products', [ProductController::class, 'index'])
+                ->middleware('subscriber.permission:inventory.view')
+                ->name('products.index');
             Route::post('products', [ProductController::class, 'store'])
                 ->middleware('subscriber.permission:inventory.manage')
                 ->name('products.store');
@@ -619,9 +642,15 @@ Route::prefix('subscriber')
             Route::get('invoices/{invoice}/print', [DocumentController::class, 'invoice'])
                 ->middleware('subscriber.permission:invoices.reprint')
                 ->name('invoices.print');
+            Route::post('invoices/{invoice}/send', [InvoiceController::class, 'send'])
+                ->middleware('subscriber.permission:invoices.reprint')
+                ->name('invoices.send');
             Route::get('invoices/{invoice}/return', [InvoiceController::class, 'returnContext'])
                 ->middleware('subscriber.permission:returns.create')
                 ->name('invoices.return');
+            Route::get('invoices/{invoice}/credit-notes', [InvoiceController::class, 'creditNotes'])
+                ->middleware('subscriber.permission:invoices.view')
+                ->name('invoices.credit-notes.index');
             Route::post('invoices/{invoice}/credit-notes', [InvoiceController::class, 'storeCreditNote'])
                 ->middleware('subscriber.permission:returns.create')
                 ->name('invoices.credit-notes.store');

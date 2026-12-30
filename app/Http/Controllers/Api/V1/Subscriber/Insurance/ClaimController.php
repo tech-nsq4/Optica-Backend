@@ -27,6 +27,8 @@ class ClaimController extends Controller
             'Claims retrieved successfully.',
             [
                 'claims' => ClaimResource::collection($paginator->getCollection())->resolve(),
+                'status_counts' => $this->insuranceClaimService->statusCounts($user, $request->validated()),
+                'stats' => $this->insuranceClaimService->stats($user, $request->validated()),
             ],
             [
                 'current_page' => $paginator->currentPage(),
@@ -58,9 +60,13 @@ class ClaimController extends Controller
         $result = $this->insuranceClaimService->submitDrafts($user);
 
         return ApiResponse::success(
-            'Draft claims submitted successfully.',
+            $result['failures'] === []
+                ? 'Draft claims submitted successfully.'
+                : 'Some draft claims could not be submitted.',
             [
                 'submitted' => $result['submitted'],
+                'failed' => count($result['failures']),
+                'failures' => $result['failures'],
                 'claims' => ClaimResource::collection(collect($result['claims']))->resolve(),
             ],
         );

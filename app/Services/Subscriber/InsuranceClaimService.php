@@ -17,52 +17,142 @@ use App\Models\Subscriber\Customer;
 use App\Models\Subscriber\Invoice;
 use App\Models\Subscriber\Payment;
 use App\Models\User;
+use App\Support\BusinessTime;
 use Carbon\Carbon;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
+use RuntimeException;
 
 class InsuranceClaimService
 {
+    /** Days covered by the payment speed and rejection rate. */
+    private const STATS_WINDOW_DAYS = 90;
+
     public function __construct(
         private InsuranceGateway $gateway,
         private SequenceService $sequenceService,
         private AuditLogger $auditLogger,
         private JournalPostingService $journalPostingService,
+        private AccountingPeriodGuard $accountingPeriodGuard,
+        private InsuranceReceivableService $insuranceReceivableService,
     ) {}
 
     /**
-     * @param  array{status?: string|null, insurer?: int|string|null, page?: int|null}  $filters
+     * @param  array{status?: string|null, statuses?: list<string>, q?: string|null, insurer?: int|string|null, page?: int|null}  $filters
      * @return LengthAwarePaginator<int, Claim>
      */
     public function list(User $user, array $filters = []): LengthAwarePaginator
     {
-        $query = Claim::query()
-            ->with(['customer:id,name,phone', 'insurer:id,name,name_ar,nphies_payer_id', 'invoice:id,number', 'branch:id,code,name'])
-            ->where('subscriber_id', $user->subscriber_id)
-            ->where('type', '!=', ClaimType::Eligibility->value)
+        $query = $this->listedClaims($user, $filters)
+            ->with(['customer:id,name,phone', 'insurer:id,name,name_ar,nphies_payer_id', 'invoice:id,number', 'branch:id,code,name', 'preauth:id,number,approved_amount', 'usedByClaim.invoice:id,number'])
             ->latest('id');
 
         if (filled($filters['status'] ?? null)) {
             $query->where('status', $filters['status']);
         }
 
-        if (filled($filters['insurer'] ?? null)) {
-            $query->where('insurer_id', (int) $filters['insurer']);
-        }
-
-        $branchIds = $user->visibleBranchIds();
-        if ($branchIds !== null) {
-            $query->whereIn('branch_id', $branchIds);
+        if (filled($filters['statuses'] ?? null)) {
+            $query->whereIn('status', $filters['statuses']);
         }
 
         return $query->paginate(perPage: 20, page: max(1, (int) ($filters['page'] ?? 1)));
     }
 
+    /**
+     * Claims per status for the current search and insurer, across every page.
+     *
+     * @param  array{q?: string|null, insurer?: int|string|null}  $filters
+     * @return array<string, int>
+     */
+    public function statusCounts(User $user, array $filters = []): array
+    {
+        $counts = $this->listedClaims($user, $filters)
+            ->toBase()
+            ->groupBy('status')
+            ->selectRaw('status, COUNT(*) as aggregate')
+            ->pluck('aggregate', 'status');
+
+        return collect(ClaimStatus::cases())
+            ->mapWithKeys(fn (ClaimStatus $status): array => [$status->value => (int) ($counts[$status->value] ?? 0)])
+            ->all();
+    }
+
+    /**
+     * @param  array{q?: string|null, insurer?: int|string|null}  $filters
+     * @return Builder<Claim>
+     */
+    private function listedClaims(User $user, array $filters): Builder
+    {
+        $branchIds = $user->visibleBranchIds();
+        $search = trim((string) ($filters['q'] ?? ''));
+
+        return Claim::query()
+            ->where('subscriber_id', $user->subscriber_id)
+            ->where('type', '!=', ClaimType::Eligibility->value)
+            ->when($branchIds !== null, fn (Builder $query) => $query->whereIn('branch_id', $branchIds))
+            ->when(filled($filters['insurer'] ?? null), fn (Builder $query) => $query->where('insurer_id', (int) $filters['insurer']))
+            ->when($search !== '', fn (Builder $query) => $query->where(fn (Builder $match) => $match
+                ->where('number', 'like', '%'.$search.'%')
+                ->orWhereHas('customer', fn (Builder $customer) => $customer
+                    ->where('name', 'like', '%'.$search.'%')
+                    ->orWhere('phone', 'like', '%'.$search.'%'))
+                ->orWhereHas('invoice', fn (Builder $invoice) => $invoice->where('number', 'like', '%'.$search.'%'))));
+    }
+
+    /**
+     * Figures above the claims list. They follow the insurer filter, never the status filter or the page.
+     *
+     * @param  array{insurer?: int|string|null}  $filters
+     * @return array{outstanding_amount: int, outstanding_invoices: int, draft_count: int, avg_payment_days: int|null, rejected_pct: int|null, window_days: int}
+     */
+    public function stats(User $user, array $filters = []): array
+    {
+        $insurerId = filled($filters['insurer'] ?? null) ? (int) $filters['insurer'] : null;
+        $branchIds = $user->visibleBranchIds();
+        $since = BusinessTime::dayStart(Carbon::now(BusinessTime::TIMEZONE)->subDays(self::STATS_WINDOW_DAYS));
+
+        $claims = Claim::query()
+            ->where('subscriber_id', $user->subscriber_id)
+            ->where('type', ClaimType::Claim)
+            ->when($branchIds !== null, fn ($query) => $query->whereIn('branch_id', $branchIds));
+        $insurerClaims = $claims->clone()
+            ->when($insurerId !== null, fn ($query) => $query->where('insurer_id', $insurerId));
+
+        $avgPaymentDays = $insurerClaims->clone()
+            ->where('status', ClaimStatus::Paid)
+            ->whereNotNull('submitted_at')
+            ->where('paid_at', '>=', $since)
+            ->get(['submitted_at', 'paid_at'])
+            ->avg(fn (Claim $claim): int => max(0, (int) $claim->submitted_at->copy()->setTimezone(BusinessTime::TIMEZONE)->startOfDay()
+                ->diffInDays($claim->paid_at->copy()->setTimezone(BusinessTime::TIMEZONE)->startOfDay())));
+
+        // A claim paid straight after submission never gets a decision date.
+        $decided = $insurerClaims->clone()
+            ->whereIn('status', [ClaimStatus::Approved, ClaimStatus::PartiallyApproved, ClaimStatus::Rejected, ClaimStatus::Paid])
+            ->whereRaw('COALESCE(decided_at, paid_at) >= ?', [$since->toDateTimeString()]);
+        $decidedCount = $decided->clone()->count();
+        $receivable = $this->insuranceReceivableService->aging($user, ['insurer_id' => $insurerId])['totals'];
+
+        return [
+            'outstanding_amount' => $receivable['amount'],
+            'outstanding_invoices' => $receivable['invoices'],
+            // Sending drafts is never limited to one insurer, so neither is their count.
+            'draft_count' => $claims->clone()->where('status', ClaimStatus::Draft)->count(),
+            'avg_payment_days' => $avgPaymentDays === null ? null : (int) round($avgPaymentDays),
+            'rejected_pct' => $decidedCount === 0
+                ? null
+                : (int) round($decided->clone()->where('status', ClaimStatus::Rejected)->count() / $decidedCount * 100),
+            'window_days' => self::STATS_WINDOW_DAYS,
+        ];
+    }
+
     public function findForSubscriber(User $user, Claim $claim): Claim
     {
-        if ((int) $claim->subscriber_id !== (int) $user->subscriber_id) {
+        if ((int) $claim->subscriber_id !== (int) $user->subscriber_id || ! $user->canSeeBranch((int) $claim->branch_id)) {
             abort(404);
         }
 
@@ -172,7 +262,7 @@ class InsuranceClaimService
         return ['claim' => $claim->fresh(['customer', 'insurer', 'branch']), 'eligibility' => $result];
     }
 
-    public function createDraftFromInvoice(User $user, Invoice $invoice): ?Claim
+    public function createDraftFromInvoice(User $user, Invoice $invoice, ?Claim $preauth = null): ?Claim
     {
         $insuranceShare = (int) $invoice->insurance_share;
         if ($insuranceShare <= 0 || $invoice->customer_id === null) {
@@ -200,8 +290,8 @@ class InsuranceClaimService
             'customer_id' => $invoice->customer_id,
             'insurer_id' => $invoice->customer?->currentInsurance?->insurer_id,
             'invoice_id' => $invoice->id,
-            'prescription_id' => null,
-            'preauth_id' => null,
+            'prescription_id' => $preauth?->prescription_id,
+            'preauth_id' => $preauth?->id,
             'number' => $number,
             'type' => ClaimType::Claim,
             'status' => ClaimStatus::Draft,
@@ -235,24 +325,61 @@ class InsuranceClaimService
     }
 
     /**
-     * @return array{submitted: int, claims: list<Claim>}
+     * One failing draft does not hold back the others; it stays a draft and is reported with its reason.
+     *
+     * @return array{submitted: int, claims: list<Claim>, failures: list<array{id: int, number: string|null, code: string, message: string}>}
      */
     public function submitDrafts(User $user): array
     {
+        $branchIds = $user->visibleBranchIds();
+
         $drafts = Claim::query()
             ->with(['customer', 'insurer', 'invoice.lines', 'branch', 'prescription'])
             ->where('subscriber_id', $user->subscriber_id)
             ->where('type', ClaimType::Claim)
             ->where('status', ClaimStatus::Draft)
+            ->when($branchIds !== null, fn ($query) => $query->whereIn('branch_id', $branchIds))
             ->orderBy('id')
             ->get();
 
         $submitted = [];
+        $failures = [];
+        $unreachable = null;
+
         foreach ($drafts as $draft) {
-            $submitted[] = $this->submit($user, $draft);
+            $code = 'gateway_unreachable';
+            $message = $unreachable;
+
+            if ($unreachable === null) {
+                try {
+                    $submitted[] = $this->submit($user, $draft);
+
+                    continue;
+                } catch (ValidationException $exception) {
+                    $code = 'invalid_claim';
+                    $message = $exception->getMessage();
+                } catch (RuntimeException $exception) {
+                    report($exception);
+                    $message = 'The insurance gateway could not process this claim.';
+
+                    if ($exception->getPrevious() instanceof ConnectionException) {
+                        // Every other draft would wait for the same timeout.
+                        $message = $unreachable = 'The insurance gateway is unreachable.';
+                    } else {
+                        $code = 'gateway_error';
+                    }
+                }
+            }
+
+            $failures[] = [
+                'id' => (int) $draft->id,
+                'number' => $draft->number,
+                'code' => $code,
+                'message' => (string) $message,
+            ];
         }
 
-        return ['submitted' => count($submitted), 'claims' => $submitted];
+        return ['submitted' => count($submitted), 'claims' => $submitted, 'failures' => $failures];
     }
 
     /**
@@ -261,6 +388,11 @@ class InsuranceClaimService
     public function applyWebhook(string $claimUuid, array $payload): Claim
     {
         $claim = Claim::query()->where('uuid', $claimUuid)->firstOrFail();
+
+        // A sale may already rest on the recorded answer, so a repeated or late reply cannot change it.
+        if ($claim->type === ClaimType::Preauthorization && $claim->status->isTerminal()) {
+            return $claim->load(['customer', 'insurer', 'invoice', 'branch']);
+        }
 
         $approvedAmount = $payload['approved_amount']
             ?? $payload['approvedAmount']
@@ -283,6 +415,7 @@ class InsuranceClaimService
     public function recordPayment(User $user, Claim $claim, array $data): Claim
     {
         $claim = $this->findForSubscriber($user, $claim);
+        $this->assertInvoiceClaim($claim);
 
         if (! in_array($claim->status, [ClaimStatus::Approved, ClaimStatus::PartiallyApproved, ClaimStatus::Submitted], true)) {
             throw ValidationException::withMessages([
@@ -296,6 +429,11 @@ class InsuranceClaimService
                 'amount' => ['Amount must be greater than zero.'],
             ]);
         }
+
+        $paidOn = filled($data['paid_at'] ?? null)
+            ? Carbon::parse((string) $data['paid_at'], 'Asia/Riyadh')->timezone('Asia/Riyadh')
+            : Carbon::now('Asia/Riyadh');
+        $this->accountingPeriodGuard->assertOpen((int) $claim->subscriber_id, $paidOn->toDateString(), 'paid_at');
 
         return DB::transaction(function () use ($user, $claim, $data, $amount): Claim {
             if ($claim->invoice_id !== null) {
@@ -342,6 +480,7 @@ class InsuranceClaimService
     public function writeOffToCustomer(User $user, Claim $claim): Claim
     {
         $claim = $this->findForSubscriber($user, $claim);
+        $this->assertInvoiceClaim($claim);
 
         if (! in_array($claim->status, [ClaimStatus::Rejected, ClaimStatus::PartiallyApproved], true)
             && ! ($claim->status === ClaimStatus::Approved && (int) $claim->approved_amount < (int) $claim->amount)) {
@@ -349,6 +488,8 @@ class InsuranceClaimService
                 'claim' => ['Only rejected or partially approved claims can be written off to the customer.'],
             ]);
         }
+
+        $this->accountingPeriodGuard->assertTodayOpen((int) $claim->subscriber_id);
 
         return DB::transaction(function () use ($user, $claim): Claim {
             $invoice = $claim->invoice_id === null
@@ -430,6 +571,12 @@ class InsuranceClaimService
         $gatewayStatus = $result['status'];
         $approvedAmount = $result['approved_amount'];
 
+        if ($gatewayStatus === 'paid' && $claim->type === ClaimType::Preauthorization) {
+            throw ValidationException::withMessages([
+                'status' => ['A prior approval cannot be paid.'],
+            ]);
+        }
+
         $status = match ($gatewayStatus) {
             'pending' => ClaimStatus::Submitted,
             'approved' => ClaimStatus::Approved,
@@ -477,11 +624,23 @@ class InsuranceClaimService
     }
 
     /**
+     * Prior approvals and eligibility checks carry no money, so they can never be collected or written off.
+     */
+    private function assertInvoiceClaim(Claim $claim): void
+    {
+        if ($claim->type !== ClaimType::Claim) {
+            throw ValidationException::withMessages([
+                'claim' => ['Only invoice claims can be paid or written off.'],
+            ]);
+        }
+    }
+
+    /**
      * @return array<string, mixed>
      */
     private function buildGatewayPayload(Claim $claim): array
     {
-        $claim->loadMissing(['customer.currentInsurance.insurer', 'invoice.lines', 'branch', 'prescription', 'insurer']);
+        $claim->loadMissing(['customer.currentInsurance.insurer', 'invoice.lines', 'branch', 'prescription.examiner', 'insurer', 'preauth']);
 
         $customer = $claim->customer;
         $insurance = $customer?->currentInsurance;
@@ -567,7 +726,11 @@ class InsuranceClaimService
                 'insurance' => (int) $invoice->insurance_share,
                 'created' => $invoice->issued_at?->toIso8601String(),
             ],
-            'preauthorization' => null,
+            'preauthorization' => $claim->preauth === null ? null : [
+                'id' => $claim->preauth->uuid,
+                'reference' => $claim->preauth->gateway_ref,
+                'approvedAmount' => (int) $claim->preauth->approved_amount,
+            ],
             'lines' => $lines,
             'amount' => (int) $claim->amount,
             'currency' => 'SAR',

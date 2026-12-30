@@ -9,6 +9,7 @@ use App\Http\Requests\Api\V1\Subscriber\Invoices\StoreDebitNoteRequest;
 use App\Http\Resources\Api\V1\Subscriber\InvoiceResource;
 use App\Models\Subscriber\Invoice;
 use App\Models\User;
+use App\Services\Subscriber\CustomerMessagingService;
 use App\Services\Subscriber\InvoiceService;
 use App\Services\Subscriber\ReturnService;
 use App\Support\Api\ApiResponse;
@@ -19,6 +20,7 @@ class InvoiceController extends Controller
     public function __construct(
         private InvoiceService $invoiceService,
         private ReturnService $returnService,
+        private CustomerMessagingService $customerMessagingService,
     ) {}
 
     public function index(IndexInvoiceRequest $request): JsonResponse
@@ -57,6 +59,21 @@ class InvoiceController extends Controller
         );
     }
 
+    public function send(Invoice $invoice): JsonResponse
+    {
+        /** @var User $user */
+        $user = request()->user();
+
+        $result = $this->customerMessagingService->sendInvoice(
+            $this->invoiceService->findForSubscriber($user, $invoice),
+        );
+
+        return ApiResponse::success(
+            'Invoice sent successfully.',
+            ['channel' => $result['channel']],
+        );
+    }
+
     public function returnContext(Invoice $invoice): JsonResponse
     {
         /** @var User $user */
@@ -74,6 +91,17 @@ class InvoiceController extends Controller
                 'insurance_share' => $context['insurance_share'],
                 'requires_approval_above' => $context['requires_approval_above'],
             ],
+        );
+    }
+
+    public function creditNotes(Invoice $invoice): JsonResponse
+    {
+        /** @var User $user */
+        $user = request()->user();
+
+        return ApiResponse::success(
+            'Credit notes retrieved successfully.',
+            ['invoices' => InvoiceResource::collection($this->invoiceService->creditNotes($user, $invoice))->resolve()],
         );
     }
 

@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Api\V1\Subscriber\Team;
 
+use App\Support\PhoneNormalizer;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -42,5 +43,14 @@ class StoreTeamMemberRequest extends FormRequest
             'overrides.*.permission' => ['required_with:overrides', 'string'],
             'overrides.*.effect' => ['required_with:overrides', 'string', Rule::in(['allow', 'deny'])],
         ];
+    }
+
+    protected function prepareForValidation(): void
+    {
+        if ($this->filled('phone')) {
+            $this->merge([
+                'phone' => PhoneNormalizer::saudiMobile((string) $this->input('phone')),
+            ]);
+        }
     }
 }
