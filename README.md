@@ -1,58 +1,86 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# OpticFlow — Backend API
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+واجهة برمجية لمنصة OpticFlow لإدارة محلات البصريات. المشروع Laravel ويعمل على PHP 8.3، ويقدّم REST API فقط. واجهات الاستخدام موجودة في مشروعين منفصلين:
 
-## About Laravel
+- لوحة التاجر: `Optica-Front-merchant`
+- لوحة المنصة: `Optica-Front-super-admin`
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## ماذا يفعل المشروع؟
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+النظام يخدم جهتين منفصلتين على نفس قاعدة البيانات:
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+1. **المنصة (Admin):** إدارة المحلات المشتركة، الباقات، الاشتراكات والمدفوعات، الدعم، المدن والمناطق، إعدادات المنصة، وفريق المنصة.
+2. **المحل (Subscriber):** تشغيل محل البصريات: العملاء، فحص النظر، نقطة البيع، طلبات المعمل، المخزون، المشتريات، الفواتير، التأمين، الحسابات، الموظفون، والإعدادات.
 
-## Learning Laravel
+كل سجل يخص محلاً يرتبط بـ `subscriber_id`. بيانات محل لا تظهر لمحل آخر. المصادقة عبر Laravel Sanctum، والصلاحيات تُفحص على مستوى المسار.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## المتطلبات
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- PHP 8.3 مع امتدادات Laravel المعتادة
+- Composer
+- MySQL
+- Node.js و npm إذا احتجت بناء أصول Laravel/Vite
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## التشغيل المحلي
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+composer install
+copy .env.example .env
+php artisan key:generate
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+عدّل اتصال قاعدة البيانات في `.env`. القيم المحلية الافتراضية في المثال:
 
-## Contributing
+- `DB_DATABASE=optic_app`
+- `DB_USERNAME=root`
+- `APP_URL=http://localhost:8000`
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+ثم:
 
-## Code of Conduct
+```bash
+php artisan migrate --seed
+php artisan serve
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+على Laragon يكون العنوان المحلي غالباً `http://optic-app.test`.
 
-## Security Vulnerabilities
+الواجهات الأمامية تتوقع أن تصل إلى:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+- المنصة: `/api/v1/admin`
+- المحل: `/api/v1/subscriber`
+- Webhook التأمين: `POST /api/v1/webhooks/insurance`
 
-## License
+فحص صحة التطبيق: `GET /up`
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## هيكل الكود
+
+```text
+app/
+  Http/Controllers/Api/V1/Admin
+  Http/Controllers/Api/V1/Subscriber
+  Http/Requests
+  Http/Resources
+  Models
+  Services
+routes/api/v1/admin.php
+routes/api/v1/subscriber.php
+tests/Feature/Api/V1
+```
+
+تفاصيل المعمارية في `PROJECT_STRUCTURE.md`. خريطة قاعدة البيانات في `docs/DATABASE_STRUCTURE.md`. مجموعة Postman المحلية في `postman/README.md`.
+
+## الأوامر اليومية
+
+```bash
+php artisan test
+vendor/bin/pint --dirty --format agent
+php artisan route:list --path=api
+php artisan subscriber:send-reminders
+```
+
+الأمر `subscriber:send-reminders` مجدول كل ساعة لإرسال تذكيرات العملاء.
+
+## ملفات مرتبطة
+
+- [TESTING.md](TESTING.md): تشغيل الاختبارات وكتابتها
+- [CI.md](CI.md): فحوصات الدمج والتحقق قبل الرفع
